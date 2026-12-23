@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Range ton équipe !</title>
+  <meta name="description" content="Classe les Pokémon du plus faible au plus fort, sans voir leurs statistiques.">
+  <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <a class="lien-hub" href="../index.html">← Tous les jeux</a>
+    <h1>Range ton équipe !</h1>
+    <div id="infos-partie" class="infos-partie" hidden>
+      <span id="info-manche"></span>
+      <span id="info-score"></span>
+      <button id="btn-quitter" class="btn petit">Quitter</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="ecran-accueil" class="ecran carte">
+      <p class="intro">Le professeur a mélangé toutes ses fiches ! Range les Pokémon du plus faible au plus fort, sans voir leurs statistiques.</p>
+      <fieldset>
+        <legend>Pokémon à classer</legend>
+        <div id="choix-nombre" class="choix"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Statistique</legend>
+        <div id="choix-stat" class="choix quatre"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Difficulté</legend>
+        <div id="choix-difficulte" class="choix"></div>
+        <p id="aide-difficulte" class="aide"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Générations</legend>
+        <div id="choix-generations" class="choix generations"></div>
+        <p class="aide">Tu peux en choisir plusieurs.</p>
+      </fieldset>
+      <button id="btn-jouer" class="btn principal">Jouer</button>
+      <p id="record" class="record"></p>
+      <details>
+        <summary>Règles</summary>
+        <ul>
+          <li>Touche un « + » pour placer le nouveau Pokémon, ou fais-le glisser dans la rangée.</li>
+          <li>À gauche, les plus faibles. À droite, les plus forts.</li>
+          <li>Bien placé : 1 point. Mal placé : 0 point, et il va tout seul à sa vraie place.</li>
+          <li>En cas d'égalité, les deux côtés sont bons.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- JEU -->
+    <section id="ecran-jeu" class="ecran" hidden>
+      <p class="consigne">Classe selon : <strong id="nom-stat"></strong></p>
+      <div id="nouveau" class="nouveau"></div>
+      <p id="message" class="message" role="status"></p>
+      <div class="sens" aria-hidden="true"><span>← Plus faible</span><span>Plus fort →</span></div>
+      <div id="rangee" class="rangee"><div id="piste" class="piste"></div></div>
+      <button id="btn-bilan" class="btn principal" hidden>Voir le bilan</button>
+    </section>
+
+    <!-- FIN -->
+    <section id="ecran-fin" class="ecran carte" hidden>
+      <h2>Tout est rangé !</h2>
+      <p id="score-final" class="score-final"></p>
+      <p id="commentaire"></p>
+      <p id="record-final" class="record"></p>
+      <div class="ligne">
+        <button id="btn-rejouer" class="btn principal">Rejouer</button>
+        <button id="btn-accueil" class="btn">Changer les réglages</button>
+      </div>
+      <h3 id="titre-bilan"></h3>
+      <div id="bilan" class="bilan"></div>
+    </section>
+  </main>
+
+  <footer>Projet de fan gratuit et non officiel. Pokémon et ses images appartiennent à Nintendo, Creatures Inc. et GAME FREAK. Données : <a href="https://github.com/PokeAPI">PokéAPI</a>.</footer>
+
+  <script src="../commun/pokemon/noms.js"></script>
+  <script src="../commun/pokemon/stats.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

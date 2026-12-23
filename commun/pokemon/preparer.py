@@ -1,11 +1,12 @@
-"""Prépare les images, les cris, noms.js et poke-cris/data/proches.js. Inutile pour jouer : sert seulement à refaire les données.
+"""Prépare les images, les cris, noms.js, stats.js et poke-cris/data/proches.js. Inutile pour jouer : sert seulement à refaire les données.
 
-Usage : python preparer.py images|cris <dossier-telecharge>
+Usage : python preparer.py images|cris|stats <dossier-telecharge>
 Besoin de : pip install numpy pillow soundfile
 Le dossier téléchargé contient (N = numéro du Pokémon) :
   cris/N.ogg    github.com/PokeAPI/cries          cries/pokemon/latest/
   img/N.png     github.com/PokeAPI/sprites        sprites/pokemon/other/home/
   noms.csv      github.com/PokeAPI/pokeapi        data/v2/csv/pokemon_species_names.csv
+  pokemon_stats.csv  (même endroit que noms.csv, seulement pour stats)
 """
 import csv, json, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -92,8 +93,27 @@ def ecrire_donnees(src, empreintes):
     print(f"distance moyenne des voisins : {np.mean(proches):.2f} x la médiane ; paires trop pareilles écartées : {len(paires)}", paires[:12])
 
 
+def ecrire_stats(src):
+    stats = {n: [0] * 6 for n in range(1, NB + 1)}
+    with open(src / "pokemon_stats.csv", encoding="utf-8") as f:
+        for l in csv.DictReader(f):
+            n, s = int(l["pokemon_id"]), int(l["stat_id"])
+            if n <= NB and s <= 6:
+                stats[n][s - 1] = int(l["base_stat"])
+    assert all(all(v) for v in stats.values()), "il manque des statistiques"
+    (ICI / "stats.js").write_text(
+        "// Fichier créé par preparer.py. Statistiques de base (forme normale) de chaque Pokémon, dans cet ordre :\n"
+        "// PV, Attaque, Défense, Attaque Spéciale, Défense Spéciale, Vitesse. POKEMON_STATS[25] donne celles de Pikachu.\n"
+        "window.POKEMON_STATS = {\n"
+        + "\n".join(f"  {n}: {v}," for n, v in stats.items()) + "\n};\n",
+        encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
     quoi, src = sys.argv[1], Path(sys.argv[2])
+    if quoi == "stats":
+        ecrire_stats(src)
+        sys.exit()
     taches = [(n, src) for n in range(1, NB + 1)]
     with ProcessPoolExecutor(4) as ex:
         resultats = list(ex.map({"images": image, "cris": son}[quoi], taches, chunksize=16))

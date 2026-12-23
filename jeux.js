@@ -15,4 +15,11 @@ window.JEUX = [
     image: "images/poke-cris.jpg",
     lien: "poke-cris/index.html",
   },
+  {
+    nom: "Range ton équipe !",
+    texte: "Des Pokémon arrivent un par un : range-les du plus faible au plus fort, sans voir leurs statistiques.",
+    infos: ["Pokémon", "Classement", "1 joueur"],
+    image: "images/poke-classement.jpg",
+    lien: "poke-classement/index.html",
+  },
 ];
