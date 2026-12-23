@@ -1,13 +1,13 @@
 # L'archipel des jeux
 
-Tous mes petits jeux de navigateur, au même endroit : **https://dombrybaptiste.github.io/**
+Tous mes petits jeux de navigateur, au même endroit : **https://dombrybaptiste.github.io/poke-minigames/**
 
 Aucune installation n'est nécessaire. Pour jouer sans internet, télécharge le dépôt et ouvre `index.html` (double-clic).
 
 ## Jeux
 
-- [L'épreuve du lieu perdu](https://dombrybaptiste.github.io/poke-lieu-perdu/) (dossier `poke-lieu-perdu/`)
-- [Qui a crié ?](https://dombrybaptiste.github.io/poke-cris/) (dossier `poke-cris/`)
+- [L'épreuve du lieu perdu](https://dombrybaptiste.github.io/poke-minigames/poke-lieu-perdu/) (dossier `poke-lieu-perdu/`)
+- [Qui a crié ?](https://dombrybaptiste.github.io/poke-minigames/poke-cris/) (dossier `poke-cris/`)
 
 ## Organisation
 

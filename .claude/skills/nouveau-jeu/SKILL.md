@@ -81,7 +81,7 @@ gh pr create --base main
 
 Si l'envoi échoue avec une erreur 401 alors qu'il est lourd (beaucoup d'images ou de sons), relance avec `git -c http.postBuffer=104857600 push ...`.
 
-Le jeu est en ligne une à deux minutes après la fusion de la pull request. Demande avant de fusionner, puis vérifie que `https://dombrybaptiste.github.io/<nom-du-jeu>/` et le hub répondent bien avant de l'annoncer.
+Le jeu est en ligne une à deux minutes après la fusion de la pull request. Demande avant de fusionner, puis vérifie que `https://dombrybaptiste.github.io/poke-minigames/<nom-du-jeu>/` et le hub répondent bien avant de l'annoncer.
 
 ## 6. Finir
 

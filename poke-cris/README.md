@@ -4,7 +4,7 @@ Un quiz sur les cris de Pokémon : écoute le cri et retrouve qui l'a poussé, p
 
 ## Jouer
 
-En ligne : https://dombrybaptiste.github.io/poke-cris/
+En ligne : https://dombrybaptiste.github.io/poke-minigames/poke-cris/
 
 Ou télécharge tout le dépôt et ouvre `poke-cris/index.html` dans ton navigateur (double-clic). Le jeu a besoin du dossier `commun/` placé à côté.
 
