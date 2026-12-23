@@ -72,9 +72,10 @@ legend { padding: 0 0 8px; font-weight: 700; }
 .barre :focus-visible { outline-color: #fff; }
 
 /* ---------- le mur ---------- */
+/* le mur prend toute la hauteur de l'écran, sous la barre du haut */
 .mine { display: grid; grid-template-columns: auto minmax(280px, 360px); justify-content: center; align-items: start; gap: 24px; }
 .cadre { padding: 12px; border-radius: 10px; background: repeating-linear-gradient(91deg, #6b4220 0 11px, #5d3819 11px 20px, #734a26 20px 27px); box-shadow: 0 10px 24px #0008; }
-.mur { position: relative; width: min(100vw - 440px, 100vh - 170px, 640px); min-width: 300px; aspect-ratio: 1; overflow: hidden;
+.mur { position: relative; width: min(100vw - 440px, 100vh - 118px, 1000px); min-width: 300px; aspect-ratio: 1; overflow: hidden;
   /* des rayures : un trou vide ne doit pas ressembler à un Pokémon beige */
   background: repeating-linear-gradient(-45deg, #8a561c40 0 5px, #0000 5px 15px), radial-gradient(circle, #f7d694, #dba95c 75%, #b88443); }
 .cache { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
@@ -101,7 +102,7 @@ legend { padding: 0 0 8px; font-weight: 700; }
 .eclats { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .eclats span { position: absolute; }
 .eclat { width: 9px; height: 8px; margin: -4px; background: #4b5365; clip-path: polygon(20% 0, 100% 30%, 70% 100%, 0 70%); }
-.coup { width: 72px; height: 72px; margin: -10px; background: url("images/pioche.svg") center / contain no-repeat; transform-origin: 100% 100%; }
+.coup { width: 11%; height: 11%; margin: -10px; background: url("images/pioche.svg") center / contain no-repeat; transform-origin: 100% 100%; }
 
 /* ---------- le panneau à côté du mur ---------- */
 .panneau { gap: 12px; padding: 18px; }
