@@ -12,6 +12,7 @@ Le dossier téléchargé contient (N = numéro du Pokémon) :
 """
 import csv, json, sys
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
@@ -21,20 +22,12 @@ VOISINS = 24          # nombre de cris ressemblants gardés par Pokémon
 QUASI_PAREIL = 0.35   # en dessous de cette part de la distance médiane : trop pareil, donc injuste
 
 
-def image(args):
+def reduire(args, dossier):
     from PIL import Image
     n, src = args
     im = Image.open(src / f"img/{n}.png").convert("RGBA")
     im.thumbnail((256, 256), Image.LANCZOS)
-    im.save(ICI / f"images/{n}.webp", quality=80, method=4)
-
-
-def dessin(args):
-    from PIL import Image
-    n, src = args
-    im = Image.open(src / f"img/{n}.png").convert("RGBA")
-    im.thumbnail((256, 256), Image.LANCZOS)
-    im.save(ICI / f"images-dessins/{n}.webp", quality=80, method=4)
+    im.save(ICI / dossier / f"{n}.webp", quality=80, method=4)
 
 
 def pixel(args):
@@ -138,6 +131,11 @@ if __name__ == "__main__":
         sys.exit()
     taches = [(n, src) for n in range(1, NB + 1)]
     with ProcessPoolExecutor(4) as ex:
-        resultats = list(ex.map({"images": image, "dessins": dessin, "pixels": pixel, "cris": son}[quoi], taches, chunksize=16))
+        resultats = list(ex.map({
+            "images": partial(reduire, dossier="images"),
+            "dessins": partial(reduire, dossier="images-dessins"),
+            "pixels": pixel,
+            "cris": son,
+        }[quoi], taches, chunksize=16))
     if quoi == "cris":
         ecrire_donnees(src, resultats)
