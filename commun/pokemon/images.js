@@ -5,9 +5,9 @@
   const CLE = "pokeCommun.style";     // nom dans le stockage du navigateur
   const PAR_DEFAUT = "dessins";       // style utilisé tant que le joueur n'a rien choisi
   const STYLES = {
-    dessins: { nom: "Dessins", dossier: "images-dessins" },
-    home: { nom: "3D", dossier: "images" },
-    pixels: { nom: "Pixels", dossier: "images-pixels" },
+    dessins: { nom: "Dessins", dossier: "images-dessins", grand: "images-dessins-grandes" },
+    home: { nom: "3D", dossier: "images", grand: "images-grandes" },
+    pixels: { nom: "Pixels", dossier: "images-pixels", grand: "images-pixels" },
   };
   // dossier de ce fichier : l'adresse est bonne depuis le hub comme depuis un jeu
   const ICI = document.currentScript.src.replace(/[^/]*$/, "");
@@ -29,6 +29,8 @@
       try { localStorage.setItem(CLE, nom); } catch { /* stockage indisponible : tant pis */ }
     },
     adresse: (id, nom = style()) => `${ICI}${STYLES[nom].dossier}/${id}.webp`,
+    // pour afficher un Pokémon en très grand (numéros 1 à 1025 seulement, sans les formes)
+    grande: (id, nom = style()) => `${ICI}${STYLES[nom].grand}/${id}.webp`,
   };
 
   // les pixels restent nets quand ils sont agrandis

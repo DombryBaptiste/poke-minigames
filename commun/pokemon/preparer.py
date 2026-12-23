@@ -1,11 +1,11 @@
 """Prépare les images, les cris, noms.js, stats.js et poke-cris/data/. formes.js est écrit à la main. Inutile pour jouer : sert seulement à refaire les données.
 
-Usage : python preparer.py images|dessins|pixels|cris|stats <dossier-telecharge>
+Usage : python preparer.py images|dessins|images-grandes|dessins-grandes|pixels|cris|stats <dossier-telecharge>
 Besoin de : pip install numpy pillow soundfile
 Le dossier téléchargé contient (N = numéro du Pokémon) :
   cris/N.ogg    github.com/PokeAPI/cries          cries/pokemon/latest/
-  img/N.png     github.com/PokeAPI/sprites        sprites/pokemon/other/home/  (pour images)
-                                                 sprites/pokemon/other/official-artwork/  (pour dessins)
+  img/N.png     github.com/PokeAPI/sprites        sprites/pokemon/other/home/  (pour images et images-grandes)
+                                                 sprites/pokemon/other/official-artwork/  (pour dessins et dessins-grandes)
                                                  sprites/pokemon/  (pour pixels)
   noms.csv      github.com/PokeAPI/pokeapi        data/v2/csv/pokemon_species_names.csv
   pokemon_stats.csv  (même endroit que noms.csv, seulement pour stats)
@@ -22,11 +22,11 @@ VOISINS = 24          # nombre de cris ressemblants gardés par Pokémon
 QUASI_PAREIL = 0.35   # en dessous de cette part de la distance médiane : trop pareil, donc injuste
 
 
-def reduire(args, dossier):
+def reduire(args, dossier, cote=256):
     from PIL import Image
     n, src = args
     im = Image.open(src / f"img/{n}.png").convert("RGBA")
-    im.thumbnail((256, 256), Image.LANCZOS)
+    im.thumbnail((cote, cote), Image.LANCZOS)
     im.save(ICI / dossier / f"{n}.webp", quality=80, method=4)
 
 
@@ -145,12 +145,16 @@ if __name__ == "__main__":
         ecrire_stats(src)
         sys.exit()
     formes, avec_cri = lire_formes()
+    if quoi.endswith("-grandes"):
+        formes = []  # seulement les 1025 Pokémon normaux
     numeros = [*range(1, NB + 1), *(avec_cri if quoi == "cris" else formes)]
     taches = [(n, src) for n in numeros]
     with ProcessPoolExecutor(4) as ex:
         resultats = list(ex.map({
             "images": partial(reduire, dossier="images"),
             "dessins": partial(reduire, dossier="images-dessins"),
+            "images-grandes": partial(reduire, dossier="images-grandes", cote=512),
+            "dessins-grandes": partial(reduire, dossier="images-dessins-grandes", cote=512),
             "pixels": pixel,
             "cris": son,
         }[quoi], taches, chunksize=16))
