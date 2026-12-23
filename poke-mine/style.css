@@ -1,0 +1,167 @@
+/* ambiance : une galerie de mine, roche froide, planches et lumière de lanterne */
+:root {
+  --nuit: #1d2029;
+  --roche: #353b49;
+  --planche: #ecd3a4;
+  --planche-2: #e2c491;
+  --bois: #6b4220;
+  --texte: #33200f;
+  --lampe: #ffc04d;
+  --principal: #a33a12;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 900px 620px at 50% 300px, #5b5145, #353744 55%, var(--nuit)) var(--nuit) no-repeat;
+  color: var(--texte);
+  font: 17px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, p { margin: 0; }
+h1, h2, .score-final, .enjeu strong { font-family: Rockwell, "Roboto Slab", Georgia, serif; font-variant-numeric: lining-nums; }
+
+/* ---------- barre du haut : une poutre ---------- */
+.barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 20px; border-bottom: 5px solid #2c1a0b; background: repeating-linear-gradient(1deg, #6b4220 0 9px, #633c1c 9px 17px, #704724 17px 22px); color: #fff; }
+.barre h1 { font-size: 25px; text-shadow: 0 2px 0 #2c1a0b; }
+.lien-hub { padding: 6px 14px; border-radius: 6px; background: var(--lampe); color: var(--texte); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.barre .reglage-son input { accent-color: var(--lampe); }
+.infos-partie { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.infos-partie span { padding: 4px 12px; border-radius: 6px; background: #2c1a0b; font-weight: 700; white-space: nowrap; }
+
+/* ---------- écrans : des planches ---------- */
+main { flex: 1; padding: 16px; }
+.carte, .panneau {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 5px solid var(--bois);
+  border-radius: 10px;
+  background: repeating-linear-gradient(var(--planche) 0 62px, var(--planche-2) 62px 124px);
+  box-shadow: 0 10px 24px #0008;
+}
+.carte { max-width: 600px; margin: 2vh auto; padding: clamp(16px, 4vw, 30px); }
+.intro { font-size: 19px; }
+.record { font-weight: 700; }
+.record:empty { display: none; }
+.score-final { font-size: 46px; font-weight: 800; line-height: 1.1; color: var(--principal); }
+.ligne { display: flex; flex-wrap: wrap; gap: 12px; }
+summary { cursor: pointer; font-weight: 700; }
+details ul { margin: 8px 0 0; padding-left: 22px; }
+
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { padding: 0 0 8px; font-weight: 700; }
+.choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.choix label { position: relative; }
+.choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choix span { display: grid; place-items: center; height: 100%; min-height: 46px; padding: 2px 6px; border: 2px solid #8d6238; border-radius: 8px; background: #fff6e2; font-weight: 700; line-height: 1.15; text-align: center; }
+.choix input:checked + span { border-color: var(--nuit); background: var(--roche); color: var(--lampe); }
+
+.btn { min-height: 48px; padding: 8px 22px; border: 2px solid var(--texte); border-radius: 8px; background: #fff6e2; color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.btn.principal { border-color: transparent; background: var(--principal); color: #fff; font-size: 19px; box-shadow: 0 4px 0 #64210a; }
+.btn.principal:active { translate: 0 3px; box-shadow: 0 1px 0 #64210a; }
+.btn.petit { min-height: 38px; padding: 2px 14px; border-color: #fff; background: transparent; color: #fff; }
+.btn:hover:not(:disabled) { filter: brightness(1.12); }
+.btn:disabled { opacity: .5; cursor: default; }
+.lien { align-self: flex-start; min-height: 40px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
+:focus-visible, .choix input:focus-visible + span { outline: 3px solid #1769c2; outline-offset: 2px; }
+.barre :focus-visible { outline-color: #fff; }
+
+/* ---------- le mur ---------- */
+.mine { display: grid; grid-template-columns: auto minmax(280px, 360px); justify-content: center; align-items: start; gap: 24px; }
+.cadre { padding: 12px; border-radius: 10px; background: repeating-linear-gradient(91deg, #6b4220 0 11px, #5d3819 11px 20px, #734a26 20px 27px); box-shadow: 0 10px 24px #0008; }
+.mur { position: relative; width: min(100vw - 440px, 100vh - 170px, 640px); min-width: 300px; aspect-ratio: 1; overflow: hidden;
+  /* des rayures : un trou vide ne doit pas ressembler à un Pokémon beige */
+  background: repeating-linear-gradient(-45deg, #8a561c40 0 5px, #0000 5px 15px), radial-gradient(circle, #f7d694, #dba95c 75%, #b88443); }
+.cache { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+.blocs { position: absolute; inset: 0; display: grid; grid-template: repeat(9, 1fr) / repeat(9, 1fr); }
+.bloc {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: conic-gradient(from var(--angle) at var(--x) var(--y), #fff2 0 80deg, #0000 0 170deg, #0003 0 260deg, #0001 0) var(--teinte);
+  /* le trait autour recouvre les fentes entre deux blocs, qui laisseraient voir l'image */
+  box-shadow: 0 0 0 1px #20242e, inset 2px 2px 0 #fff3, inset -2px -3px 0 #0004;
+  cursor: url("images/pioche.svg") 6 6, pointer;
+  touch-action: manipulation;
+}
+@media (hover: hover) { .bloc:not(.trou, .etaye):hover { filter: brightness(1.25); } }
+.bloc:focus-visible { z-index: 3; outline: 3px solid var(--lampe); outline-offset: -3px; }
+.bloc.etaye { cursor: not-allowed; }
+.bloc.etaye::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(45deg, #0000 41%, #3a200c 41% 44%, #a86c35 44% 56%, #3a200c 56% 59%, #0000 59%),
+    linear-gradient(-45deg, #0000 41%, #3a200c 41% 44%, #8f5828 44% 56%, #3a200c 56% 59%, #0000 59%),
+    #0005;
+}
+.bloc.trou { z-index: 0; background: none; box-shadow: inset 0 0 0 1px #20242e, inset 3px 4px 5px #0006; cursor: default; }
+.ouvert .bloc { opacity: 0; translate: 0 60px; rotate: 12deg; transition: opacity .35s, translate .35s ease-in, rotate .35s; pointer-events: none; }
+.ouvert .bloc.trou { translate: none; rotate: none; }
+.eclats { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.eclats span { position: absolute; }
+.eclat { width: 9px; height: 8px; margin: -4px; background: #4b5365; clip-path: polygon(20% 0, 100% 30%, 70% 100%, 0 70%); }
+.coup { width: 72px; height: 72px; margin: -10px; background: url("images/pioche.svg") center / contain no-repeat; transform-origin: 100% 100%; }
+
+/* ---------- le panneau à côté du mur ---------- */
+.panneau { gap: 12px; padding: 18px; }
+.compteurs { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; }
+.enjeu { line-height: 1.1; }
+.enjeu strong { display: block; font-size: 46px; color: var(--principal); }
+.prochain { font-weight: 700; text-align: right; }
+.usure { position: relative; grid-column: 1 / -1; height: 26px; border-radius: 6px; background: var(--nuit); overflow: hidden; }
+.usure span { display: block; height: 100%; background: #56708f; transition: width .25s; }
+.usure::after { content: attr(data-texte); position: absolute; inset: 0; color: #fff; font-size: 14px; font-weight: 700; line-height: 26px; text-align: center; }
+.message { min-height: 3em; font-weight: 700; }
+#forme { scroll-margin-top: 130px; }
+#forme label { display: block; margin-bottom: 4px; font-weight: 700; }
+#saisie { width: 100%; height: 48px; padding: 0 12px; border: 2px solid var(--bois); border-radius: 8px; background: #fffaf0; color: var(--texte); font: inherit; }
+#saisie::placeholder { color: #7a6248; }
+#saisie:disabled { opacity: .5; }
+.suggestions { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; min-height: 94px; margin-top: 8px; font-size: 15px; }
+.suggestions button { height: 44px; padding: 0 12px; border: 2px solid var(--roche); border-radius: 8px; background: #fffaf0; color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+/* le premier est celui que propose la touche Entrée */
+.suggestions button:first-child, .suggestions button:hover { background: var(--roche); color: #fff; }
+.essais { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 15px; }
+.essais:empty { display: none; }
+
+/* ---------- bilan ---------- */
+.bilan { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bilan li { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 0 12px; padding: 6px 14px 6px 8px; border-radius: 8px; background: #fff6e2; }
+.bilan img { grid-row: span 2; width: 56px; height: 56px; object-fit: contain; }
+.bilan strong { align-self: end; line-height: 1.2; }
+.bilan span { grid-column: 2; grid-row: 2; align-self: start; font-size: 14px; }
+.bilan b { grid-column: 3; grid-row: 1 / 3; white-space: nowrap; }
+
+footer { padding: 10px 20px 16px; color: #d9d3c8; font-size: 13px; text-align: center; }
+
+@media (max-width: 800px) {
+  main { padding: 10px; }
+  .mine { grid-template-columns: minmax(0, 560px); gap: 10px; }
+  .cadre { padding: 7px; }
+  .mur { width: 100%; min-width: 0; }
+  .panneau { gap: 8px; padding: 10px 12px; }
+  .enjeu strong { display: inline; font-size: 28px; }
+  .enjeu, .prochain { font-size: 15px; white-space: nowrap; }
+  .usure { height: 22px; }
+  .usure::after { line-height: 22px; }
+  .message { min-height: 1.5em; font-size: 15px; }
+  #forme label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 560px) {
+  .barre { padding: 6px 12px; }
+  /* en partie, le réglage du son prend la place du titre */
+  .barre:has(.infos-partie:not([hidden])) h1 { display: none; }
+  .infos-partie { width: 100%; margin: 0; }
+  .infos-partie .btn { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
