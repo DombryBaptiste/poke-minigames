@@ -31,9 +31,15 @@
   <main>
     <div class="entete">
       <h2>Choisis ton jeu</h2>
-      <fieldset id="styles">
-        <legend>Style des Pokémon</legend>
-      </fieldset>
+      <div class="reglages">
+        <fieldset id="styles">
+          <legend>Style des Pokémon</legend>
+        </fieldset>
+        <fieldset>
+          <legend>Son</legend>
+          <div data-son></div>
+        </fieldset>
+      </div>
     </div>
     <div id="jeux"></div>
     <noscript>Active JavaScript pour voir les jeux.</noscript>
@@ -44,6 +50,7 @@
   <script src="jeux.js"></script>
   <script src="commun/pokemon/noms.js"></script>
   <script src="commun/pokemon/images.js"></script>
+  <script src="commun/son.js"></script>
   <script src="hub.js"></script>
 </body>
 </html>

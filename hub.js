@@ -4,8 +4,12 @@
   // Pokémon qui peuvent sortir des hautes herbes (numéros du Pokédex) : cinq au hasard à chaque visite
   const SAUVAGES = [1, 4, 7, 25, 39, 52, 54, 94, 133, 143, 152, 155, 158, 175, 196, 197, 252, 255, 258, 387, 390, 393, 448,
     495, 498, 501, 570, 650, 653, 656, 722, 725, 728, 778, 810, 813, 816, 906, 909, 912];
-  const cri = new Audio();
-  cri.volume = 0.5;
+  const cri = SON.creer();
+  function crier(id) {
+    cri.src = `commun/pokemon/cris/${id}.mp3`;
+    cri.play().catch(() => { /* son bloqué ou coupé par un autre cri : tant pis */ });
+  }
+  SON.essai = () => crier(25);       // Pikachu fait entendre le volume choisi
   for (let i = 0; i < 5; i++) {
     const [id] = SAUVAGES.splice(Math.floor(Math.random() * SAUVAGES.length), 1);
     const b = document.createElement("button");
@@ -13,8 +17,7 @@
     b.setAttribute("aria-label", `Écouter le cri de ${POKEMON_NOMS[id]}`);
     b.innerHTML = `<img src="${IMAGES_POKEMON.adresse(id)}" data-id="${id}" alt="" draggable="false">`;
     b.addEventListener("click", () => {
-      cri.src = `commun/pokemon/cris/${id}.mp3`;
-      cri.play().catch(() => { /* son bloqué ou coupé par un autre cri : tant pis */ });
+      crier(id);
       b.classList.remove("saute");
       void b.offsetWidth;            // relance l'animation même si elle est en cours
       b.classList.add("saute");

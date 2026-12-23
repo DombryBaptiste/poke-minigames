@@ -15,6 +15,7 @@ Aucune installation n'est nécessaire. Pour jouer sans internet, télécharge le
 - `index.html`, `style.css`, `hub.js`, `jeux.js`, `images/` : la page d'accueil, le hub.
 - un dossier par jeu.
 - `commun/pokemon/` : les images, cris, noms et statistiques des 1025 Pokémon, partagés par tous les jeux. Le style des images (dessins, 3D ou pixels) se choisit dans le hub.
+- `commun/son.js` : le réglage du son (volume et coupure), partagé par le hub et les jeux qui ont du son.
 
 ## Ajouter un jeu au hub
 
