@@ -12,6 +12,7 @@ Ou télécharge tout le dépôt et ouvre `poke-classement/index.html` dans ton n
 - Statistique : PV, Attaque, Défense, Attaque Spé., Défense Spé., Vitesse, Total, ou au hasard (la même pour toute la partie).
 - Difficulté : plus c'est dur, plus les statistiques sont proches.
 - Générations : toutes, ou celles que tu choisis.
+- Méga et formes spéciales : avec ou sans. Elles suivent la génération du Pokémon d'origine.
 
 Touche un « + » pour placer le Pokémon, ou fais-le glisser dans la rangée.
 
@@ -25,4 +26,4 @@ En haut de `game.js`, `DIFFICULTES` indique l'écart voulu entre le nouveau Pok�
 
 ## Sources
 
-Images, noms et statistiques : [PokéAPI](https://github.com/PokeAPI). Ce sont les statistiques de base des jeux les plus récents, pour la forme normale de chaque Pokémon. Pokémon et ses images appartiennent à Nintendo, Creatures Inc. et GAME FREAK. Ce jeu est un projet de fan non officiel.
+Images, noms et statistiques : [PokéAPI](https://github.com/PokeAPI). Ce sont les statistiques de base des jeux les plus récents, pour la forme normale de chaque Pokémon et pour les formes spéciales. Pokémon et ses images appartiennent à Nintendo, Creatures Inc. et GAME FREAK. Ce jeu est un projet de fan non officiel.

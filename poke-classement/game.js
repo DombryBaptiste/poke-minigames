@@ -27,7 +27,7 @@
   const FINS_GENERATIONS = [151, 251, 386, 493, 649, 721, 809, 905, 1025]; // dernier numéro de chaque génération
 
   const $ = (id) => document.getElementById(id);
-  const reglages = { nombre: "10", stat: "aleatoire", difficulte: "normal", generations: [] }; // [] = toutes
+  const reglages = { nombre: "10", stat: "aleatoire", difficulte: "normal", formes: "non", generations: [] }; // [] = toutes
   let partie = null;
 
   // ---------- utilitaires ----------
@@ -47,7 +47,7 @@
   }
   // un record par combinaison de réglages, sinon ils ne seraient pas comparables
   const cleRecord = () =>
-    `record.${reglages.nombre}.${reglages.stat}.${reglages.difficulte}.${reglages.generations.join("-") || "toutes"}`;
+    `record.${reglages.nombre}.${reglages.stat}.${reglages.difficulte}.${reglages.generations.join("-") || "toutes"}${reglages.formes === "oui" ? ".formes" : ""}`;
 
   // ---------- accueil ----------
   function creerCase(type, nom, valeur, texte, action) {
@@ -114,13 +114,16 @@
   // ---------- tirage ----------
   function pokemonPossibles(stat) {
     const gens = reglages.generations;
-    return Object.entries(window.POKEMON_STATS)
-      .map(([id, s]) => ({
-        id: Number(id),
-        nom: window.POKEMON_NOMS[id],
-        valeur: stat.index < 0 ? s.reduce((a, b) => a + b, 0) : s[stat.index],
-      }))
-      .filter((p) => !gens.length || gens.includes(FINS_GENERATIONS.findIndex((fin) => p.id <= fin) + 1));
+    const liste = Object.entries(window.POKEMON_STATS)
+      .map(([id, stats]) => ({ id: Number(id), de: Number(id), nom: window.POKEMON_NOMS[id], stats }));
+    if (reglages.formes === "oui") {
+      for (const [id, f] of Object.entries(window.POKEMON_FORMES)) liste.push({ id: Number(id), ...f });
+    }
+    return liste
+      .filter((p) => !gens.length || gens.includes(FINS_GENERATIONS.findIndex((fin) => p.de <= fin) + 1))
+      .map(({ id, nom, stats }) => ({
+        id, nom, valeur: stat.index < 0 ? stats.reduce((a, b) => a + b, 0) : stats[stat.index],
+      }));
   }
 
   // Choisit un Pokémon dont l'écart avec les autres correspond à la difficulté.
@@ -383,6 +386,7 @@
   creerChoix("nombre", NOMBRES.map((n) => [String(n), n]));
   creerChoix("stat", [["aleatoire", "Aléatoire"], ...Object.entries(STATS).map(([cle, s]) => [cle, s.nom])]);
   creerChoix("difficulte", Object.entries(DIFFICULTES).map(([cle, d]) => [cle, d.nom]));
+  creerChoix("formes", [["non", "Sans"], ["oui", "Avec"]]);
   creerGenerations();
   $("btn-jouer").addEventListener("click", demarrer);
   $("btn-bilan").addEventListener("click", terminer);

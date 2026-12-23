@@ -72,9 +72,9 @@ legend { padding: 0 0 6px; font-weight: 700; }
 .portrait img { width: 76px; height: 76px; object-fit: contain; }
 .portrait span { font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center; }
 
-.nouveau { position: relative; z-index: 5; width: 158px; height: 158px; padding: 8px; border: 3px solid var(--stat); border-radius: 10px; background: #fff; box-shadow: 0 5px 14px #17324d38; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.nouveau { position: relative; z-index: 5; width: 210px; height: 166px; padding: 8px; border: 3px solid var(--stat); border-radius: 10px; background: #fff; box-shadow: 0 5px 14px #17324d38; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .nouveau img { width: 108px; height: 108px; pointer-events: none; }
-.nouveau .portrait span { font-size: 17px; }
+.nouveau .portrait span { display: grid; place-items: center; min-height: 38px; font-size: 16px; }  /* place pour deux lignes */
 .nouveau.prise { cursor: grabbing; opacity: .88; }
 .nouveau.pose { visibility: hidden; }
 .cachee { position: absolute; top: -12px; right: -12px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--stat); color: #fff; font-size: 21px; }
@@ -114,7 +114,7 @@ footer a { color: inherit; }
   .barre { padding: 8px 12px; }
   .barre h1 { font-size: 20px; }
   main { padding: 10px; }
-  .nouveau { width: 136px; height: 136px; }
+  .nouveau { height: 146px; }
   .nouveau img { width: 88px; height: 88px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
