@@ -1,6 +1,6 @@
-# L'archipel des jeux
+# Poké Minigames
 
-Tous mes petits jeux de navigateur, au même endroit : **https://dombrybaptiste.github.io/poke-minigames/**
+Tous mes mini-jeux Pokémon de navigateur, au même endroit : **https://dombrybaptiste.github.io/poke-minigames/**
 
 Aucune installation n'est nécessaire. Pour jouer sans internet, télécharge le dépôt et ouvre `index.html` (double-clic).
 
