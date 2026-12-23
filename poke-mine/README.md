@@ -10,16 +10,16 @@ Ou télécharge tout le dépôt et ouvre `poke-mine/index.html` dans ton navigat
 
 - Choisis les régions et le nombre de galeries : 3, 5 ou 10.
 - Après chaque coup de pioche, tu peux proposer un seul nom, ou creuser encore.
-- Un bloc collé à un trou (en haut, en bas, à gauche ou à droite) ne peut pas être cassé.
-- La pioche tient 20 coups. Quand elle casse, il reste une dernière proposition.
+- Un bloc qui touche un trou, même en diagonale, ne peut pas être cassé.
+- La pioche tient 10 coups. Quand elle casse, ou quand tous les blocs sont bloqués, il reste une dernière proposition.
 
 ## Points
 
-Le premier coup est gratuit. Ensuite, chaque coup retire environ 14 % des points qui restent :
+Le premier coup est gratuit. Ensuite, chaque coup retire environ 22 % des points qui restent :
 
-| Coups | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 15 | 20 |
+| Coups | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Points | 1000 | 860 | 740 | 640 | 550 | 470 | 350 | 260 | 120 | 60 |
+| Points | 1000 | 780 | 610 | 470 | 370 | 290 | 230 | 180 | 140 | 110 |
 
 Une mauvaise réponse ne retire rien, mais il faut creuser encore pour en proposer une autre. Le record est enregistré dans ton navigateur, séparément pour chaque combinaison de réglages.
 
@@ -27,9 +27,9 @@ Une mauvaise réponse ne retire rien, mais il faut creuser encore pour en propos
 
 En haut de `game.js` :
 
-- `RESTE` : part des points gardée à chaque coup. `0.9` est plus généreux, `0.8` plus sévère.
+- `RESTE` : part des points gardée à chaque coup. `0.85` est plus généreux, `0.7` plus sévère.
 - `COUPS_MAX` : solidité de la pioche.
-- `DIAGONALES` : `true` pour bloquer aussi les blocs en diagonale d'un trou (mets alors `COUPS_MAX` à 9).
+- `DIAGONALES` : `false` pour pouvoir casser les blocs en diagonale d'un trou.
 
 Les régions sont dans `data/generations.js`. Le style des images se choisit dans le hub.
 

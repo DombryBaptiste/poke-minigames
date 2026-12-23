@@ -5,6 +5,7 @@ Pour les 1025 Pokémon, `N` étant le numéro du Pokédex national :
 | Quoi | Où | Depuis un jeu |
 |---|---|---|
 | Image, dans le style choisi par le joueur | `images.js` | `<script src="../commun/pokemon/images.js"></script>` puis `IMAGES_POKEMON.adresse(25)` |
+| Grande image, pour l'afficher en très grand (numéros 1 à 1025, sans les formes) | `images.js` | `IMAGES_POKEMON.grande(25)` |
 | Cri | `cris/N.mp3` | `../commun/pokemon/cris/25.mp3` |
 | Nom français | `noms.js` | `<script src="../commun/pokemon/noms.js"></script>` puis `POKEMON_NOMS[25]` |
 | Statistiques de base (PV, Attaque, Défense, Att. Spé., Déf. Spé., Vitesse) | `stats.js` | `<script src="../commun/pokemon/stats.js"></script>` puis `POKEMON_STATS[25]` |
@@ -19,6 +20,8 @@ Les images existent en trois styles (fond transparent). Le joueur choisit dans l
 | Dessins officiels (par défaut) | `images-dessins/` | 256 px au plus |
 | 3D, de Pokémon HOME | `images/` | 256 px au plus |
 | Pixels | `images-pixels/` | 96 px au plus |
+
+Les grandes images sont dans `images-dessins-grandes/` (475 px) et `images-grandes/` (512 px). Elles sont deux fois plus lourdes : utilise-les seulement quand un Pokémon remplit l'écran. Les pixels n'en ont pas besoin, ils restent nets agrandis.
 
 Dans un jeu, passe toujours par `IMAGES_POKEMON.adresse(...)` : n'écris pas le dossier en dur. Le style par défaut se change en haut de `images.js` (`PAR_DEFAUT`).
 

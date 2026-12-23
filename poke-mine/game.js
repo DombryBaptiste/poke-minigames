@@ -5,10 +5,9 @@
   const CLE = "pokeMine.";          // début des noms dans le stockage du navigateur
   const COTE = 9;                   // nombre de blocs par ligne et par colonne
   const POINTS_MAX = 1000;          // points en jeu au premier coup, qui est gratuit
-  const RESTE = 0.86;               // part des points gardée à chaque coup suivant (0.9 = plus généreux)
-  // Solidité de la pioche. Avec 20 ou moins sur une grille de 9 x 9, il reste toujours un bloc à casser.
-  const COUPS_MAX = 20;
-  const DIAGONALES = false;         // true : les blocs en diagonale d'un trou sont bloqués aussi (baisser alors COUPS_MAX à 9)
+  const RESTE = 0.78;               // part des points gardée à chaque coup suivant (0.85 = plus généreux)
+  const COUPS_MAX = 10;             // solidité de la pioche
+  const DIAGONALES = true;          // false : les blocs en diagonale d'un trou peuvent être cassés
   const MANCHES = [3, 5, 10];       // choix possibles pour le nombre de galeries
   const NB_SUGGESTIONS = 5;         // noms proposés pendant la saisie
 
@@ -20,7 +19,7 @@
   let partie = null;
   let manche = null;
 
-  // points gagnés si le Pokémon est trouvé après n coups : 1000, 860, 740, 640...
+  // points gagnés si le Pokémon est trouvé après n coups : 1000, 780, 610, 470...
   const points = (n) => Math.round(POINTS_MAX * RESTE ** (n - 1) / 10) * 10;
 
   // ---------- utilitaires ----------
@@ -52,7 +51,10 @@
     try { localStorage.setItem(CLE + nom, String(v)); } catch { /* stockage indisponible : tant pis */ }
   }
   // un record par combinaison de réglages, sinon ils ne seraient pas comparables
-  const cleRecord = () => `record.${reglages.manches}.${reglages.gens.join("")}`;
+  const cleRecord = () => `record.10coups.${reglages.manches}.${reglages.gens.join("")}`;
+  // Plus rien à casser : pioche cassée, ou tous les blocs restants touchent un trou (possible dès 9 trous).
+  const muraille = () => !$("blocs").querySelector(".bloc:not(.trou, .bloque)");
+  const dernierCoup = () => manche.trous.size >= COUPS_MAX || muraille();
   const lireRecord = () => Number(lire(cleRecord())) || 0;
 
   // ---------- son ----------
@@ -180,12 +182,16 @@
       $("message").textContent = "Choisis un bloc : le premier coup est gratuit !";
     };
     img.onerror = () => {
-      if (manche === m) $("message").textContent = "L'image ne charge pas. Vérifie ta connexion, puis quitte et relance.";
+      if (manche !== m) return;
+      // grande image absente : on se contente de la petite
+      const petite = window.IMAGES_POKEMON.adresse(m.pokemon.id);
+      if (img.src !== petite) img.src = petite;
+      else $("message").textContent = "L'image ne charge pas. Vérifie ta connexion, puis quitte et relance.";
     };
-    img.src = window.IMAGES_POKEMON.adresse(m.pokemon.id);
+    img.src = window.IMAGES_POKEMON.grande(m.pokemon.id);
     majJeu();
     const suite = partie.tires[partie.i + 1];
-    if (suite) new Image().src = window.IMAGES_POKEMON.adresse(suite.id);
+    if (suite) new Image().src = window.IMAGES_POKEMON.grande(suite.id);
   }
 
   function majJeu() {
@@ -195,7 +201,8 @@
     $("enjeu").textContent = points(Math.max(n, 1));
     $("prochain").textContent =
       n === 0 ? "Premier coup gratuit" :
-      n < COUPS_MAX ? `Prochain coup : −${points(n) - points(n + 1)}` : "Pioche cassée !";
+      n >= COUPS_MAX ? "Pioche cassée !" :
+      muraille() ? "Tout est bloqué !" : `Prochain coup : −${points(n) - points(n + 1)}`;
     $("usure").setAttribute("aria-label", `Pioche : encore ${pluriel(COUPS_MAX - n, "coup")}`);
     $("usure").dataset.texte = `Pioche : ${COUPS_MAX - n} / ${COUPS_MAX}`;
     $("usure-barre").style.width = `${100 * (COUPS_MAX - n) / COUPS_MAX}%`;
@@ -237,12 +244,12 @@
   function creuser(i) {
     if (!manche.prete || manche.finie || manche.trous.has(i)) return;
     const bloc = $("blocs").children[i];
-    if (manche.trous.size >= COUPS_MAX) {
-      $("message").textContent = "Ta pioche est cassée : fais ta dernière proposition !";
+    if (dernierCoup()) {
+      $("message").textContent = "Tu ne peux plus creuser : fais ta dernière proposition !";
       return;
     }
-    if (bloc.classList.contains("etaye")) {
-      $("message").textContent = "Ce bloc touche un trou : il est étayé. Creuse plus loin !";
+    if (bloc.classList.contains("bloque")) {
+      $("message").textContent = "Ce bloc touche un trou : il est bloqué. Creuse plus loin !";
       if (!calme.matches) bloc.animate({ translate: ["0", "-4px", "4px", "-2px", "0"] }, 220);
       return;
     }
@@ -252,14 +259,15 @@
     bloc.setAttribute("aria-label", bloc.getAttribute("aria-label") + ", cassé");
     for (const v of voisins(i)) {
       const b = $("blocs").children[v];
-      if (b.classList.contains("etaye")) continue;
-      b.classList.add("etaye");
-      b.setAttribute("aria-label", b.getAttribute("aria-label") + ", étayé");
+      if (b.classList.contains("bloque")) continue;
+      b.classList.add("bloque");
+      b.setAttribute("aria-label", b.getAttribute("aria-label") + ", bloqué");
     }
     jouer(sonPioche);
     animerCoup(i);
-    $("message").textContent = manche.trous.size === COUPS_MAX
-      ? "Crac, pioche cassée ! Dernière proposition." : "Une idée ? Sinon, creuse encore.";
+    $("message").textContent = manche.trous.size >= COUPS_MAX
+      ? "Crac, pioche cassée ! Dernière proposition."
+      : dernierCoup() ? "Plus de bloc à casser ! Dernière proposition." : "Une idée ? Sinon, creuse encore.";
     $("saisie").value = "";
     majJeu();
     // pas sur téléphone : le clavier cacherait le mur à chaque coup
@@ -322,7 +330,7 @@
     if (p === manche.pokemon) { finirManche(true); return; }
     manche.essais.push(p);
     $("saisie").value = "";
-    if (manche.trous.size >= COUPS_MAX) { finirManche(false); return; }
+    if (dernierCoup()) { finirManche(false); return; }
     $("message").textContent = `Non, ce n'est pas ${p.nom}. Creuse encore !`;
     majJeu();
   }
