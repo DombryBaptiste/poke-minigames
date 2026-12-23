@@ -1,0 +1,57 @@
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: #0b4f6c;
+  color: #fff;
+  font: 500 17px/1.55 Nunito, "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, h3, .jouer { font-family: "Lilita One", "Arial Black", sans-serif; font-weight: 400; line-height: 1.05; }
+h1, h2, h3, p { margin: 0; }
+
+/* ---------- décor ---------- */
+header { background: linear-gradient(#ffcb4d, #ffb35c); color: #1c2747; }
+.titre { padding: clamp(28px, 4vw, 52px) 20px 0; text-align: center; }
+h1 { font-size: clamp(38px, 6vw, 68px); }
+.titre p { margin-top: 10px; font-size: 19px; font-weight: 800; }
+header svg { display: block; width: 100%; height: clamp(230px, 32vw, 460px); }
+
+/* ---------- jeux ---------- */
+main { max-width: 1160px; margin: auto; padding: 32px 20px 56px; }
+h2 { font-size: 32px; margin-bottom: 20px; }
+#jeux { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+
+.jeu {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  color: #1c2747;
+  text-decoration: none;
+  box-shadow: 0 10px 0 #073a50;
+  transition: transform .15s, box-shadow .15s;
+}
+.jeu:hover { transform: translateY(-4px); box-shadow: 0 14px 0 #073a50; }
+.jeu:active { transform: translateY(6px); box-shadow: 0 4px 0 #073a50; }
+.jeu:focus-visible { outline: 5px solid #ffcb4d; outline-offset: 4px; }
+.jeu img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.jeu div { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px; }
+h3 { font-size: 27px; }
+.infos { font-size: 15px; font-weight: 800; color: #0b6b7c; }
+.jouer { margin-top: auto; padding: 13px 30px; border-radius: 99px; background: #d92f0a; color: #fff; font-size: 21px; }
+
+/* le premier jeu, en grand */
+@media (min-width: 760px) {
+  .jeu:first-child { grid-column: 1 / -1; flex-direction: row; }
+  .jeu:first-child img { width: 60%; }
+  .jeu:first-child div { justify-content: center; gap: 16px; padding: 36px; }
+  .jeu:first-child h3 { font-size: 40px; }
+  .jeu:first-child .jouer { margin-top: 6px; }
+}
+
+footer { padding: 24px 20px 32px; background: #073a50; font-size: 14px; text-align: center; }
+a { color: #ffcb4d; }
+
+@media (prefers-reduced-motion: reduce) { .jeu { transition: none; } }

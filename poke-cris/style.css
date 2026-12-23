@@ -1,0 +1,96 @@
+/* ambiance : rose bonbon et prune, comme une chanson de Rondoudou */
+:root {
+  --fond: #ffd3e2;
+  --panneau: #fffafc;
+  --texte: #43163b;
+  --principal: #a3195b;
+  --turquoise: #0f8f8c;
+  --juste: #1b7f4b;
+  --faux: #b3261e;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 100vh;
+  background: repeating-radial-gradient(circle at 50% 230px, #ffd3e2 0 70px, #ffc6d9 70px 140px) var(--fond);
+  color: var(--texte);
+  font: 17px/1.5 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, h3, p { margin: 0; }
+
+/* ---------- barre du haut ---------- */
+.barre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 20px; background: var(--texte); color: #fff; }
+.barre h1 { font-size: 25px; }
+.lien-hub { padding: 6px 14px; border-radius: 99px; background: #ff9fc0; color: var(--texte); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.infos-partie { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.infos-partie span { padding: 4px 14px; border-radius: 99px; background: #fff; color: var(--texte); font-weight: 700; white-space: nowrap; }
+
+/* ---------- écrans ---------- */
+main { flex: 1; padding: 16px; }
+.carte { display: flex; flex-direction: column; gap: 18px; max-width: 560px; margin: 2vh auto; padding: clamp(16px, 4vw, 30px); border-radius: 28px; background: var(--panneau); box-shadow: 0 8px 0 #e58fb0; }
+#ecran-jeu, #ecran-fin { max-width: 900px; align-items: center; text-align: center; }
+.intro { font-size: 19px; }
+.aide:empty, .record:empty { display: none; }
+.aide { color: var(--turquoise); font-weight: 700; }
+.record { font-weight: 700; }
+.score-final { font-size: 48px; font-weight: 800; line-height: 1.1; color: var(--principal); }
+.ligne { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+summary { cursor: pointer; font-weight: 700; }
+ul { margin: 8px 0 0; padding-left: 22px; }
+
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { padding: 0 0 8px; font-weight: 700; }
+.choix { display: flex; gap: 8px; }
+.choix label { position: relative; flex: 1; cursor: pointer; }
+.choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choix span { display: grid; place-items: center; height: 48px; border: 2px solid #d98aa9; border-radius: 14px; background: #fff; font-size: 19px; font-weight: 700; }
+.choix input:checked + span { border-color: var(--turquoise); background: #0b7a77; color: #fff; }
+
+.btn { min-height: 48px; padding: 10px 24px; border: 2px solid var(--texte); border-radius: 99px; background: #fff; color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.btn.principal { border-color: transparent; background: var(--principal); color: #fff; font-size: 20px; }
+.btn.petit { min-height: 36px; padding: 2px 14px; border-color: #fff; background: transparent; color: #fff; }
+.btn:hover { filter: brightness(1.12); }
+:focus-visible, .choix input:focus-visible + span { outline: 3px solid var(--turquoise); outline-offset: 3px; }
+.barre :focus-visible { outline-color: #fff; }
+
+/* ---------- le jeu ---------- */
+.ecouter { position: relative; width: 104px; height: 104px; margin: 10px 0 4px; padding: 22px; border: 0; border-radius: 50%; background: #0b7a77; color: #fff; cursor: pointer; touch-action: manipulation; }
+.ecouter:active { transform: scale(.94); }
+.ecouter svg { display: block; }
+.ecouter::before, .ecouter::after { content: ""; position: absolute; inset: 0; border: 4px solid var(--turquoise); border-radius: 50%; opacity: 0; pointer-events: none; }
+.ecouter.joue::before { animation: onde .9s ease-out infinite; }
+.ecouter.joue::after { animation: onde .9s .3s ease-out infinite; }
+@keyframes onde { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.5); } }
+
+.message { min-height: 1.5em; font-size: 19px; font-weight: 700; }
+.propositions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; }
+.pokemon { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 154px; padding: 10px 6px; border: 3px solid #f0b3c9; border-radius: 20px; background: #fff; color: inherit; font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; touch-action: manipulation; transition: transform .12s; }
+.pokemon:hover { transform: translateY(-3px); border-color: var(--turquoise); }
+.pokemon img { width: 100%; max-width: 128px; aspect-ratio: 1; object-fit: contain; }
+.pokemon.juste { border-color: var(--juste); background: #d9f5e4; }
+.pokemon.faux { border-color: var(--faux); background: #fde0dc; }
+.pokemon.autre img { opacity: .55; }
+.pokemon.juste span::before { content: "✓ "; color: var(--juste); }
+.pokemon.faux span::before { content: "✗ "; color: var(--faux); }
+.bilan .pokemon { width: 104px; font-size: 14px; }
+
+@media (max-width: 560px) {
+  .barre { padding: 10px 14px; }
+  .infos-partie { width: 100%; margin: 0; }
+  .infos-partie .btn { margin-left: auto; }
+  #ecran-jeu { gap: 10px; }
+  #ecran-jeu .pokemon { width: calc(50% - 6px); padding: 6px; }
+  #ecran-jeu .pokemon img { max-width: 96px; }
+  .ecouter { width: 84px; height: 84px; padding: 18px; }
+  .message { font-size: 17px; }
+  .bilan .pokemon { width: calc(33.33% - 8px); }
+}
+
+footer { padding: 14px 20px 20px; font-size: 13px; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

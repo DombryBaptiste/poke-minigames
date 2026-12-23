@@ -1,0 +1,54 @@
+/* A_CHANGER : les couleurs donnent l'ambiance du jeu */
+:root {
+  --fond: #20304a;
+  --panneau: #ffffff;
+  --texte: #1c2431;
+  --principal: #c2410c;
+  --sur-principal: #ffffff;
+  --accent: #ffd166;
+  --juste: #1f8a4c;
+  --faux: #b3261e;
+  --rayon: 14px;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fond);
+  color: var(--texte);
+  font: 17px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, p { margin: 0; }
+
+/* ---------- barre du haut ---------- */
+.barre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px 20px; color: #fff; }
+.barre h1 { font-size: 24px; }
+.lien-hub { padding: 6px 14px; border-radius: 99px; background: var(--accent); color: #222; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.infos-partie { display: flex; gap: 10px; margin-left: auto; }
+.infos-partie span { padding: 4px 14px; border-radius: 99px; background: #fff; color: #222; font-weight: 700; }
+
+/* ---------- écrans ---------- */
+main { padding: 20px; }
+.carte { display: flex; flex-direction: column; gap: 18px; max-width: 640px; margin: 3vh auto; padding: clamp(18px, 4vw, 32px); border-radius: var(--rayon); background: var(--panneau); }
+.record { font-weight: 700; }
+.record:empty { display: none; }
+.message { min-height: 1.5em; font-weight: 700; }
+.score-final { font-size: 40px; font-weight: 800; }
+.ligne { display: flex; flex-wrap: wrap; gap: 12px; }
+summary { cursor: pointer; font-weight: 700; }
+
+.btn { min-height: 48px; padding: 10px 20px; border: 2px solid currentColor; border-radius: 10px; background: #fff; color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.btn.principal { border-color: transparent; background: var(--principal); color: var(--sur-principal); }
+.btn:hover:not(:disabled) { filter: brightness(.94); }
+.btn:disabled { cursor: default; }
+.btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- le jeu (A_CHANGER) ---------- */
+.reponses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-top: 18px; }
+.btn.juste { border-color: var(--juste); background: var(--juste); color: #fff; }
+.btn.faux { border-color: var(--faux); background: var(--faux); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

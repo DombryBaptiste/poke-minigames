@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'épreuve du lieu perdu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="hub-link" href="../index.html">← Tous les jeux</a>
+    <h1 id="logo">L'épreuve du <span>lieu perdu</span></h1>
+    <div id="hud" class="hud hidden">
+      <span id="hud-round"></span>
+      <span id="hud-score"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="screen-home" class="screen">
+      <div class="card home">
+        <p class="intro">
+          Allez moussaillon, on embarque dans le vaisseau de l'explorateur !<br>
+          Ta mission : identifier à quel endroit ont été prises les photos.
+          <strong>Plus tu fais mouche, plus tu gagnes de points.</strong>
+        </p>
+        <div class="field">
+          <label for="select-region">Région</label>
+          <select id="select-region"></select>
+        </div>
+        <div class="field">
+          <label for="select-rounds">Nombre de photos</label>
+          <select id="select-rounds">
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+        <button id="btn-start" class="btn primary big">Embarquer !</button>
+        <p id="home-msg" class="msg"></p>
+        <p id="best-score" class="best"></p>
+        <details class="rules">
+          <summary>Règles</summary>
+          <ul>
+            <li>Une photo zoomée d'un lieu s'affiche : clique sur la carte là où tu penses qu'elle a été prise, puis valide.</li>
+            <li>Plus tu es proche, plus tu marques de points (1000 max par photo).</li>
+            <li>Tu peux dézoomer la photo pour avoir plus d'indices, mais ton gain maximum baisse.</li>
+            <li>Tu peux zoomer sur la carte autant que tu veux : ça ne coûte aucun point.</li>
+          </ul>
+        </details>
+        <button id="btn-editor" class="btn ghost hidden">Mode éditeur (ajouter des lieux)</button>
+      </div>
+    </section>
+
+    <!-- JEU -->
+    <section id="screen-game" class="screen hidden">
+      <div class="game">
+        <div class="panel">
+          <h2>La photo mystère</h2>
+          <div class="photo">
+            <img id="photo-img" alt="Lieu mystère">
+            <p id="photo-error" class="photo-error hidden"></p>
+          </div>
+          <div class="tools">
+            <button id="btn-dezoom" class="btn">Dézoomer</button>
+            <span id="zoom-info" class="info"></span>
+          </div>
+          <div id="round-result" class="result hidden">
+            <p id="result-title" class="result-title"></p>
+            <p>C'était : <strong id="result-place"></strong></p>
+            <p id="result-points" class="result-points"></p>
+            <button id="btn-next" class="btn primary big">Photo suivante</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>La carte</h2>
+          <div class="map" id="map">
+            <div class="map-view">
+              <div class="map-inner">
+                <img id="map-img" alt="Carte de la région" draggable="false">
+                <svg id="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+                <div id="map-markers" class="layer"></div>
+              </div>
+            </div>
+          </div>
+          <div class="tools">
+            <button id="btn-validate" class="btn primary big" disabled>Valider</button>
+            <span class="info">Clique sur la carte pour placer ton repère. Molette ou + / − pour zoomer, glisse pour te déplacer.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIN -->
+    <section id="screen-end" class="screen hidden">
+      <div class="card end">
+        <h2>Fin de l'épreuve !</h2>
+        <p id="end-score" class="end-score"></p>
+        <p id="end-comment"></p>
+        <p id="end-record" class="best"></p>
+        <ol id="end-list" class="end-list"></ol>
+        <div class="row">
+          <button id="btn-replay" class="btn primary big">Rejouer</button>
+          <button id="btn-home" class="btn">Accueil</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITEUR -->
+    <section id="screen-editor" class="screen hidden">
+      <div class="game">
+        <div class="panel">
+          <h2>Mode éditeur</h2>
+          <div class="field">
+            <label for="ed-region">Région</label>
+            <select id="ed-region"></select>
+          </div>
+          <p id="ed-coords" class="info"></p>
+          <div class="field">
+            <label for="ed-name">Nom du lieu</label>
+            <input id="ed-name" type="text" placeholder="ex : Bonaugure">
+          </div>
+          <div class="field">
+            <label for="ed-image">Chemin de l'image</label>
+            <input id="ed-image" type="text">
+          </div>
+          <div class="ed-preview">
+            <img id="ed-preview-img" alt="">
+            <div id="ed-preview-markers" class="layer"></div>
+          </div>
+          <p id="ed-focus-info" class="info"></p>
+          <div class="row">
+            <button id="btn-ed-add" class="btn primary">Ajouter à la liste</button>
+            <button id="btn-ed-back" class="btn">Retour</button>
+          </div>
+          <label for="ed-output" class="info">Lignes à coller dans <code>data/lieux.js</code> (dans <code>lieux: [ ... ]</code>) :</label>
+          <textarea id="ed-output" rows="6" readonly></textarea>
+          <button id="btn-ed-copy" class="btn">Copier</button>
+        </div>
+        <div class="panel">
+          <h2>Clique pour placer le lieu</h2>
+          <div class="map" id="ed-map">
+            <div class="map-view">
+              <div class="map-inner">
+                <img id="ed-map-img" alt="Carte de la région" draggable="false">
+                <div id="ed-markers" class="layer"></div>
+              </div>
+            </div>
+          </div>
+          <p class="info legend">
+            <span class="dot existing"></span> déjà dans lieux.js
+            <span class="dot added"></span> ajouté maintenant
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/lieux.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

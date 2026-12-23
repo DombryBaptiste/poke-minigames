@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qui a crié ?</title>
+  <meta name="description" content="Écoute le cri et retrouve le bon Pokémon parmi des cris qui se ressemblent.">
+  <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <a class="lien-hub" href="../index.html">← Tous les jeux</a>
+    <h1>Qui a crié ?</h1>
+    <div id="infos-partie" class="infos-partie" hidden>
+      <span id="info-manche"></span>
+      <span id="info-score"></span>
+      <button id="btn-quitter" class="btn petit">Quitter</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="ecran-accueil" class="ecran carte">
+      <p class="intro">Tends l'oreille, dresseur ! Un Pokémon pousse son cri : à toi de le reconnaître. Attention, les autres crient un peu comme lui...</p>
+      <fieldset>
+        <legend>Nombre de rounds</legend>
+        <div id="choix-rounds" class="choix"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Nombre de propositions</legend>
+        <div id="choix-propositions" class="choix"></div>
+      </fieldset>
+      <p id="aide-reglages" class="aide"></p>
+      <button id="btn-jouer" class="btn principal">Jouer</button>
+      <p id="record" class="record"></p>
+      <details>
+        <summary>Règles</summary>
+        <ul>
+          <li>Écoute le cri autant de fois que tu veux, ça ne coûte rien.</li>
+          <li>Choisis le Pokémon qui a crié. Une bonne réponse rapporte 1 point.</li>
+          <li>Après ta réponse, touche chaque Pokémon pour entendre son cri et comparer.</li>
+          <li>Au clavier : R pour réécouter, 1 à 5 pour répondre.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- JEU -->
+    <section id="ecran-jeu" class="ecran carte" hidden>
+      <button id="btn-ecouter" class="ecouter" aria-label="Réécouter le cri">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25h11l15-13v40L21 39H10z" fill="currentColor"/><path d="M43 23q8 9 0 18M50 15q15 17 0 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+      </button>
+      <p id="message" class="message" role="status"></p>
+      <div id="propositions" class="propositions"></div>
+      <button id="btn-suivant" class="btn principal" hidden>Suivant</button>
+    </section>
+
+    <!-- FIN -->
+    <section id="ecran-fin" class="ecran carte" hidden>
+      <h2>Partie terminée !</h2>
+      <p id="score-final" class="score-final"></p>
+      <p id="commentaire"></p>
+      <p id="record-final" class="record"></p>
+      <div class="ligne">
+        <button id="btn-rejouer" class="btn principal">Rejouer</button>
+        <button id="btn-accueil" class="btn">Changer les réglages</button>
+      </div>
+      <h3>Réécoute les cris de la partie</h3>
+      <div id="bilan" class="propositions bilan"></div>
+    </section>
+  </main>
+
+  <footer>Projet de fan gratuit et non officiel. Pokémon, ses images et ses sons appartiennent à Nintendo, Creatures Inc. et GAME FREAK.</footer>
+
+  <script src="../commun/pokemon/noms.js"></script>
+  <script src="data/proches.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

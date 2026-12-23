@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A_CHANGER titre du jeu</title>
+  <meta name="description" content="A_CHANGER une phrase qui donne envie de jouer">
+  <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <a class="lien-hub" href="../index.html">← Tous les jeux</a>
+    <h1>A_CHANGER titre du jeu</h1>
+    <div id="infos-partie" class="infos-partie" hidden>
+      <span id="info-manche"></span>
+      <span id="info-score"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="ecran-accueil" class="ecran carte">
+      <p>A_CHANGER présentation du jeu en deux phrases.</p>
+      <button id="btn-jouer" class="btn principal">Jouer</button>
+      <p id="record" class="record"></p>
+      <details>
+        <summary>Règles</summary>
+        <ul>
+          <li>A_CHANGER première règle.</li>
+          <li>A_CHANGER deuxième règle.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- JEU -->
+    <section id="ecran-jeu" class="ecran carte" hidden>
+      <div id="zone-jeu">
+        <h2 id="question"></h2>
+        <div id="reponses" class="reponses"></div>
+      </div>
+      <p id="message" class="message" role="status"></p>
+      <button id="btn-suivant" class="btn principal" hidden>Suivant</button>
+    </section>
+
+    <!-- FIN -->
+    <section id="ecran-fin" class="ecran carte" hidden>
+      <h2>Partie terminée !</h2>
+      <p id="score-final" class="score-final"></p>
+      <p id="commentaire"></p>
+      <p id="record-final" class="record"></p>
+      <div class="ligne">
+        <button id="btn-rejouer" class="btn principal">Rejouer</button>
+        <button id="btn-accueil" class="btn">Accueil</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/contenu.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
