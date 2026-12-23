@@ -32,7 +32,6 @@
 
   // ---------- utilitaires ----------
   const hasard = (liste) => liste[Math.floor(Math.random() * liste.length)];
-  const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 
   function afficher(nom) {
     document.querySelectorAll(".ecran").forEach((e) => { e.hidden = e.id !== "ecran-" + nom; });
@@ -232,7 +231,7 @@
 
   function majInfos() {
     $("info-manche").textContent = `${Math.min(partie.i + 1, partie.total)} / ${partie.total}`;
-    $("info-score").textContent = pluriel(partie.score, "pt");
+    $("info-score").textContent = `${partie.score} pt${partie.score > 1 ? "s" : ""}`;
   }
 
   // ---------- affichage de la rangée ----------

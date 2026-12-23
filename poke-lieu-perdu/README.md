@@ -4,29 +4,31 @@ Un mini GeoGuessr Pokémon : une photo zoomée d'un lieu s'affiche, et il faut c
 
 ## Jouer
 
-Ouvre `index.html` dans ton navigateur (double-clic). Aucune installation n'est nécessaire.
+En ligne : https://dombrybaptiste.github.io/poke-minigames/poke-lieu-perdu/
+
+Ou ouvre `index.html` dans ton navigateur (double-clic). Aucune installation n'est nécessaire.
 
 Deux régions sont prêtes à jouer : **Sinnoh** (42 captures dans 20 lieux) et **Unys** (48 captures dans 22 lieux).
 
 Sur la carte, tu peux zoomer avec la molette, en pinçant avec deux doigts ou avec les boutons + et −, et te déplacer en glissant. Zoomer sur la carte ne coûte pas de points.
 
-## Ajouter Sinnoh
+## Ajouter des lieux
 
-1. Mets une carte de Sinnoh dans `images/sinnoh/carte.png`.
-2. Mets tes captures d'écran dans `images/sinnoh/lieux/` (par exemple `bonaugure.png`).
-3. Ouvre `index.html` sur ton PC et clique sur **Mode éditeur** (le bouton est caché sur le site en ligne) :
-   - choisis la région Sinnoh ;
-   - clique sur la carte, à l'endroit du lieu ;
+1. Mets tes captures d'écran dans `images/<région>/lieux/`.
+2. Ouvre `index.html` sur ton PC et clique sur **Mode éditeur** (le bouton est caché sur le site en ligne) :
+   - choisis la région, puis clique sur la carte à l'endroit du lieu ;
    - tape son nom et le chemin de l'image ;
    - si tu veux, clique sur l'aperçu de la photo pour choisir l'endroit où le zoom commence ;
    - clique sur **Ajouter à la liste**, puis recommence pour chaque lieu.
-4. Clique sur **Copier**, colle les lignes dans `data/lieux.js` dans `lieux: [ ... ]` de Sinnoh, puis recharge la page.
+3. Clique sur **Copier**, colle les lignes dans `data/lieux.js`, dans `lieux: [ ... ]` de la région, puis recharge la page.
 
 Les positions `x` et `y` sont en pourcentages de la carte. Elles restent donc valables quelle que soit la taille d'affichage. Si tu changes d'image de carte, il faut replacer les lieux.
 
 ## Ajouter une région
 
-Dans `data/lieux.js`, copie le bloc `sinnoh`, change sa clé (par exemple `kanto`), son `nom` et sa `carte`, puis ajoute ses lieux avec le mode éditeur.
+1. Mets sa carte dans `images/<région>/carte.webp`.
+2. Dans `data/lieux.js`, copie le bloc `sinnoh`, change sa clé (par exemple `kanto`), son `nom` et sa `carte`, et vide ses `lieux`.
+3. Ajoute ses lieux avec le mode éditeur.
 
 ## Points
 

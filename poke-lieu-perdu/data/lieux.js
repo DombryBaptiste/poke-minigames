@@ -16,7 +16,7 @@
 window.REGIONS = {
   sinnoh: {
     nom: "Sinnoh",
-    carte: "images/sinnoh/carte.png",
+    carte: "images/sinnoh/carte.webp",
     lieux: [
       { nom: "Bonaugure", image: "images/sinnoh/lieux/1.png", x: 15.0, y: 88.8 },
       { nom: "Bonaugure", image: "images/sinnoh/lieux/2.png", x: 16.7, y: 86.5 },
@@ -65,7 +65,7 @@ window.REGIONS = {
 
   unys: {
     nom: "Unys",
-    carte: "images/unys/carte.png",
+    carte: "images/unys/carte.webp",
     lieux: [
       { nom: "Renouet", image: "images/unys/lieux/1.png", x: 90.6, y: 84.9 },
       { nom: "Renouet", image: "images/unys/lieux/2.png", x: 92.1, y: 86.4 },

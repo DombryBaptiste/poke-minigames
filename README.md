@@ -12,10 +12,9 @@ Aucune installation n'est nécessaire. Pour jouer sans internet, télécharge le
 
 ## Organisation
 
-- `index.html`, `style.css`, `jeux.js`, `images/` : la page d'accueil, le hub.
+- `index.html`, `style.css`, `hub.js`, `jeux.js`, `images/` : la page d'accueil, le hub.
 - un dossier par jeu.
 - `commun/pokemon/` : les images, cris, noms et statistiques des 1025 Pokémon, partagés par tous les jeux. Le style des images (dessins, 3D ou pixels) se choisit dans le hub.
-- `hub-jeux/` : renvoie l'ancienne adresse du hub vers la nouvelle.
 
 ## Ajouter un jeu au hub
 
