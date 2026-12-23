@@ -1,11 +1,11 @@
 # Mes mini-jeux
 
-Un seul dépôt git pour tous les mini-jeux de navigateur, publié sur GitHub Pages : https://dombrybaptiste.github.io/
+Un seul dépôt git pour tous les mini-jeux de navigateur, publié sur GitHub Pages : https://dombrybaptiste.github.io/poke-minigames/
 
 - racine (`index.html`, `style.css`, `jeux.js`, `images/`) : le hub, qui liste tous les jeux (une fiche par jeu dans `jeux.js`).
 - `commun/pokemon/` : images, cris et noms des 1025 Pokémon, partagés par tous les jeux (voir son README).
 - `hub-jeux/` : simple renvoi depuis l'ancienne adresse du hub. Ne pas supprimer.
-- les autres dossiers : un jeu chacun, en ligne à `https://dombrybaptiste.github.io/<dossier>/`.
+- les autres dossiers : un jeu chacun, en ligne à `https://dombrybaptiste.github.io/poke-minigames/<dossier>/`.
 
 Pour créer un jeu, utilise le skill `nouveau-jeu`.
 

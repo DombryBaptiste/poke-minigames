@@ -4,7 +4,7 @@ A_CHANGER le jeu en une ou deux phrases.
 
 ## Jouer
 
-En ligne : https://dombrybaptiste.github.io/A_CHANGER/
+En ligne : https://dombrybaptiste.github.io/poke-minigames/A_CHANGER/
 
 Ou ouvre `index.html` dans ton navigateur (double-clic). Aucune installation n'est nécessaire.
 
