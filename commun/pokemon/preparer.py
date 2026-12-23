@@ -1,4 +1,4 @@
-"""Prépare les images, les cris, noms.js, stats.js et poke-cris/data/proches.js. Inutile pour jouer : sert seulement à refaire les données.
+"""Prépare les images, les cris, noms.js, stats.js et poke-cris/data/. formes.js est écrit à la main. Inutile pour jouer : sert seulement à refaire les données.
 
 Usage : python preparer.py images|dessins|pixels|cris|stats <dossier-telecharge>
 Besoin de : pip install numpy pillow soundfile
@@ -10,13 +10,13 @@ Le dossier téléchargé contient (N = numéro du Pokémon) :
   noms.csv      github.com/PokeAPI/pokeapi        data/v2/csv/pokemon_species_names.csv
   pokemon_stats.csv  (même endroit que noms.csv, seulement pour stats)
 """
-import csv, json, sys
+import csv, json, re, sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
-PROCHES = ICI.parent.parent / "poke-cris/data/proches.js"
+PROCHES = ICI.parent.parent / "poke-cris/data"
 NB = 1025
 VOISINS = 24          # nombre de cris ressemblants gardés par Pokémon
 QUASI_PAREIL = 0.35   # en dessous de cette part de la distance médiane : trop pareil, donc injuste
@@ -74,38 +74,53 @@ def son(args):
     return courbe, np.log(len(x) / sr)
 
 
-def ecrire_donnees(src, empreintes):
+def lire_formes():
+    """Numéros des formes de formes.js, en séparant celles qui ont leur propre cri."""
+    lignes = re.findall(r"^  (\d+): .*cri: (true|false)", (ICI / "formes.js").read_text(encoding="utf-8"), re.M)
+    return [int(n) for n, _ in lignes], [int(n) for n, cri in lignes if cri == "true"]
+
+
+def ecrire_proches(fichier, variable, quoi, numeros, tout, mediane):
+    """Pour chaque Pokémon, les numéros de ceux dont le cri ressemble (sans ceux qui sont trop pareils)."""
     import numpy as np
-    courbes = np.array([e[0] for e in empreintes])
-    duree = np.array([e[1] for e in empreintes])
-    courbes = (courbes - courbes.mean(axis=(0, 2), keepdims=True)) / courbes.std(axis=(0, 2), keepdims=True)
-    timbre = courbes.reshape(NB, -1) / np.sqrt(courbes[0].size)
-    tout = np.column_stack([timbre, 0.6 * (duree - duree.mean()) / duree.std()])
     carre = (tout ** 2).sum(axis=1)
     d = np.sqrt(np.maximum(0, carre[:, None] + carre[None] - 2 * tout @ tout.T))
     np.fill_diagonal(d, np.inf)
-    mediane = np.median(d[np.isfinite(d)])
+    lignes = []
+    for i, n in enumerate(numeros):
+        ordre = [j for j in np.argsort(d[i]) if d[i, j] >= QUASI_PAREIL * mediane][:VOISINS]
+        lignes.append(f"  {n}: {[numeros[j] for j in ordre]},")
+    (PROCHES / fichier).write_text(
+        "// Fichier créé par commun/pokemon/preparer.py.\n"
+        f"// Pour chaque {quoi} : les numéros de ceux dont le cri ressemble, du plus au moins ressemblant.\n"
+        f"window.{variable} = {{\n" + "\n".join(lignes) + "\n};\n", encoding="utf-8", newline="\n")
+
+
+def ecrire_donnees(src, numeros, empreintes):
+    import numpy as np
+    courbes = np.array([e[0] for e in empreintes])
+    duree = np.array([e[1] for e in empreintes])
+    # les 1025 Pokémon normaux, placés en premier, servent de référence
+    courbes = (courbes - courbes[:NB].mean(axis=(0, 2), keepdims=True)) / courbes[:NB].std(axis=(0, 2), keepdims=True)
+    timbre = courbes.reshape(len(numeros), -1) / np.sqrt(courbes[0].size)
+    tout = np.column_stack([timbre, 0.6 * (duree - duree[:NB].mean()) / duree[:NB].std()])
+    base = tout[:NB]
+    carre = (base ** 2).sum(axis=1)
+    d = np.sqrt(np.maximum(0, carre[:, None] + carre[None] - 2 * base @ base.T))
+    mediane = np.median(d[~np.eye(NB, dtype=bool)])
+    ecrire_proches("proches.js", "CRIS_PROCHES", "Pokémon", numeros[:NB], base, mediane)
+    ecrire_proches("proches-formes.js", "CRIS_PROCHES_FORMES", "Pokémon, Méga et formes comprises", numeros, tout, mediane)
+
     noms = {}
     with open(src / "noms.csv", encoding="utf-8") as f:
         for l in csv.DictReader(f):
             if l["local_language_id"] == "5":
                 noms[int(l["pokemon_species_id"])] = l["name"]
-    lignes, proches = [], []
-    for i in range(NB):
-        ordre = [j for j in np.argsort(d[i]) if d[i, j] >= QUASI_PAREIL * mediane][:VOISINS]
-        proches.append(np.mean(d[i, ordre]) / mediane)
-        lignes.append(f"  {i + 1}: {[int(j) + 1 for j in ordre]},")
-    PROCHES.write_text(
-        "// Fichier créé par commun/pokemon/preparer.py.\n"
-        "// Pour chaque Pokémon : les numéros de ceux dont le cri ressemble, du plus au moins ressemblant.\n"
-        "window.CRIS_PROCHES = {\n" + "\n".join(lignes) + "\n};\n", encoding="utf-8", newline="\n")
     (ICI / "noms.js").write_text(
         "// Fichier créé par preparer.py. Noms français : POKEMON_NOMS[25] donne Pikachu.\n"
         "window.POKEMON_NOMS = {\n"
         + "\n".join(f"  {n}: {json.dumps(noms[n], ensure_ascii=False)}," for n in range(1, NB + 1)) + "\n};\n",
         encoding="utf-8", newline="\n")
-    paires = [(noms[i + 1], noms[j + 1]) for i, j in np.argwhere(np.triu(d < QUASI_PAREIL * mediane, 1))]
-    print(f"distance moyenne des voisins : {np.mean(proches):.2f} x la médiane ; paires trop pareilles écartées : {len(paires)}", paires[:12])
 
 
 def ecrire_stats(src):
@@ -129,7 +144,9 @@ if __name__ == "__main__":
     if quoi == "stats":
         ecrire_stats(src)
         sys.exit()
-    taches = [(n, src) for n in range(1, NB + 1)]
+    formes, avec_cri = lire_formes()
+    numeros = [*range(1, NB + 1), *(avec_cri if quoi == "cris" else formes)]
+    taches = [(n, src) for n in numeros]
     with ProcessPoolExecutor(4) as ex:
         resultats = list(ex.map({
             "images": partial(reduire, dossier="images"),
@@ -138,4 +155,4 @@ if __name__ == "__main__":
             "cris": son,
         }[quoi], taches, chunksize=16))
     if quoi == "cris":
-        ecrire_donnees(src, resultats)
+        ecrire_donnees(src, numeros, resultats)

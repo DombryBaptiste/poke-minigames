@@ -12,11 +12,12 @@
 
   // images, cris et noms sont partagés avec les autres jeux
   const COMMUN = "../commun/pokemon/";
-  const POKEMON = Object.entries(window.CRIS_PROCHES).map(([id, proches]) =>
-    ({ id: Number(id), nom: window.POKEMON_NOMS[id], proches }));
+  const creerListe = (cris) => new Map(Object.entries(cris).map(([id, proches]) =>
+    [Number(id), { id: Number(id), nom: window.POKEMON_NOMS[id] || window.POKEMON_FORMES[id].nom, proches }]));
+  // sans ou avec les Méga et les formes qui ont leur propre cri
+  const LISTES = [creerListe(window.CRIS_PROCHES), creerListe(window.CRIS_PROCHES_FORMES)];
   const $ = (id) => document.getElementById(id);
-  const parId = new Map(POKEMON.map((p) => [p.id, p]));
-  const reglages = { rounds: 10, propositions: 4 };
+  const reglages = { rounds: 10, propositions: 4, formes: 0 };
   let partie = null;
 
   // ---------- utilitaires ----------
@@ -42,7 +43,7 @@
     try { localStorage.setItem(CLE + nom, String(v)); } catch { /* stockage indisponible : tant pis */ }
   }
   // un record par combinaison de réglages, sinon ils ne seraient pas comparables
-  const cleRecord = () => `record.${reglages.rounds}.${reglages.propositions}`;
+  const cleRecord = () => `record.${reglages.rounds}.${reglages.propositions}${reglages.formes ? ".formes" : ""}`;
   const decouverte = () => reglages.propositions === 1;
 
   // ---------- son ----------
@@ -70,10 +71,10 @@
   }
 
   // ---------- accueil ----------
-  function creerChoix(nom, valeurs) {
+  function creerChoix(nom, valeurs, textes = valeurs) {
     const garde = lire(nom);
     if (valeurs.includes(garde)) reglages[nom] = garde;
-    for (const v of valeurs) {
+    for (const [i, v] of valeurs.entries()) {
       const label = document.createElement("label");
       const input = document.createElement("input");
       input.type = "radio";
@@ -86,7 +87,7 @@
         majAccueil();
       });
       const texte = document.createElement("span");
-      texte.textContent = v;
+      texte.textContent = textes[i];
       label.append(input, texte);
       $("choix-" + nom).append(label);
     }
@@ -107,14 +108,15 @@
   }
 
   // ---------- partie ----------
-  function preparerManche(pokemon) {
+  function preparerManche(pokemon, liste) {
     const pieges = melanger(pokemon.proches.slice(SAUTER)).slice(0, reglages.propositions - 1);
-    return { pokemon, choix: melanger([pokemon, ...pieges.map((id) => parId.get(id))]) };
+    return { pokemon, choix: melanger([pokemon, ...pieges.map((id) => liste.get(id))]) };
   }
 
   function demarrer() {
+    const liste = LISTES[reglages.formes];
     partie = {
-      manches: melanger(POKEMON).slice(0, reglages.rounds).map(preparerManche),
+      manches: melanger([...liste.values()]).slice(0, reglages.rounds).map((p) => preparerManche(p, liste)),
       i: 0, score: 0, finie: false, resultats: [],
     };
     afficher("jeu");
@@ -215,6 +217,7 @@
   // ---------- branchements ----------
   creerChoix("rounds", ROUNDS);
   creerChoix("propositions", PROPOSITIONS);
+  creerChoix("formes", [0, 1], ["Sans", "Avec"]);
   $("btn-jouer").addEventListener("click", demarrer);
   $("btn-ecouter").addEventListener("click", ecouter);
   $("btn-suivant").addEventListener("click", suivant);
