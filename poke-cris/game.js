@@ -126,7 +126,7 @@
     b.className = "pokemon";
     b.dataset.id = p.id;
     const img = document.createElement("img");
-    img.src = `${COMMUN}images/${p.id}.webp`;
+    img.src = window.IMAGES_POKEMON.adresse(p.id);
     img.alt = "";
     const nom = document.createElement("span");
     nom.textContent = p.nom;
@@ -146,7 +146,7 @@
     ecouter();
     // charge à l'avance les images du round suivant
     const suite = partie.manches[partie.i + 1];
-    if (suite) for (const p of suite.choix) new Image().src = `${COMMUN}images/${p.id}.webp`;
+    if (suite) for (const p of suite.choix) new Image().src = window.IMAGES_POKEMON.adresse(p.id);
   }
 
   function repondre(p, bouton) {
