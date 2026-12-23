@@ -22,4 +22,11 @@ window.JEUX = [
     image: "images/poke-classement.jpg",
     lien: "poke-classement/index.html",
   },
+  {
+    nom: "Pokémon sous roche",
+    texte: "Casse la roche à coups de pioche et devine quel Pokémon se cache derrière, en creusant le moins possible.",
+    infos: ["Devinette", "1 joueur"],
+    image: "images/poke-mine.jpg",
+    lien: "poke-mine/index.html",
+  },
 ];

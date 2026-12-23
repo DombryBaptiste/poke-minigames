@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon sous roche</title>
+  <meta name="description" content="Casse la roche à coups de pioche et devine quel Pokémon se cache derrière, en creusant le moins possible.">
+  <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <a class="lien-hub" href="../index.html">← Tous les jeux</a>
+    <h1>Pokémon sous roche</h1>
+    <div data-son></div>
+    <div id="infos-partie" class="infos-partie" hidden>
+      <span id="info-manche"></span>
+      <span id="info-score"></span>
+      <button id="btn-quitter" class="btn petit">Quitter</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="ecran-accueil" class="ecran carte">
+      <p class="intro">Enfile ton casque, mineur ! Un Pokémon est coincé derrière la roche. Creuse, observe, et devine qui c'est avec le moins de coups de pioche possible.</p>
+      <fieldset>
+        <legend>Pokémon à retrouver</legend>
+        <div id="choix-gens" class="choix gens"></div>
+        <button id="btn-toutes" class="lien" type="button"></button>
+      </fieldset>
+      <fieldset>
+        <legend>Nombre de galeries</legend>
+        <div id="choix-manches" class="choix"></div>
+      </fieldset>
+      <button id="btn-jouer" class="btn principal">Descendre à la mine</button>
+      <p id="record" class="record"></p>
+      <details>
+        <summary>Règles</summary>
+        <ul>
+          <li>Touche un bloc pour le casser et voir ce qu'il y a derrière.</li>
+          <li>Après chaque coup, tu peux proposer un seul Pokémon. Tu peux aussi creuser encore sans rien proposer.</li>
+          <li>Impossible de casser un bloc collé à un trou (en haut, en bas, à gauche ou à droite) : il est étayé.</li>
+          <li>Le premier coup est gratuit : tu joues pour <span id="regle-max"></span> points. Ensuite, chaque coup en retire, de moins en moins.</li>
+          <li>Ta pioche tient <span id="regle-coups"></span> coups. Quand elle casse, il te reste une dernière proposition.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- JEU -->
+    <section id="ecran-jeu" class="ecran mine" hidden>
+      <div class="cadre">
+        <div id="mur" class="mur">
+          <img id="cache" class="cache" alt="">
+          <div id="blocs" class="blocs" role="group" aria-label="Mur de roche, 9 lignes et 9 colonnes"></div>
+          <div id="eclats" class="eclats" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="panneau">
+        <div class="compteurs">
+          <p class="enjeu"><strong id="enjeu"></strong> <span>points en jeu</span></p>
+          <p id="prochain" class="prochain"></p>
+          <div class="usure" id="usure" role="img"><span id="usure-barre"></span></div>
+        </div>
+        <p id="message" class="message" role="status"></p>
+        <form id="forme" autocomplete="off">
+          <label for="saisie">Qui se cache là ?</label>
+          <input id="saisie" type="text" placeholder="Nom du Pokémon" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+          <div id="suggestions" class="suggestions"></div>
+        </form>
+        <p id="essais" class="essais"></p>
+        <button id="btn-abandon" class="lien" type="button">Donner ma langue au Miaouss</button>
+        <button id="btn-suivant" class="btn principal" hidden></button>
+      </div>
+    </section>
+
+    <!-- FIN -->
+    <section id="ecran-fin" class="ecran carte" hidden>
+      <h2>Retour à la surface !</h2>
+      <p id="score-final" class="score-final"></p>
+      <p id="commentaire"></p>
+      <p id="record-final" class="record"></p>
+      <div class="ligne">
+        <button id="btn-rejouer" class="btn principal">Rejouer</button>
+        <button id="btn-accueil" class="btn">Changer les réglages</button>
+      </div>
+      <ul id="bilan" class="bilan"></ul>
+    </section>
+  </main>
+
+  <footer>Projet de fan gratuit et non officiel. Pokémon, ses images et ses sons appartiennent à Nintendo, Creatures Inc. et GAME FREAK.</footer>
+
+  <script src="../commun/pokemon/noms.js"></script>
+  <script src="../commun/pokemon/images.js"></script>
+  <script src="../commun/son.js"></script>
+  <script src="data/generations.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

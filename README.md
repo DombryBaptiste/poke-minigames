@@ -9,6 +9,7 @@ Aucune installation n'est nécessaire. Pour jouer sans internet, télécharge le
 - [L'épreuve du lieu perdu](https://dombrybaptiste.github.io/poke-minigames/poke-lieu-perdu/) (dossier `poke-lieu-perdu/`)
 - [Qui a crié ?](https://dombrybaptiste.github.io/poke-minigames/poke-cris/) (dossier `poke-cris/`)
 - [Range ton équipe !](https://dombrybaptiste.github.io/poke-minigames/poke-classement/) (dossier `poke-classement/`)
+- [Pokémon sous roche](https://dombrybaptiste.github.io/poke-minigames/poke-mine/) (dossier `poke-mine/`)
 
 ## Organisation
 
