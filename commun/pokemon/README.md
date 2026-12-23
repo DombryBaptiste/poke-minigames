@@ -4,10 +4,20 @@ Pour les 1025 Pokémon, `N` étant le numéro du Pokédex national :
 
 | Quoi | Où | Depuis un jeu |
 |---|---|---|
-| Image (256 px, fond transparent) | `images/N.webp` | `../commun/pokemon/images/25.webp` |
+| Image, dans le style choisi par le joueur | `images.js` | `<script src="../commun/pokemon/images.js"></script>` puis `IMAGES_POKEMON.adresse(25)` |
 | Cri | `cris/N.mp3` | `../commun/pokemon/cris/25.mp3` |
 | Nom français | `noms.js` | `<script src="../commun/pokemon/noms.js"></script>` puis `POKEMON_NOMS[25]` |
 | Statistiques de base (PV, Attaque, Défense, Att. Spé., Déf. Spé., Vitesse) | `stats.js` | `<script src="../commun/pokemon/stats.js"></script>` puis `POKEMON_STATS[25]` |
+
+Les images existent en trois styles (fond transparent). Le joueur choisit dans le hub, et son choix est gardé dans le navigateur :
+
+| Style | Dossier | Taille |
+|---|---|---|
+| Dessins officiels (par défaut) | `images-dessins/` | 256 px au plus |
+| 3D, de Pokémon HOME | `images/` | 256 px au plus |
+| Pixels | `images-pixels/` | 96 px au plus |
+
+Dans un jeu, passe toujours par `IMAGES_POKEMON.adresse(...)` : n'écris pas le dossier en dur. Le style par défaut se change en haut de `images.js` (`PAR_DEFAUT`).
 
 Plusieurs jeux utilisent ces fichiers : ne pas les renommer ni les modifier pour un seul jeu.
 

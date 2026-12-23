@@ -1,10 +1,12 @@
 """Prépare les images, les cris, noms.js, stats.js et poke-cris/data/proches.js. Inutile pour jouer : sert seulement à refaire les données.
 
-Usage : python preparer.py images|cris|stats <dossier-telecharge>
+Usage : python preparer.py images|dessins|pixels|cris|stats <dossier-telecharge>
 Besoin de : pip install numpy pillow soundfile
 Le dossier téléchargé contient (N = numéro du Pokémon) :
   cris/N.ogg    github.com/PokeAPI/cries          cries/pokemon/latest/
-  img/N.png     github.com/PokeAPI/sprites        sprites/pokemon/other/home/
+  img/N.png     github.com/PokeAPI/sprites        sprites/pokemon/other/home/  (pour images)
+                                                 sprites/pokemon/other/official-artwork/  (pour dessins)
+                                                 sprites/pokemon/  (pour pixels)
   noms.csv      github.com/PokeAPI/pokeapi        data/v2/csv/pokemon_species_names.csv
   pokemon_stats.csv  (même endroit que noms.csv, seulement pour stats)
 """
@@ -25,6 +27,26 @@ def image(args):
     im = Image.open(src / f"img/{n}.png").convert("RGBA")
     im.thumbnail((256, 256), Image.LANCZOS)
     im.save(ICI / f"images/{n}.webp", quality=80, method=4)
+
+
+def dessin(args):
+    from PIL import Image
+    n, src = args
+    im = Image.open(src / f"img/{n}.png").convert("RGBA")
+    im.thumbnail((256, 256), Image.LANCZOS)
+    im.save(ICI / f"images-dessins/{n}.webp", quality=80, method=4)
+
+
+def pixel(args):
+    """Enlève le vide autour (sans trop grossir les petits) et garde les pixels exacts."""
+    from PIL import Image
+    n, src = args
+    im = Image.open(src / f"img/{n}.png").convert("RGBA")
+    g, h, d, b = im.getchannel("A").getbbox()
+    cote = max(d - g, b - h, 56)
+    carre = Image.new("RGBA", (cote, cote))
+    carre.paste(im.crop((g, h, d, b)), ((cote - (d - g)) // 2, cote - (b - h)))  # posé en bas
+    carre.save(ICI / f"images-pixels/{n}.webp", lossless=True, method=6)
 
 
 def son(args):
@@ -116,6 +138,6 @@ if __name__ == "__main__":
         sys.exit()
     taches = [(n, src) for n in range(1, NB + 1)]
     with ProcessPoolExecutor(4) as ex:
-        resultats = list(ex.map({"images": image, "cris": son}[quoi], taches, chunksize=16))
+        resultats = list(ex.map({"images": image, "dessins": dessin, "pixels": pixel, "cris": son}[quoi], taches, chunksize=16))
     if quoi == "cris":
         ecrire_donnees(src, resultats)

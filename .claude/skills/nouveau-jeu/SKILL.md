@@ -38,7 +38,7 @@ Le modèle est un point de départ, pas une contrainte. Pour un jeu sans manches
 
 Donne à chaque jeu sa propre ambiance (couleurs, ton des textes, retours visuels) en lien avec son thème. Il ne doit pas ressembler au quiz du modèle.
 
-Pour un jeu Pokémon, les images, cris et noms français des 1025 Pokémon sont déjà dans `commun/pokemon/` (lis son README). Utilise-les avec `../commun/pokemon/...` au lieu d'en télécharger ou d'en copier. `poke-cris/game.js` montre comment faire. Si le jeu a besoin d'autres données utiles à plusieurs jeux (types, tailles...), ajoute-les aussi dans `commun/pokemon/`.
+Pour un jeu Pokémon, les images, cris et noms français des 1025 Pokémon sont déjà dans `commun/pokemon/` (lis son README). Utilise-les avec `../commun/pokemon/...` au lieu d'en télécharger ou d'en copier. Pour les images, passe toujours par `IMAGES_POKEMON.adresse(id)` : le joueur choisit leur style dans le hub, et le jeu doit être joli avec les trois. `poke-cris/game.js` montre comment faire. Si le jeu a besoin d'autres données utiles à plusieurs jeux (types, tailles...), ajoute-les aussi dans `commun/pokemon/`.
 
 Si le jeu demande beaucoup de contenu à placer ou régler à la main, propose un mode éditeur visible seulement en local, comme dans `poke-lieu-perdu/game.js` (`isLocal`).
 

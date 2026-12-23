@@ -26,7 +26,6 @@
   };
   const FINS_GENERATIONS = [151, 251, 386, 493, 649, 721, 809, 905, 1025]; // dernier numéro de chaque génération
 
-  const COMMUN = "../commun/pokemon/";
   const $ = (id) => document.getElementById(id);
   const reglages = { nombre: "10", stat: "aleatoire", difficulte: "normal", generations: [] }; // [] = toutes
   let partie = null;
@@ -241,7 +240,7 @@
     const div = document.createElement("div");
     div.className = "portrait";
     const img = document.createElement("img");
-    img.src = `${COMMUN}images/${p.id}.webp`;
+    img.src = window.IMAGES_POKEMON.adresse(p.id);
     img.alt = "";
     img.draggable = false;
     const nom = document.createElement("span");
