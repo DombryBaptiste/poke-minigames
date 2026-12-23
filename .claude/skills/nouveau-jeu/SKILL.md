@@ -40,6 +40,8 @@ Donne à chaque jeu sa propre ambiance (couleurs, ton des textes, retours visuel
 
 Pour un jeu Pokémon, les images, cris et noms français des 1025 Pokémon sont déjà dans `commun/pokemon/` (lis son README). Utilise-les avec `../commun/pokemon/...` au lieu d'en télécharger ou d'en copier. Pour les images, passe toujours par `IMAGES_POKEMON.adresse(id)` : le joueur choisit leur style dans le hub, et le jeu doit être joli avec les trois. `poke-cris/game.js` montre comment faire. Si le jeu a besoin d'autres données utiles à plusieurs jeux (types, tailles...), ajoute-les aussi dans `commun/pokemon/`.
 
+Si le jeu a du son, charge `../commun/son.js`, mets `<div data-son></div>` dans la barre du haut et crée chaque son avec `SON.creer()` au lieu de `new Audio()` : le joueur règle ainsi le volume une fois pour tous les jeux. Un jeu sans son n'en a pas besoin.
+
 Si le jeu demande beaucoup de contenu à placer ou régler à la main, propose un mode éditeur visible seulement en local, comme dans `poke-lieu-perdu/game.js` (`isLocal`).
 
 N'invente pas de faits dans les données : vérifie ce dont tu n'es pas sûr, ou signale-le. S'il manque des images, dis précisément lesquelles et où les mettre.

@@ -12,6 +12,7 @@ Ou télécharge tout le dépôt et ouvre `poke-cris/index.html` dans ton navigat
 - Propositions : de 1 à 5. Avec une seule proposition, c'est un mode découverte sans points.
 - Méga et formes spéciales : avec ou sans. Seules celles qui ont leur propre cri sont dans le jeu.
 - Le cri se réécoute autant de fois que tu veux.
+- Le volume se règle ou se coupe en haut de la page. Ton choix est gardé, et il est le même dans le hub.
 
 ## Points
 

@@ -5,7 +5,6 @@
   const CLE = "pokeCris.";                  // début des noms dans le stockage du navigateur
   const ROUNDS = [5, 10, 20, 50];           // choix possibles pour le nombre de rounds
   const PROPOSITIONS = [1, 2, 3, 4, 5];     // choix possibles pour le nombre de propositions
-  const VOLUME = 0.6;                       // de 0 à 1
   // Les mauvaises réponses sont tirées parmi les cris les plus ressemblants (24 par Pokémon).
   // Les tout premiers sont sautés pour que ça se ressemble « un peu » : 0 = plus dur.
   const SAUTER = 4;
@@ -47,8 +46,7 @@
   const decouverte = () => reglages.propositions === 1;
 
   // ---------- son ----------
-  const audio = new Audio();
-  audio.volume = VOLUME;
+  const audio = window.SON.creer();         // le volume est réglé par le joueur
   const arreterAnim = () => $("btn-ecouter").classList.remove("joue");
   for (const e of ["ended", "pause", "error"]) audio.addEventListener(e, arreterAnim);
 
@@ -69,6 +67,9 @@
     crier(partie.pokemon.id);
     $("btn-ecouter").classList.add("joue");
   }
+
+  // quand le joueur change le volume : le cri du round, ou Pikachu en dehors d'une partie
+  window.SON.essai = () => { if ($("ecran-jeu").hidden) crier(25); else ecouter(); };
 
   // ---------- accueil ----------
   function creerChoix(nom, valeurs, textes = valeurs) {

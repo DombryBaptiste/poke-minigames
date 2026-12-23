@@ -27,6 +27,7 @@ h1, h2, h3, p { margin: 0; }
 .barre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 20px; background: var(--texte); color: #fff; }
 .barre h1 { font-size: 25px; }
 .lien-hub { padding: 6px 14px; border-radius: 99px; background: #ff9fc0; color: var(--texte); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.barre .reglage-son input { accent-color: #ff9fc0; }
 .infos-partie { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 .infos-partie span { padding: 4px 14px; border-radius: 99px; background: #fff; color: var(--texte); font-weight: 700; white-space: nowrap; }
 
@@ -81,6 +82,8 @@ legend { padding: 0 0 8px; font-weight: 700; }
 
 @media (max-width: 560px) {
   .barre { padding: 10px 14px; }
+  /* en partie, le réglage du son prend la place du titre */
+  .barre:has(.infos-partie:not([hidden])) h1 { display: none; }
   .infos-partie { width: 100%; margin: 0; }
   .infos-partie .btn { margin-left: auto; }
   #ecran-jeu { gap: 10px; }
