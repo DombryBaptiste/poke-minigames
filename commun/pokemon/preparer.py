@@ -1,6 +1,6 @@
-"""Prépare les images, les cris, noms.js, stats.js et poke-cris/data/. formes.js est écrit à la main. Inutile pour jouer : sert seulement à refaire les données.
+"""Prépare les images, les cris, noms.js, stats.js, infos.js et poke-cris/data/. formes.js est écrit à la main. Inutile pour jouer : sert seulement à refaire les données.
 
-Usage : python preparer.py images|dessins|images-grandes|dessins-grandes|pixels|cris|stats <dossier-telecharge>
+Usage : python preparer.py images|dessins|images-grandes|dessins-grandes|pixels|cris|stats|infos <dossier-telecharge>
 Besoin de : pip install numpy pillow soundfile
 Le dossier téléchargé contient (N = numéro du Pokémon) :
   cris/N.ogg    github.com/PokeAPI/cries          cries/pokemon/latest/
@@ -9,6 +9,8 @@ Le dossier téléchargé contient (N = numéro du Pokémon) :
                                                  sprites/pokemon/  (pour pixels)
   noms.csv      github.com/PokeAPI/pokeapi        data/v2/csv/pokemon_species_names.csv
   pokemon_stats.csv  (même endroit que noms.csv, seulement pour stats)
+  pokemon.csv, pokemon_types.csv, pokemon_species.csv, pokemon_evolution.csv,
+  pokemon_forms.csv, pokemon_stats.csv  (même endroit, seulement pour infos)
 """
 import csv, json, re, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -20,6 +22,12 @@ PROCHES = ICI.parent.parent / "poke-cris/data"
 NB = 1025
 VOISINS = 24          # nombre de cris ressemblants gardés par Pokémon
 QUASI_PAREIL = 0.35   # en dessous de cette part de la distance médiane : trop pareil, donc injuste
+
+TYPES = ["Normal", "Combat", "Vol", "Poison", "Sol", "Roche", "Insecte", "Spectre", "Acier", "Feu", "Eau", "Plante",
+         "Électrik", "Psy", "Glace", "Dragon", "Ténèbres", "Fée"]  # dans l'ordre des numéros de PokéAPI
+# numéros des pierres sur PokéAPI : soleil, lune, feu, foudre, eau, plante, éclat, nuit, aube, glace
+PIERRES = {"80", "81", "82", "83", "84", "85", "107", "108", "109", "885"}
+REGIONS = {"alola": (" d'Alola", 7), "galar": (" de Galar", 8), "hisui": (" de Hisui", 8), "paldea": (" de Paldea", 9)}
 
 
 def reduire(args, dossier, cote=256):
@@ -78,6 +86,11 @@ def lire_formes():
     """Numéros des formes de formes.js, en séparant celles qui ont leur propre cri."""
     lignes = re.findall(r"^  (\d+): .*cri: (true|false)", (ICI / "formes.js").read_text(encoding="utf-8"), re.M)
     return [int(n) for n, _ in lignes], [int(n) for n, cri in lignes if cri == "true"]
+
+
+def lire_regionales():
+    """Numéros des formes régionales d'infos.js : elles ont toutes une image, même celles absentes de formes.js."""
+    return [int(n) for n in re.findall(r"^  (\d+): { espece", (ICI / "infos.js").read_text(encoding="utf-8"), re.M)]
 
 
 def ecrire_proches(fichier, variable, quoi, numeros, tout, mediane):
@@ -139,14 +152,82 @@ def ecrire_stats(src):
         encoding="utf-8", newline="\n")
 
 
+def ecrire_infos(src):
+    def lire(nom):
+        with open(src / f"{nom}.csv", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+
+    noms = dict(re.findall(r'^  (\d+): "(.*)",$', (ICI / "noms.js").read_text(encoding="utf-8"), re.M))
+    especes = {l["id"]: l for l in lire("pokemon_species")}
+    code_forme = {l["id"]: l["identifier"] for l in lire("pokemon_forms")}
+
+    def region(code):
+        """La région d'une forme régionale, à partir de son nom anglais (rien pour les autres formes)."""
+        m = re.search(r"-(alola|galar|hisui|paldea)", code)
+        return m and not re.search(r"totem|cap|zen", code) and m[1]
+
+    infos = {}   # nom anglais -> infos, pour les formes normales et régionales
+    par_id = {}
+    for l in lire("pokemon"):
+        r = region(l["identifier"])
+        if int(l["id"]) > NB and not r:
+            continue
+        e = especes[l["species_id"]]
+        par_id[l["id"]] = infos[l["identifier"]] = {
+            "id": int(l["id"]), "espece": int(e["id"]), "region": r, "types": [], "stats": [0] * 6,
+            "nom": noms[e["id"]] + (REGIONS[r][0] if r else ""), "gen": REGIONS[r][1] if r else int(e["generation_id"]),
+            "taille": int(l["height"]) / 10, "poids": int(l["weight"]) / 10, "de": int(e["evolves_from_species_id"] or 0),
+            "evolue": False, "pierre": False, "rare": e["is_legendary"] == "1" or e["is_mythical"] == "1"}
+    for l in sorted(lire("pokemon_types"), key=lambda l: int(l["slot"])):  # le type principal en premier
+        if l["pokemon_id"] in par_id:
+            par_id[l["pokemon_id"]]["types"].append(TYPES[int(l["type_id"]) - 1])
+    for l in lire("pokemon_stats"):
+        if l["pokemon_id"] in par_id and int(l["stat_id"]) <= 6:
+            par_id[l["pokemon_id"]]["stats"][int(l["stat_id"]) - 1] = int(l["base_stat"])
+    for l in lire("pokemon_evolution"):
+        # sans forme régionale indiquée, il s'agit de la forme normale
+        avant, apres = (code_forme.get(l[c], "") for c in ("required_pokemon_form_id", "evolved_pokemon_form_id"))
+        avant = infos[avant] if region(avant) else par_id[especes[l["evolved_species_id"]]["evolves_from_species_id"]]
+        apres = infos[apres] if region(apres) else par_id[l["evolved_species_id"]]
+        avant["evolue"] = True
+        apres["pierre"] |= l["trigger_item_id"] in PIERRES
+
+    def ligne(i):
+        assert i["types"] and i["taille"] and i["poids"] and all(i["stats"]), f"infos incomplètes : {i}"
+        t = f"  {i['id']}: {{ "
+        t += f'espece: {i["espece"]}, nom: {json.dumps(i["nom"], ensure_ascii=False)}, ' if i["region"] else ""
+        t += f"types: {json.dumps(i['types'], ensure_ascii=False)}, gen: {i['gen']}, taille: {i['taille']:g}, poids: {i['poids']:g}"
+        t += f", stats: {i['stats']}" if i["region"] else ""
+        t += f", de: {i['de']}" if i["de"] else ""
+        return t + "".join(f", {c}: true" for c in ("evolue", "pierre", "rare") if i[c]) + " },\n"
+
+    toutes = sorted(infos.values(), key=lambda i: i["id"])
+    (ICI / "infos.js").write_text(
+        "// Fichier créé par preparer.py. Infos sur la forme normale de chaque Pokémon : POKEMON_INFOS[25] donne celles de Pikachu.\n"
+        "// types : le principal en premier ; gen : génération ; taille en mètres ; poids en kilos ;\n"
+        "// de : numéro du Pokémon dont il est l'évolution ; evolue : true s'il peut encore évoluer ;\n"
+        "// pierre : true s'il s'obtient avec une pierre d'évolution ; rare : true s'il est légendaire ou fabuleux.\n"
+        "// Ces quatre-là sont absents quand il n'y a rien à dire.\n"
+        "window.POKEMON_INFOS = {\n" + "".join(ligne(i) for i in toutes if not i["region"]) + "};\n\n"
+        "// Formes régionales, avec les mêmes infos. espece : numéro du Pokémon normal ; gen : génération où la forme est apparue ;\n"
+        "// stats : dans le même ordre que stats.js. Toutes ont une image dans les trois styles.\n"
+        "window.POKEMON_REGIONALES = {\n" + "".join(ligne(i) for i in toutes if i["region"]) + "};\n",
+        encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
     quoi, src = sys.argv[1], Path(sys.argv[2])
     if quoi == "stats":
         ecrire_stats(src)
         sys.exit()
+    if quoi == "infos":
+        ecrire_infos(src)
+        sys.exit()
     formes, avec_cri = lire_formes()
     if quoi.endswith("-grandes"):
         formes = []  # seulement les 1025 Pokémon normaux
+    elif quoi != "cris":
+        formes = sorted({*formes, *lire_regionales()})
     numeros = [*range(1, NB + 1), *(avec_cri if quoi == "cris" else formes)]
     taches = [(n, src) for n in numeros]
     with ProcessPoolExecutor(4) as ex:

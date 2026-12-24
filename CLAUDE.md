@@ -3,7 +3,7 @@
 Un seul dépôt git pour tous les mini-jeux de navigateur, publié sur GitHub Pages : https://dombrybaptiste.github.io/poke-minigames/
 
 - racine (`index.html`, `style.css`, `hub.js`, `jeux.js`, `images/`) : le hub, qui liste tous les jeux (une fiche par jeu dans `jeux.js`).
-- `commun/pokemon/` : images, cris, noms et statistiques des 1025 Pokémon, des Méga et des formes alternatives, partagés par tous les jeux (voir son README).
+- `commun/pokemon/` : images, cris, noms, statistiques et infos (types, génération, taille, poids, évolutions) des 1025 Pokémon, des Méga et des formes alternatives, partagés par tous les jeux (voir son README).
   Pour afficher un Pokémon, un jeu utilise `IMAGES_POKEMON.adresse(id)` (`commun/pokemon/images.js`) : le joueur choisit le style des images dans le hub.
 - `commun/son.js` : réglage du volume, partagé par le hub et les jeux. Un jeu avec du son met `<div data-son></div>` toujours visible dans sa page et crée ses sons avec `SON.creer()`, jamais `new Audio()`.
 - les autres dossiers : un jeu chacun, en ligne à `https://dombrybaptiste.github.io/poke-minigames/<dossier>/`.

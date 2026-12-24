@@ -9,9 +9,11 @@ Pour les 1025 Pokémon, `N` étant le numéro du Pokédex national :
 | Cri | `cris/N.mp3` | `../commun/pokemon/cris/25.mp3` |
 | Nom français | `noms.js` | `<script src="../commun/pokemon/noms.js"></script>` puis `POKEMON_NOMS[25]` |
 | Statistiques de base (PV, Attaque, Défense, Att. Spé., Déf. Spé., Vitesse) | `stats.js` | `<script src="../commun/pokemon/stats.js"></script>` puis `POKEMON_STATS[25]` |
+| Types, génération, taille, poids, évolution, légendaire ou fabuleux (forme normale) | `infos.js` | `<script src="../commun/pokemon/infos.js"></script>` puis `POKEMON_INFOS[25]` |
+| Les mêmes infos pour les formes régionales, avec leur nom et leurs stats | `infos.js` | `POKEMON_REGIONALES[10104]` |
 | Méga et formes alternatives (nom, Pokémon d'origine, stats) | `formes.js` | `<script src="../commun/pokemon/formes.js"></script>` puis `POKEMON_FORMES[10033]` |
 
-Les 95 Méga et 83 formes ont un numéro à partir de 10001 et leurs images dans les trois styles, comme les autres : `IMAGES_POKEMON.adresse(10033)`. Une forme alternative n'est gardée que si son cri ou ses statistiques changent par rapport à l'original (et certaines sont écartées par choix). Quand `cri` vaut `false`, le cri est celui du Pokémon d'origine et il n'y a pas de fichier.
+Les 95 Méga et 83 formes ont un numéro à partir de 10001 et leurs images dans les trois styles, comme les autres : `IMAGES_POKEMON.adresse(10033)`. Les 20 formes régionales qui sont seulement dans `infos.js` (Goupix d'Alola, Galopa de Galar...) ont aussi leurs images. Elles n'ont pas de fichier de cri, car c'est le même que celui du Pokémon d'origine (`espece`). Dans `formes.js`, une forme alternative n'est gardée que si son cri ou ses statistiques changent par rapport à l'original (et certaines sont écartées par choix). Quand `cri` vaut `false`, le cri est celui du Pokémon d'origine et il n'y a pas de fichier.
 
 Les images existent en trois styles (fond transparent). Le joueur choisit dans le hub, et son choix est gardé dans le navigateur :
 
