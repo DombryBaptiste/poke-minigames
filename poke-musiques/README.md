@@ -1,6 +1,6 @@
 # Où ça joue ?
 
-Une musique de Pokémon démarre : il faut retrouver le lieu où elle joue. Tu choisis une génération : la 1re (Kanto dans Rouge et Bleu) ou la 4e, qui mélange Diamant, Perle et Platine (Sinnoh) avec HeartGold et SoulSilver (Johto et Kanto). Quand deux jeux sont mélangés, chaque lieu porte l'étiquette de son jeu.
+Une musique de Pokémon démarre : il faut retrouver le lieu où elle joue, ou l'adversaire si c'est un combat. Tu choisis une génération : la 1re (Kanto dans Rouge et Bleu) ou la 4e, qui mélange Diamant, Perle et Platine (Sinnoh) avec HeartGold et SoulSilver (Johto et Kanto). Quand deux jeux sont mélangés, chaque lieu porte l'étiquette de son jeu.
 
 ## Jouer
 
@@ -150,6 +150,47 @@ La deuxième colonne donne le nom de la piste dans l'album officiel « Pokémon 
 | `salle-de-danse.mp3` | Ecruteak Dance Theater | Salle de Danse |
 | `aquaria.mp3` | S.S. Aqua | L'Aquaria |
 | `pokeathlon.mp3` | Pokéathlon: In the Pokéathlon Dome | Dôme Pokéathlon |
+
+### Combats
+
+Les combats de Sinnoh vont dans `sons/gen4/`, ceux de HeartGold et SoulSilver dans `sons/hgss/`.
+
+| Fichier dans `sons/gen4/` | Piste (album de Diamant, Perle et Platine) | Contre qui |
+|---|---|---|
+| `combat-sauvage.mp3` | Battle! (Wild Pokémon) | Pokémon sauvage |
+| `combat-dresseur.mp3` | Battle! (Trainer Battle) | Dresseur |
+| `combat-rival.mp3` | Battle! (Rival) | Barry |
+| `combat-champion-arene.mp3` | Battle! (Gym Leader) | Pierrick, Flo, Mélina, Kiméra, Lovis, Charles, Gladys, Tanguy |
+| `combat-galaxie.mp3` | Battle! (Team Galactic) | Sbire Galaxie |
+| `combat-commandant.mp3` | Battle! (Team Galactic Commander) | Mars, Jupiter, Saturne |
+| `combat-helio.mp3` | Battle! (Team Galactic Boss) | Hélio |
+| `combat-conseil-4.mp3` | Battle! (Elite Four) | Aaron, Terry, Adrien, Lucio |
+| `combat-cynthia.mp3` | Battle! (Champion) | Cynthia |
+| `combat-dialga-palkia.mp3` | Battle! (Dialga - Palkia) | Dialga, Palkia |
+| `combat-gardiens-lacs.mp3` | Battle! (Azelf - Mesprit - Uxie) | Créhelf, Créfollet, Créfadet |
+| `combat-legendaire.mp3` | Battle! (Legendary Pokémon) | Heatran, Regigigas, Darkrai, Motisma |
+| `combat-arceus.mp3` | Arceus | Arceus |
+| `combat-giratina.mp3` | Battle! (Giratina), dans Platine | Giratina |
+| `combat-regis.mp3` | Battle! (Regirock - Regice - Registeel), dans Platine | Regirock, Regice, Registeel |
+| `combat-zone-de-combat.mp3` | Battle! (Frontier Brain), dans Platine | Dahlia, Percila et Parsley |
+
+| Fichier dans `sons/hgss/` | Piste de l'album | Contre qui |
+|---|---|---|
+| `combat-sauvage-johto.mp3` | 1-10 Battle! (Wild Pokémon - Johto) | Pokémon sauvage (Johto) |
+| `combat-dresseur-johto.mp3` | 1-18 Battle! (Trainer - Johto) | Dresseur (Johto) |
+| `combat-rocket.mp3` | 1-35 Battle! (Team Rocket) | Sbire Rocket |
+| `combat-silver.mp3` | 1-38 Battle! (Rival) | Silver |
+| `combat-champion-johto.mp3` | 1-43 Battle! (Gym Leader - Johto) | Albert, Hector, Blanche, Mortimer, Chuck, Jasmine, Frédo, Sandra, Clément, Koga, Aldo, Marion |
+| `combat-raikou.mp3` | 1-70 Battle! (Raikou) | Raikou |
+| `combat-entei.mp3` | 1-85 Battle! (Entei) | Entei |
+| `combat-ho-oh.mp3` | 1-89 Battle! (Ho-Oh) | Ho-Oh |
+| `combat-champion-kanto.mp3` | 2-04 Battle! (Gym Leader - Kanto) | Pierre, Ondine, Major Bob, Erika, Jeannine, Morgane, Auguste, Blue |
+| `combat-sauvage-kanto.mp3` | 2-07 Battle! (Wild Pokémon - Kanto) | Pokémon sauvage (Kanto) |
+| `combat-suicune.mp3` | 2-13 Battle! (Suicune) | Suicune |
+| `combat-dresseur-kanto.mp3` | 2-29 Battle! (Trainer - Kanto) | Dresseur (Kanto) |
+| `combat-lugia.mp3` | 2-75 Battle! (Lugia) | Lugia |
+| `combat-peter-red.mp3` | 2-78 Battle! (Champion) | Peter, Red |
+| `combat-super-anciens.mp3` | 2-82 Battle! (Super-Ancient Pokémon) | Kyogre, Groudon, Rayquaza |
 
 Beaucoup de routes et de villes ont le même air avec un autre arrangement : elles sont sur la même ligne.
 

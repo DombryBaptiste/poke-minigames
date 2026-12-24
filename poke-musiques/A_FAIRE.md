@@ -17,6 +17,9 @@ HeartGold et SoulSilver (Johto et Kanto) : le code, les lieux, les images et les
 - [ ] HGSS : Labo du Prof. Orme, Zone de Combat et Tour de Combat (images à trouver).
 - [ ] HGSS : Route 17 (musique du vélo), Route 2 (image à découper).
 
+- [ ] Combats de la 1re génération.
+- [ ] HGSS : combat de la Zone de Combat, sans doute la même musique que dans Platine.
+
 ## À vérifier à l'oreille
 
 Ces musiques ont été associées d'après leur nom dans les données du jeu :

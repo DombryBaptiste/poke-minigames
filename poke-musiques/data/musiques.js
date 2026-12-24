@@ -31,6 +31,7 @@
     { id: "ville", nom: "Villes" },
     { id: "donjon", nom: "Grottes et donjons" },
     { id: "batiment", nom: "Bâtiments" },
+    { id: "combat", nom: "Combats" },   // ici, les « lieux » sont des adversaires
   ];
 
   window.MUSIQUES = [
@@ -120,6 +121,24 @@
     // musique de Platine (elle est différente dans Diamant et Perle)
     { jeu: "dpp", categorie: "batiment", id: "terminal-mondial", lieux: [lieu("Terminal Mondial", "terminal-mondial")] },
 
+    // combats. Giratina, les Regis et la Zone de Combat : musiques de Platine
+    { jeu: "dpp", categorie: "combat", id: "combat-sauvage", lieux: [lieu("Pokémon sauvage", "combat-pokemon-sauvage")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-dresseur", lieux: [lieu("Dresseur", "combat-dresseur")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-rival", lieux: [lieu("Barry", "combat-barry")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-champion-arene", lieux: [lieu("Pierrick", "combat-pierrick"), lieu("Flo", "combat-flo"), lieu("Mélina", "combat-melina"), lieu("Kiméra", "combat-kimera"), lieu("Lovis", "combat-lovis"), lieu("Charles", "combat-charles"), lieu("Gladys", "combat-gladys"), lieu("Tanguy", "combat-tanguy")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-galaxie", lieux: [lieu("Sbire Galaxie", "combat-sbire-galaxie")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-commandant", lieux: [lieu("Mars", "combat-mars"), lieu("Jupiter", "combat-jupiter"), lieu("Saturne", "combat-saturne")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-helio", lieux: [lieu("Hélio", "combat-helio")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-conseil-4", lieux: [lieu("Aaron", "combat-aaron"), lieu("Terry", "combat-terry"), lieu("Adrien", "combat-adrien"), lieu("Lucio", "combat-lucio")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-cynthia", lieux: [lieu("Cynthia", "combat-cynthia")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-dialga-palkia", lieux: [lieu("Dialga", "combat-dialga"), lieu("Palkia", "combat-palkia")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-gardiens-lacs", lieux: [lieu("Créhelf", "combat-crehelf"), lieu("Créfollet", "combat-crefollet"), lieu("Créfadet", "combat-crefadet")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-legendaire", lieux: [lieu("Heatran", "combat-heatran"), lieu("Regigigas", "combat-regigigas"), lieu("Darkrai", "combat-darkrai"), lieu("Motisma", "combat-motisma")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-arceus", lieux: [lieu("Arceus", "combat-arceus")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-giratina", lieux: [lieu("Giratina", "combat-giratina")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-regis", lieux: [lieu("Regirock", "combat-regirock"), lieu("Regice", "combat-regice"), lieu("Registeel", "combat-registeel")] },
+    { jeu: "dpp", categorie: "combat", id: "combat-zone-de-combat", lieux: [lieu("Dahlia", "combat-dahlia"), lieu("Percila et Parsley", "combat-percila-et-parsley")] },
+
     // ---------- 4e génération : Johto et Kanto (HeartGold et SoulSilver), musiques de jour ----------
     { jeu: "hgss", categorie: "route", id: "route-29", lieux: routes(29) },
     { jeu: "hgss", categorie: "route", id: "route-30", lieux: routes(30, 31, 32, 33) },
@@ -175,5 +194,22 @@
     { jeu: "hgss", categorie: "batiment", id: "salle-de-danse", lieux: [lieu("Salle de Danse", "salle-de-danse")] },
     { jeu: "hgss", categorie: "batiment", id: "aquaria", lieux: [lieu("L'Aquaria", "aquaria")] },
     { jeu: "hgss", categorie: "batiment", id: "pokeathlon", lieux: [lieu("Dôme Pokéathlon", "pokeathlon")] },
+
+    // combats. La Zone de Combat est absente exprès : elle semble avoir la même musique que dans Platine
+    { jeu: "hgss", categorie: "combat", id: "combat-sauvage-johto", lieux: [lieu("Pokémon sauvage (Johto)", "combat-pokemon-sauvage-johto")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-dresseur-johto", lieux: [lieu("Dresseur (Johto)", "combat-dresseur-johto")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-rocket", lieux: [lieu("Sbire Rocket", "combat-sbire-rocket")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-silver", lieux: [lieu("Silver", "combat-silver")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-champion-johto", lieux: [lieu("Albert", "combat-albert"), lieu("Hector", "combat-hector"), lieu("Blanche", "combat-blanche"), lieu("Mortimer", "combat-mortimer"), lieu("Chuck", "combat-chuck"), lieu("Jasmine", "combat-jasmine"), lieu("Frédo", "combat-fredo"), lieu("Sandra", "combat-sandra"), lieu("Clément", "combat-clement"), lieu("Koga", "combat-koga"), lieu("Aldo", "combat-aldo"), lieu("Marion", "combat-marion")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-raikou", lieux: [lieu("Raikou", "combat-raikou")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-entei", lieux: [lieu("Entei", "combat-entei")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-ho-oh", lieux: [lieu("Ho-Oh", "combat-ho-oh")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-champion-kanto", lieux: [lieu("Pierre", "combat-pierre"), lieu("Ondine", "combat-ondine"), lieu("Major Bob", "combat-major-bob"), lieu("Erika", "combat-erika"), lieu("Jeannine", "combat-jeannine"), lieu("Morgane", "combat-morgane"), lieu("Auguste", "combat-auguste"), lieu("Blue", "combat-blue")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-sauvage-kanto", lieux: [lieu("Pokémon sauvage (Kanto)", "combat-pokemon-sauvage-kanto")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-suicune", lieux: [lieu("Suicune", "combat-suicune")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-dresseur-kanto", lieux: [lieu("Dresseur (Kanto)", "combat-dresseur-kanto")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-lugia", lieux: [lieu("Lugia", "combat-lugia")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-peter-red", lieux: [lieu("Peter", "combat-peter"), lieu("Red", "combat-red")] },
+    { jeu: "hgss", categorie: "combat", id: "combat-super-anciens", lieux: [lieu("Kyogre", "combat-kyogre"), lieu("Groudon", "combat-groudon"), lieu("Rayquaza", "combat-rayquaza")] },
   ];
 })();
