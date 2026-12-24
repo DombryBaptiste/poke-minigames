@@ -1,17 +1,29 @@
 // Une ligne par musique. Le jeu ne mélange jamais deux générations ni deux catégories dans une question.
-// - id : nom du fichier son, dans sons/gen<gen>/<id>.mp3
-// - lieux : tous les endroits où cette musique joue. L'image est images/gen<gen>/<image>.webp
+// - jeu : l'id du jeu dans JEUX (ci-dessous), qui donne aussi le dossier des sons et des images
+// - id : nom du fichier son, dans sons/<dossier>/<id>.mp3
+// - lieux : tous les endroits où cette musique joue. L'image est images/<dossier>/<image>.webp
 // Deux lieux qui partagent la même musique sont donc sur la même ligne : ils ne sont jamais proposés ensemble.
+// Dans HGSS, un même air a souvent plusieurs arrangements : ils comptent aussi comme une seule musique.
 // Sources : https://github.com/pret/pokered (data/maps/songs.asm) pour Kanto,
-// https://github.com/pret/pokediamond et https://github.com/pret/pokeplatinum (musique de chaque carte) pour Sinnoh.
+// https://github.com/pret/pokediamond et https://github.com/pret/pokeplatinum (musique de chaque carte) pour Sinnoh,
+// https://github.com/pret/pokeheartgold (src/data/map_headers.h) et https://github.com/pret/pokecrystal (data/maps/maps.asm) pour HGSS.
 (() => {
   "use strict";
   const lieu = (nom, image) => ({ nom, image });
   const routes = (...numeros) => numeros.map((n) => lieu("Route " + n, "route-" + n));
 
-  window.REGIONS = [
-    { gen: 1, nom: "Kanto", jeux: "Rouge et Bleu", prof: "Chen" },
-    { gen: 4, nom: "Sinnoh", jeux: "Diamant, Perle et Platine", prof: "Sorbier" },
+  // etiquette : affichée sur les lieux quand les jeux sont mélangés
+  window.JEUX = [
+    { id: "rb", gen: 1, dossier: "gen1", etiquette: "RB", nom: "Kanto", jeux: "Rouge et Bleu", prof: "Chen" },
+    { id: "dpp", gen: 4, dossier: "gen4", etiquette: "DPP", nom: "Sinnoh", jeux: "Diamant, Perle et Platine", prof: "Sorbier" },
+    { id: "hgss", gen: 4, dossier: "hgss", etiquette: "HGSS", nom: "Johto et Kanto", jeux: "HeartGold et SoulSilver", prof: "Orme" },
+  ];
+
+  // Les choix de l'accueil. Les jeux d'une génération sont mélangés.
+  // id : aussi utilisé dans le nom des records, à ne pas changer.
+  window.GENERATIONS = [
+    { id: "gen1", jeux: ["rb"], bouton: "1re génération" },
+    { id: "gen4", jeux: ["dpp", "hgss"], bouton: "4e génération" },
   ];
 
   window.CATEGORIES = [
@@ -23,89 +35,145 @@
 
   window.MUSIQUES = [
     // ---------- 1re génération : Kanto ----------
-    { gen: 1, categorie: "route", id: "route-1", lieux: routes(1, 2) },
-    { gen: 1, categorie: "route", id: "route-3", lieux: routes(3, 4, 5, 6, 7, 8, 9, 10, 16, 17, 18, 22) },
-    { gen: 1, categorie: "route", id: "route-11", lieux: routes(11, 12, 13, 14, 15) },
-    { gen: 1, categorie: "route", id: "route-24", lieux: routes(24, 25) },
+    { jeu: "rb", categorie: "route", id: "route-1", lieux: routes(1, 2) },
+    { jeu: "rb", categorie: "route", id: "route-3", lieux: routes(3, 4, 5, 6, 7, 8, 9, 10, 16, 17, 18, 22) },
+    { jeu: "rb", categorie: "route", id: "route-11", lieux: routes(11, 12, 13, 14, 15) },
+    { jeu: "rb", categorie: "route", id: "route-24", lieux: routes(24, 25) },
     // même morceau que le Plateau Indigo, qui est rangé dans les villes
-    { gen: 1, categorie: "route", id: "plateau-indigo", lieux: routes(23) },
+    { jeu: "rb", categorie: "route", id: "plateau-indigo", lieux: routes(23) },
 
-    { gen: 1, categorie: "ville", id: "bourg-palette", lieux: [lieu("Bourg Palette", "bourg-palette")] },
-    { gen: 1, categorie: "ville", id: "jadielle", lieux: [lieu("Jadielle", "jadielle"), lieu("Argenta", "argenta"), lieu("Safrania", "safrania")] },
-    { gen: 1, categorie: "ville", id: "azuria", lieux: [lieu("Azuria", "azuria"), lieu("Parmanie", "parmanie")] },
-    { gen: 1, categorie: "ville", id: "carmin-sur-mer", lieux: [lieu("Carmin sur Mer", "carmin-sur-mer")] },
-    { gen: 1, categorie: "ville", id: "lavanville", lieux: [lieu("Lavanville", "lavanville")] },
-    { gen: 1, categorie: "ville", id: "celadopole", lieux: [lieu("Céladopole", "celadopole")] },
-    { gen: 1, categorie: "ville", id: "cramois-ile", lieux: [lieu("Cramois'Île", "cramois-ile")] },
-    { gen: 1, categorie: "ville", id: "plateau-indigo", lieux: [lieu("Plateau Indigo", "plateau-indigo")] },
+    { jeu: "rb", categorie: "ville", id: "bourg-palette", lieux: [lieu("Bourg Palette", "bourg-palette")] },
+    { jeu: "rb", categorie: "ville", id: "jadielle", lieux: [lieu("Jadielle", "jadielle"), lieu("Argenta", "argenta"), lieu("Safrania", "safrania")] },
+    { jeu: "rb", categorie: "ville", id: "azuria", lieux: [lieu("Azuria", "azuria"), lieu("Parmanie", "parmanie")] },
+    { jeu: "rb", categorie: "ville", id: "carmin-sur-mer", lieux: [lieu("Carmin sur Mer", "carmin-sur-mer")] },
+    { jeu: "rb", categorie: "ville", id: "lavanville", lieux: [lieu("Lavanville", "lavanville")] },
+    { jeu: "rb", categorie: "ville", id: "celadopole", lieux: [lieu("Céladopole", "celadopole")] },
+    { jeu: "rb", categorie: "ville", id: "cramois-ile", lieux: [lieu("Cramois'Île", "cramois-ile")] },
+    { jeu: "rb", categorie: "ville", id: "plateau-indigo", lieux: [lieu("Plateau Indigo", "plateau-indigo")] },
 
-    { gen: 1, categorie: "donjon", id: "foret-de-jade", lieux: [lieu("Forêt de Jade", "foret-de-jade"), lieu("Cave Taupiqueur", "cave-taupiqueur"), lieu("Îles Écume", "iles-ecume")] },
-    { gen: 1, categorie: "donjon", id: "mont-selenite", lieux: [lieu("Mont Sélénite", "mont-selenite"), lieu("Route Victoire", "route-victoire")] },
-    { gen: 1, categorie: "donjon", id: "repaire-rocket", lieux: [lieu("Repaire Rocket", "repaire-rocket"), lieu("Centrale", "centrale"), lieu("Grotte Inconnue", "grotte-inconnue")] },
-    { gen: 1, categorie: "donjon", id: "tour-pokemon", lieux: [lieu("Tour Pokémon", "tour-pokemon")] },
-    { gen: 1, categorie: "donjon", id: "manoir-pokemon", lieux: [lieu("Manoir Pokémon", "manoir-pokemon")] },
-    { gen: 1, categorie: "donjon", id: "parc-safari", lieux: [lieu("Parc Safari", "parc-safari")] },
+    { jeu: "rb", categorie: "donjon", id: "foret-de-jade", lieux: [lieu("Forêt de Jade", "foret-de-jade"), lieu("Cave Taupiqueur", "cave-taupiqueur"), lieu("Îles Écume", "iles-ecume")] },
+    { jeu: "rb", categorie: "donjon", id: "mont-selenite", lieux: [lieu("Mont Sélénite", "mont-selenite"), lieu("Route Victoire", "route-victoire")] },
+    { jeu: "rb", categorie: "donjon", id: "repaire-rocket", lieux: [lieu("Repaire Rocket", "repaire-rocket"), lieu("Centrale", "centrale"), lieu("Grotte Inconnue", "grotte-inconnue")] },
+    { jeu: "rb", categorie: "donjon", id: "tour-pokemon", lieux: [lieu("Tour Pokémon", "tour-pokemon")] },
+    { jeu: "rb", categorie: "donjon", id: "manoir-pokemon", lieux: [lieu("Manoir Pokémon", "manoir-pokemon")] },
+    { jeu: "rb", categorie: "donjon", id: "parc-safari", lieux: [lieu("Parc Safari", "parc-safari")] },
 
-    { gen: 1, categorie: "batiment", id: "centre-pokemon", lieux: [lieu("Centre Pokémon", "centre-pokemon")] },
-    { gen: 1, categorie: "batiment", id: "arene", lieux: [lieu("Arène", "arene")] },
-    { gen: 1, categorie: "batiment", id: "labo-chen", lieux: [lieu("Labo du Prof. Chen", "labo-chen")] },
-    { gen: 1, categorie: "batiment", id: "sylphe", lieux: [lieu("Sylphe SARL", "sylphe")] },
-    { gen: 1, categorie: "batiment", id: "casino", lieux: [lieu("Casino", "casino")] },
-    { gen: 1, categorie: "batiment", id: "l-oceane", lieux: [lieu("L'Océane", "l-oceane")] },
+    { jeu: "rb", categorie: "batiment", id: "centre-pokemon", lieux: [lieu("Centre Pokémon", "centre-pokemon")] },
+    { jeu: "rb", categorie: "batiment", id: "arene", lieux: [lieu("Arène", "arene")] },
+    { jeu: "rb", categorie: "batiment", id: "labo-chen", lieux: [lieu("Labo du Prof. Chen", "labo-chen")] },
+    { jeu: "rb", categorie: "batiment", id: "sylphe", lieux: [lieu("Sylphe SARL", "sylphe")] },
+    { jeu: "rb", categorie: "batiment", id: "casino", lieux: [lieu("Casino", "casino")] },
+    { jeu: "rb", categorie: "batiment", id: "l-oceane", lieux: [lieu("L'Océane", "l-oceane")] },
 
     // ---------- 4e génération : Sinnoh (Diamant, Perle et Platine), musiques de jour ----------
-    { gen: 4, categorie: "route", id: "route-201", lieux: routes(201, 202, 219) },
-    { gen: 4, categorie: "route", id: "route-203", lieux: routes(203, 204, 218) },
-    { gen: 4, categorie: "route", id: "route-205", lieux: routes(205) },
-    { gen: 4, categorie: "route", id: "route-206", lieux: [...routes(206, 207, 208, 221), lieu("Chenal 220", "chenal-220")] },
-    { gen: 4, categorie: "route", id: "route-209", lieux: routes(209, 212, 222) },
-    { gen: 4, categorie: "route", id: "route-210", lieux: [...routes(210, 214, 215, 224), lieu("Chenal 223", "chenal-223")] },
-    { gen: 4, categorie: "route", id: "route-216", lieux: routes(216, 217) },
-    { gen: 4, categorie: "route", id: "route-225", lieux: [...routes(225, 227), lieu("Chenal 226", "chenal-226")] },
-    { gen: 4, categorie: "route", id: "route-228", lieux: [...routes(228, 229), lieu("Chenal 230", "chenal-230")] },
+    { jeu: "dpp", categorie: "route", id: "route-201", lieux: routes(201, 202, 219) },
+    { jeu: "dpp", categorie: "route", id: "route-203", lieux: routes(203, 204, 218) },
+    { jeu: "dpp", categorie: "route", id: "route-205", lieux: routes(205) },
+    { jeu: "dpp", categorie: "route", id: "route-206", lieux: [...routes(206, 207, 208, 221), lieu("Chenal 220", "chenal-220")] },
+    { jeu: "dpp", categorie: "route", id: "route-209", lieux: routes(209, 212, 222) },
+    { jeu: "dpp", categorie: "route", id: "route-210", lieux: [...routes(210, 214, 215, 224), lieu("Chenal 223", "chenal-223")] },
+    { jeu: "dpp", categorie: "route", id: "route-216", lieux: routes(216, 217) },
+    { jeu: "dpp", categorie: "route", id: "route-225", lieux: [...routes(225, 227), lieu("Chenal 226", "chenal-226")] },
+    { jeu: "dpp", categorie: "route", id: "route-228", lieux: [...routes(228, 229), lieu("Chenal 230", "chenal-230")] },
     // même morceau que l'Aire de Détente, qui est rangée dans les villes
-    { gen: 4, categorie: "route", id: "aire-de-detente", lieux: routes(213) },
+    { jeu: "dpp", categorie: "route", id: "aire-de-detente", lieux: routes(213) },
     // la Route 211 est absente exprès : elle a deux musiques, une de chaque côté du Mont Couronné
 
-    { gen: 4, categorie: "ville", id: "bonaugure", lieux: [lieu("Bonaugure", "bonaugure")] },
-    { gen: 4, categorie: "ville", id: "littorella", lieux: [lieu("Littorella", "littorella")] },
-    { gen: 4, categorie: "ville", id: "feli-cite", lieux: [lieu("Féli-Cité", "feli-cite")] },
-    { gen: 4, categorie: "ville", id: "charbourg", lieux: [lieu("Charbourg", "charbourg")] },
-    { gen: 4, categorie: "ville", id: "floraville", lieux: [lieu("Floraville", "floraville")] },
-    { gen: 4, categorie: "ville", id: "vestigion", lieux: [lieu("Vestigion", "vestigion"), lieu("Célestia", "celestia")] },
-    { gen: 4, categorie: "ville", id: "unionpolis", lieux: [lieu("Unionpolis", "unionpolis")] },
-    { gen: 4, categorie: "ville", id: "bonville", lieux: [lieu("Bonville", "bonville"), lieu("Verchamps", "verchamps")] },
-    { gen: 4, categorie: "ville", id: "voilaroc", lieux: [lieu("Voilaroc", "voilaroc")] },
-    { gen: 4, categorie: "ville", id: "joliberges", lieux: [lieu("Joliberges", "joliberges")] },
-    { gen: 4, categorie: "ville", id: "frimapic", lieux: [lieu("Frimapic", "frimapic")] },
-    { gen: 4, categorie: "ville", id: "rivamar", lieux: [lieu("Rivamar", "rivamar")] },
-    { gen: 4, categorie: "ville", id: "ligue-pokemon", lieux: [lieu("Ligue Pokémon", "ligue-pokemon")] },
-    { gen: 4, categorie: "ville", id: "aire-de-combat", lieux: [lieu("Aire de Combat", "aire-de-combat"), lieu("Aire de Survie", "aire-de-survie")] },
-    { gen: 4, categorie: "ville", id: "aire-de-detente", lieux: [lieu("Aire de Détente", "aire-de-detente")] },
-    { gen: 4, categorie: "ville", id: "square-paisible", lieux: [lieu("Square Paisible", "square-paisible")] },
+    { jeu: "dpp", categorie: "ville", id: "bonaugure", lieux: [lieu("Bonaugure", "bonaugure")] },
+    { jeu: "dpp", categorie: "ville", id: "littorella", lieux: [lieu("Littorella", "littorella")] },
+    { jeu: "dpp", categorie: "ville", id: "feli-cite", lieux: [lieu("Féli-Cité", "feli-cite")] },
+    { jeu: "dpp", categorie: "ville", id: "charbourg", lieux: [lieu("Charbourg", "charbourg")] },
+    { jeu: "dpp", categorie: "ville", id: "floraville", lieux: [lieu("Floraville", "floraville")] },
+    { jeu: "dpp", categorie: "ville", id: "vestigion", lieux: [lieu("Vestigion", "vestigion"), lieu("Célestia", "celestia")] },
+    { jeu: "dpp", categorie: "ville", id: "unionpolis", lieux: [lieu("Unionpolis", "unionpolis")] },
+    { jeu: "dpp", categorie: "ville", id: "bonville", lieux: [lieu("Bonville", "bonville"), lieu("Verchamps", "verchamps")] },
+    { jeu: "dpp", categorie: "ville", id: "voilaroc", lieux: [lieu("Voilaroc", "voilaroc")] },
+    { jeu: "dpp", categorie: "ville", id: "joliberges", lieux: [lieu("Joliberges", "joliberges")] },
+    { jeu: "dpp", categorie: "ville", id: "frimapic", lieux: [lieu("Frimapic", "frimapic")] },
+    { jeu: "dpp", categorie: "ville", id: "rivamar", lieux: [lieu("Rivamar", "rivamar")] },
+    { jeu: "dpp", categorie: "ville", id: "ligue-pokemon", lieux: [lieu("Ligue Pokémon", "ligue-pokemon")] },
+    { jeu: "dpp", categorie: "ville", id: "aire-de-combat", lieux: [lieu("Aire de Combat", "aire-de-combat"), lieu("Aire de Survie", "aire-de-survie")] },
+    { jeu: "dpp", categorie: "ville", id: "aire-de-detente", lieux: [lieu("Aire de Détente", "aire-de-detente")] },
+    { jeu: "dpp", categorie: "ville", id: "square-paisible", lieux: [lieu("Square Paisible", "square-paisible")] },
 
-    { gen: 4, categorie: "donjon", id: "foret-de-vestigion", lieux: [lieu("Forêt de Vestigion", "foret-de-vestigion"), lieu("Tour Perdue", "tour-perdue"), lieu("Ruines de Bonville", "ruines-bonville"), lieu("Temple de Frimapic", "temple-frimapic")] },
-    { gen: 4, categorie: "donjon", id: "vieux-chateau", lieux: [lieu("Vieux Château", "vieux-chateau"), lieu("Grotte du Retour", "grotte-retour")] },
-    { gen: 4, categorie: "donjon", id: "route-victoire", lieux: [lieu("Route Victoire", "route-victoire")] },
-    { gen: 4, categorie: "donjon", id: "mine-charbourg", lieux: [lieu("Mine de Charbourg", "mine-charbourg"), lieu("Île de Fer", "ile-de-fer"), lieu("Forge Fuego", "forge-fuego")] },
-    { gen: 4, categorie: "donjon", id: "entree-charbourg", lieux: [lieu("Entrée de Charbourg", "entree-charbourg"), lieu("Grotte Revêche", "grotte-reveche")] },
+    { jeu: "dpp", categorie: "donjon", id: "foret-de-vestigion", lieux: [lieu("Forêt de Vestigion", "foret-de-vestigion"), lieu("Tour Perdue", "tour-perdue"), lieu("Ruines de Bonville", "ruines-bonville"), lieu("Temple de Frimapic", "temple-frimapic")] },
+    { jeu: "dpp", categorie: "donjon", id: "vieux-chateau", lieux: [lieu("Vieux Château", "vieux-chateau"), lieu("Grotte du Retour", "grotte-retour")] },
+    { jeu: "dpp", categorie: "donjon", id: "route-victoire", lieux: [lieu("Route Victoire", "route-victoire")] },
+    { jeu: "dpp", categorie: "donjon", id: "mine-charbourg", lieux: [lieu("Mine de Charbourg", "mine-charbourg"), lieu("Île de Fer", "ile-de-fer"), lieu("Forge Fuego", "forge-fuego")] },
+    { jeu: "dpp", categorie: "donjon", id: "entree-charbourg", lieux: [lieu("Entrée de Charbourg", "entree-charbourg"), lieu("Grotte Revêche", "grotte-reveche")] },
     // les grottes du bas du Mont Couronné ont la musique de l'Entrée de Charbourg : seul le sommet est proposé
-    { gen: 4, categorie: "donjon", id: "mont-couronne", lieux: [lieu("Sommet du Mont Couronné", "sommet-mont-couronne")] },
-    { gen: 4, categorie: "donjon", id: "colonnes-lances", lieux: [lieu("Colonnes Lances", "colonnes-lances")] },
-    { gen: 4, categorie: "donjon", id: "mont-abrupt", lieux: [lieu("Mont Abrupt", "mont-abrupt")] },
-    { gen: 4, categorie: "donjon", id: "lac", lieux: [lieu("Lac Vérité", "lac-verite"), lieu("Lac Savoir", "lac-savoir"), lieu("Lac Courage", "lac-courage")] },
-    { gen: 4, categorie: "donjon", id: "grand-marais", lieux: [lieu("Grand Marais", "grand-marais")] },
-    { gen: 4, categorie: "donjon", id: "qg-galaxie", lieux: [lieu("QG Galaxie", "qg-galaxie")] },
+    { jeu: "dpp", categorie: "donjon", id: "mont-couronne", lieux: [lieu("Sommet du Mont Couronné", "sommet-mont-couronne")] },
+    { jeu: "dpp", categorie: "donjon", id: "colonnes-lances", lieux: [lieu("Colonnes Lances", "colonnes-lances")] },
+    { jeu: "dpp", categorie: "donjon", id: "mont-abrupt", lieux: [lieu("Mont Abrupt", "mont-abrupt")] },
+    { jeu: "dpp", categorie: "donjon", id: "lac", lieux: [lieu("Lac Vérité", "lac-verite"), lieu("Lac Savoir", "lac-savoir"), lieu("Lac Courage", "lac-courage")] },
+    { jeu: "dpp", categorie: "donjon", id: "grand-marais", lieux: [lieu("Grand Marais", "grand-marais")] },
+    { jeu: "dpp", categorie: "donjon", id: "qg-galaxie", lieux: [lieu("QG Galaxie", "qg-galaxie")] },
     // seulement dans Platine
-    { gen: 4, categorie: "donjon", id: "monde-distorsion", lieux: [lieu("Monde Distorsion", "monde-distorsion")] },
+    { jeu: "dpp", categorie: "donjon", id: "monde-distorsion", lieux: [lieu("Monde Distorsion", "monde-distorsion")] },
 
-    { gen: 4, categorie: "batiment", id: "centre-pokemon", lieux: [lieu("Centre Pokémon", "centre-pokemon")] },
-    { gen: 4, categorie: "batiment", id: "arene", lieux: [lieu("Arène", "arene")] },
-    { gen: 4, categorie: "batiment", id: "boutique", lieux: [lieu("Boutique Pokémon", "boutique")] },
-    { gen: 4, categorie: "batiment", id: "labo-sorbier", lieux: [lieu("Labo du Prof. Sorbier", "labo-sorbier")] },
-    { gen: 4, categorie: "batiment", id: "casino", lieux: [lieu("Casino de Voilaroc", "casino")] },
-    { gen: 4, categorie: "batiment", id: "concours", lieux: [lieu("Salle des concours", "concours")] },
+    { jeu: "dpp", categorie: "batiment", id: "centre-pokemon", lieux: [lieu("Centre Pokémon", "centre-pokemon")] },
+    { jeu: "dpp", categorie: "batiment", id: "arene", lieux: [lieu("Arène", "arene")] },
+    { jeu: "dpp", categorie: "batiment", id: "boutique", lieux: [lieu("Boutique Pokémon", "boutique")] },
+    { jeu: "dpp", categorie: "batiment", id: "labo-sorbier", lieux: [lieu("Labo du Prof. Sorbier", "labo-sorbier")] },
+    { jeu: "dpp", categorie: "batiment", id: "casino", lieux: [lieu("Casino de Voilaroc", "casino")] },
+    { jeu: "dpp", categorie: "batiment", id: "concours", lieux: [lieu("Salle des concours", "concours")] },
     // musique de Platine (elle est différente dans Diamant et Perle)
-    { gen: 4, categorie: "batiment", id: "terminal-mondial", lieux: [lieu("Terminal Mondial", "terminal-mondial")] },
+    { jeu: "dpp", categorie: "batiment", id: "terminal-mondial", lieux: [lieu("Terminal Mondial", "terminal-mondial")] },
+
+    // ---------- 4e génération : Johto et Kanto (HeartGold et SoulSilver), musiques de jour ----------
+    { jeu: "hgss", categorie: "route", id: "route-29", lieux: routes(29) },
+    { jeu: "hgss", categorie: "route", id: "route-30", lieux: routes(30, 31, 32, 33) },
+    { jeu: "hgss", categorie: "route", id: "route-34", lieux: [...routes(34, 35, 36, 37, 45, 46), lieu("Chenal 40", "chenal-40"), lieu("Chenal 41", "chenal-41")] },
+    { jeu: "hgss", categorie: "route", id: "route-38", lieux: routes(38, 39) },
+    { jeu: "hgss", categorie: "route", id: "route-42", lieux: [...routes(42, 43, 44), lieu("Lac Colère", "lac-colere")] },
+    { jeu: "hgss", categorie: "route", id: "route-47", lieux: routes(47, 48) },
+    { jeu: "hgss", categorie: "route", id: "route-26", lieux: routes(26, 27) },
+    { jeu: "hgss", categorie: "route", id: "route-1", lieux: routes(1) },
+    { jeu: "hgss", categorie: "route", id: "route-3", lieux: [...routes(3, 4, 5, 6, 7, 8, 9, 10, 16, 18, 22), lieu("Chenal 19", "chenal-19"), lieu("Chenal 20", "chenal-20"), lieu("Chenal 21", "chenal-21")] },
+    { jeu: "hgss", categorie: "route", id: "route-11", lieux: routes(11, 12, 13, 14, 15) },
+    { jeu: "hgss", categorie: "route", id: "route-24", lieux: routes(24, 25) },
+    // même morceau que le Plateau Indigo, qui est rangé dans les villes
+    { jeu: "hgss", categorie: "route", id: "plateau-indigo", lieux: routes(28) },
+    // la Route 17 est absente exprès : on y entend la musique du vélo
+
+    { jeu: "hgss", categorie: "ville", id: "bourg-geon", lieux: [lieu("Bourg Geon", "bourg-geon")] },
+    { jeu: "hgss", categorie: "ville", id: "ville-griotte", lieux: [lieu("Ville Griotte", "ville-griotte"), lieu("Acajou", "acajou")] },
+    { jeu: "hgss", categorie: "ville", id: "mauville", lieux: [lieu("Mauville", "mauville"), lieu("Oliville", "oliville")] },
+    { jeu: "hgss", categorie: "ville", id: "ecorcia", lieux: [lieu("Écorcia", "ecorcia"), lieu("Ébènelle", "ebenelle")] },
+    { jeu: "hgss", categorie: "ville", id: "doublonville", lieux: [lieu("Doublonville", "doublonville")] },
+    { jeu: "hgss", categorie: "ville", id: "rosalia", lieux: [lieu("Rosalia", "rosalia")] },
+    { jeu: "hgss", categorie: "ville", id: "irisia", lieux: [lieu("Irisia", "irisia")] },
+    { jeu: "hgss", categorie: "ville", id: "bourg-palette", lieux: [lieu("Bourg Palette", "bourg-palette")] },
+    { jeu: "hgss", categorie: "ville", id: "argenta", lieux: [lieu("Argenta", "argenta"), lieu("Jadielle", "jadielle"), lieu("Safrania", "safrania")] },
+    { jeu: "hgss", categorie: "ville", id: "azuria", lieux: [lieu("Azuria", "azuria")] },
+    { jeu: "hgss", categorie: "ville", id: "carmin-sur-mer", lieux: [lieu("Carmin sur Mer", "carmin-sur-mer")] },
+    { jeu: "hgss", categorie: "ville", id: "lavanville", lieux: [lieu("Lavanville", "lavanville")] },
+    { jeu: "hgss", categorie: "ville", id: "celadopole", lieux: [lieu("Céladopole", "celadopole")] },
+    { jeu: "hgss", categorie: "ville", id: "cramois-ile", lieux: [lieu("Cramois'Île", "cramois-ile")] },
+    { jeu: "hgss", categorie: "ville", id: "plateau-indigo", lieux: [lieu("Plateau Indigo", "plateau-indigo")] },
+
+    { jeu: "hgss", categorie: "donjon", id: "tour-chetiflor", lieux: [lieu("Tour Chétiflor", "tour-chetiflor")] },
+    { jeu: "hgss", categorie: "donjon", id: "caves-jumelles", lieux: [lieu("Caves Jumelles", "caves-jumelles"), lieu("Puits Ramoloss", "puits-ramoloss"), lieu("Bois aux Chênes", "bois-aux-chenes"), lieu("Mont Creuset", "mont-creuset"), lieu("Tourb'Îles", "tourb-iles"), lieu("Chutes Tohjo", "chutes-tohjo"), lieu("Mont Sélénite", "mont-selenite")] },
+    { jeu: "hgss", categorie: "donjon", id: "ruines-alpha", lieux: [lieu("Ruines d'Alpha (salle souterraine)", "ruines-alpha")] },
+    { jeu: "hgss", categorie: "donjon", id: "parc-naturel", lieux: [lieu("Parc Naturel", "parc-naturel")] },
+    { jeu: "hgss", categorie: "donjon", id: "tour-cendree", lieux: [lieu("Tour Cendrée", "tour-cendree")] },
+    { jeu: "hgss", categorie: "donjon", id: "tour-carillon", lieux: [lieu("Tour Carillon", "tour-carillon")] },
+    { jeu: "hgss", categorie: "donjon", id: "phare", lieux: [lieu("Phare d'Oliville", "phare"), lieu("Grotte Argentée", "grotte-argentee")] },
+    { jeu: "hgss", categorie: "donjon", id: "repaire-rocket", lieux: [lieu("Repaire Rocket", "repaire-rocket")] },
+    { jeu: "hgss", categorie: "donjon", id: "route-de-glace", lieux: [lieu("Route de Glace", "route-de-glace"), lieu("Antre Noir", "antre-noir"), lieu("Îles Écume", "iles-ecume")] },
+    { jeu: "hgss", categorie: "donjon", id: "antre-dragon", lieux: [lieu("Antre du Dragon", "antre-dragon")] },
+    { jeu: "hgss", categorie: "donjon", id: "cave-taupiqueur", lieux: [lieu("Cave Taupiqueur", "cave-taupiqueur"), lieu("Caverne Azurée", "caverne-azuree")] },
+    { jeu: "hgss", categorie: "donjon", id: "foret-de-jade", lieux: [lieu("Forêt de Jade", "foret-de-jade")] },
+    { jeu: "hgss", categorie: "donjon", id: "route-victoire", lieux: [lieu("Route Victoire", "route-victoire")] },
+    { jeu: "hgss", categorie: "donjon", id: "ruines-sinjoh", lieux: [lieu("Ruines Sinjoh", "ruines-sinjoh")] },
+    { jeu: "hgss", categorie: "donjon", id: "parc-des-amis", lieux: [lieu("Parc des Amis", "parc-des-amis")] },
+
+    { jeu: "hgss", categorie: "batiment", id: "centre-pokemon", lieux: [lieu("Centre Pokémon", "centre-pokemon")] },
+    { jeu: "hgss", categorie: "batiment", id: "boutique", lieux: [lieu("Centre Commercial", "boutique")] },
+    { jeu: "hgss", categorie: "batiment", id: "arene", lieux: [lieu("Arène", "arene")] },
+    { jeu: "hgss", categorie: "batiment", id: "casino", lieux: [lieu("Casino de Doublonville", "casino")] },
+    { jeu: "hgss", categorie: "batiment", id: "salle-de-danse", lieux: [lieu("Salle de Danse", "salle-de-danse")] },
+    { jeu: "hgss", categorie: "batiment", id: "aquaria", lieux: [lieu("L'Aquaria", "aquaria")] },
+    { jeu: "hgss", categorie: "batiment", id: "pokeathlon", lieux: [lieu("Dôme Pokéathlon", "pokeathlon")] },
   ];
 })();

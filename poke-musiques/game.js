@@ -11,7 +11,7 @@
 
   const TOUT = "tout";
   const $ = (id) => document.getElementById(id);
-  const reglages = { gen: window.REGIONS[0].gen, categorie: TOUT, rounds: 10, propositions: 4 };
+  const reglages = { generation: window.GENERATIONS[0].id, categorie: TOUT, rounds: 10, propositions: 4 };
   const isLocal = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
   let disponibles = window.MUSIQUES;        // en local, seulement celles dont le fichier existe
   let partie = null;
@@ -25,10 +25,14 @@
     }
     return l;
   }
-  const region = () => window.REGIONS.find((r) => r.gen === reglages.gen);
+  const generation = () => window.GENERATIONS.find((g) => g.id === reglages.generation);
+  const jeu = (id) => window.JEUX.find((j) => j.id === id);
+  // les jeux de la génération choisie dont on a des musiques
+  const jeuxChoisis = () => generation().jeux.filter((id) => disponibles.some((m) => m.jeu === id)).map(jeu);
+  const melange = () => jeuxChoisis().length > 1;
   const hasard = (liste) => liste[Math.floor(Math.random() * liste.length)];
-  const son = (m) => `sons/gen${m.gen}/${m.id}.mp3`;
-  const image = (m, lieu) => `images/gen${m.gen}/${lieu.image}.webp`;
+  const son = (m) => `sons/${jeu(m.jeu).dossier}/${m.id}.mp3`;
+  const image = (m, lieu) => `images/${jeu(m.jeu).dossier}/${lieu.image}.webp`;
   const pluriel = (n) => `${n} pt${n > 1 ? "s" : ""}`;
 
   function afficher(nom) {
@@ -44,7 +48,7 @@
     try { localStorage.setItem(CLE + nom, String(v)); } catch { /* stockage indisponible : tant pis */ }
   }
   // un record par combinaison de réglages, sinon ils ne seraient pas comparables
-  const cleRecord = () => `record.gen${reglages.gen}.${reglages.categorie}.${reglages.rounds}.${reglages.propositions}`;
+  const cleRecord = () => `record.${reglages.generation}${melange() ? "-mix" : ""}.${reglages.categorie}.${reglages.rounds}.${reglages.propositions}`;
   const lireRecord = () => Number(lire(cleRecord())) || 0;
 
   // ---------- son ----------
@@ -136,26 +140,29 @@
 
   const musiquesChoisies = () =>
     disponibles.filter((m) =>
-      m.gen === reglages.gen && (reglages.categorie === TOUT || m.categorie === reglages.categorie));
+      generation().jeux.includes(m.jeu) && (reglages.categorie === TOUT || m.categorie === reglages.categorie));
 
   function majAccueil() {
     const r = lireRecord();
     $("record").textContent = r ? `🏆 Record avec ces réglages : ${r} / ${reglages.rounds * PALIERS[0].points}` : "";
     $("btn-jouer").disabled = !musiquesChoisies().length;
-    $("nom-region").textContent = region().nom;
-    $("nom-jeux").textContent = region().jeux;
+    const jeux = jeuxChoisis().length ? jeuxChoisis() : generation().jeux.map(jeu);
+    $("nom-region").textContent = jeux.map((j) => j.nom).join(" ou de ");
+    $("nom-jeux").textContent = jeux.map((j) => j.jeux).join(" ou ");
+    $("regle-melange").hidden = !melange();
     majManquants();
   }
 
   // les fichiers son absents pour la région choisie (en ligne : toutes ou aucune)
   function majManquants() {
-    const sons = (liste) => [...new Set(liste.filter((m) => m.gen === reglages.gen).map(son))];
+    const sons = (liste) => [...new Set(liste.filter((m) => generation().jeux.includes(m.jeu)).map(son))];
     const tous = sons(window.MUSIQUES);
     const presents = sons(disponibles);
     const manquants = tous.filter((adresse) => !presents.includes(adresse));
-    $("manquants").hidden = !manquants.length;
+    // en ligne, on ne prévient que si rien n'est jouable
+    $("manquants").hidden = isLocal ? !manquants.length : presents.length > 0;
     $("manquants-details").hidden = !isLocal;
-    $("manquants-titre").textContent = !isLocal ? "Ce jeu n'est pas encore jouable en ligne : ses musiques ne sont pas disponibles ici."
+    $("manquants-titre").textContent = !isLocal ? "Ce choix n'est pas encore jouable en ligne : il manque des musiques."
       : `Il manque ${manquants.length} musique${manquants.length > 1 ? "s" : ""} sur ${tous.length}`;
     $("manquants-liste").replaceChildren(...manquants.map((adresse) => {
       const li = document.createElement("li");
@@ -164,10 +171,11 @@
     }));
   }
 
-  // Regarde quels fichiers son sont là. En ligne, le premier suffit : ils y sont tous, ou aucun.
+  // Regarde quels fichiers son sont là. En ligne, le premier de chaque jeu suffit : ils y sont tous, ou aucun.
   function chercherSons() {
     const etats = new Map();
-    const essais = [...new Set(window.MUSIQUES.map(son))].slice(0, isLocal ? undefined : 1).map((adresse) => new Promise((fini) => {
+    const temoin = (m) => isLocal ? m : window.MUSIQUES.find((x) => x.jeu === m.jeu);
+    const essais = [...new Set(window.MUSIQUES.map((m) => son(temoin(m))))].map((adresse) => new Promise((fini) => {
       const a = document.createElement("audio");   // ne sert qu'à vérifier, ne joue rien
       const note = (ok) => { etats.set(adresse, ok); fini(); };
       a.addEventListener("loadedmetadata", () => note(true));
@@ -176,7 +184,7 @@
       a.src = adresse;
     }));
     return Promise.all(essais).then(() => {
-      disponibles = window.MUSIQUES.filter((m) => etats.get(isLocal ? son(m) : son(window.MUSIQUES[0])));
+      disponibles = window.MUSIQUES.filter((m) => etats.get(son(temoin(m))));
       majAccueil();
     });
   }
@@ -202,9 +210,17 @@
 
   function preparerManche(musique) {
     // pièges : même génération, même catégorie, mais toujours une autre musique
-    const autres = window.MUSIQUES.filter((m) =>
-      m.gen === musique.gen && m.categorie === musique.categorie && m.id !== musique.id);
-    const pieges = melanger(autres).slice(0, reglages.propositions - 1);
+    const paquets = melanger(jeuxChoisis()).map(({ id }) =>
+      melanger(window.MUSIQUES.filter((m) => m.jeu === id && m.categorie === musique.categorie && m !== musique)));
+    // jeux mélangés : autant de lieux de chaque jeu, pour que le bon ne se remarque pas
+    const pieges = [];
+    const nombre = (id) => [musique, ...pieges].filter((m) => m.jeu === id).length;
+    while (pieges.length < reglages.propositions - 1) {
+      const restants = paquets.filter((p) => p.length);
+      if (!restants.length) break;
+      restants.sort((a, b) => nombre(a[0].jeu) - nombre(b[0].jeu));
+      pieges.push(restants[0].pop());
+    }
     const choix = [musique, ...pieges].map((m) => ({ musique: m, lieu: hasard(m.lieux) }));
     return { musique, lieu: choix[0].lieu, choix: melanger(choix) };
   }
@@ -223,13 +239,17 @@
   function carte({ musique, lieu }, action) {
     const b = document.createElement("button");
     b.className = "lieu";
-    b.dataset.musique = musique.id;
     const img = document.createElement("img");
     img.src = image(musique, lieu);
     img.alt = "";
     const nom = document.createElement("span");
     nom.textContent = lieu.nom;
     b.append(img, nom);
+    if (melange()) {
+      const etiquette = document.createElement("small");
+      etiquette.textContent = jeu(musique.jeu).etiquette;
+      b.append(etiquette);
+    }
     b.addEventListener("click", () => action(b));
     return b;
   }
@@ -261,16 +281,17 @@
       return;
     }
     const { musique, lieu } = partie.manche;
+    const nomLieu = lieu.nom + (melange() ? ` (${jeu(musique.jeu).etiquette})` : "");
     const juste = choix.musique === musique;
     const points = juste ? pointsActuels() : 0;
     partie.finie = true;
     partie.score += points;
     partie.resultats.push({ musique, lieu, juste });
-    for (const b of $("propositions").children) {
-      b.classList.add(b.dataset.musique === musique.id ? "juste" : "autre");
-    }
+    [...$("propositions").children].forEach((b, i) => {
+      b.classList.add(partie.manche.choix[i].musique === musique ? "juste" : "autre");
+    });
     if (!juste) bouton.classList.replace("autre", "faux");
-    $("message").textContent = juste ? `Bien joué ! C'est : ${lieu.nom}. +${pluriel(points)}` : `Raté, c'était : ${lieu.nom}.`;
+    $("message").textContent = juste ? `Bien joué ! C'est : ${nomLieu}. +${pluriel(points)}` : `Raté, c'était : ${nomLieu}.`;
     const memes = musique.lieux.filter((l) => l !== lieu).map((l) => l.nom);
     $("aussi").textContent = (memes.length ? `Même musique : ${memes.join(", ")}. ` : "") + "Touche les autres lieux pour comparer.";
     $("gain").textContent = juste ? `Trouvé en ${Math.max(1, Math.round(partie.ecoute))} s d'écoute` : "0 pt";
@@ -298,9 +319,9 @@
     $("score-final").textContent = `${partie.score} / ${max}`;
     $("commentaire").textContent = `${trouves} lieu${trouves > 1 ? "x" : ""} trouvé${trouves > 1 ? "s" : ""} sur ${partie.manches.length}. ` + (
       part === 1 ? "Parfait ! Tu as usé la batterie de ta console, avoue." :
-      part >= 0.7 ? `Bravo, tu connais ${region().nom} les yeux fermés !` :
+      part >= 0.7 ? `Bravo, tu connais ${jeuxChoisis().map((j) => j.nom).join(" et ")} les yeux fermés !` :
       part >= 0.4 ? "Pas mal ! Encore une balade dans les hautes herbes ?" :
-      `Tu t'es perdu... Prof. ${region().prof} te prête une carte ?`);
+      `Tu t'es perdu... Prof. ${jeuxChoisis()[0].prof} te prête une carte ?`);
     $("record-final").textContent = nouveau ? "🏆 Nouveau record !" : ancien ? `Record : ${ancien} / ${max}` : "";
     $("bilan").replaceChildren(...partie.resultats.map((r) => {
       const c = carte(r, () => comparer(r.musique));
@@ -317,7 +338,7 @@
   }
 
   // ---------- branchements ----------
-  creerChoix("gen", window.REGIONS.map((r) => r.gen), window.REGIONS.map((r) => r.nom));
+  creerChoix("generation", window.GENERATIONS.map((g) => g.id), window.GENERATIONS.map((g) => g.bouton));
   creerChoix("categorie", [TOUT, ...window.CATEGORIES.map((c) => c.id)], ["Tout", ...window.CATEGORIES.map((c) => c.nom)]);
   creerChoix("rounds", ROUNDS);
   creerChoix("propositions", PROPOSITIONS);

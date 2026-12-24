@@ -2,6 +2,8 @@
 
 Le jeu est terminé pour Kanto et Sinnoh, et sa fiche est dans le hub. Ses musiques sont dans le dépôt.
 
+HeartGold et SoulSilver (Johto et Kanto) : le code, les lieux, les images et les 48 musiques sont prêts.
+
 ## Lieux manquants
 
 - [ ] Kanto : Routes 19, 20 et 21 (même musique que la Route 3, image à trouver).
@@ -9,6 +11,11 @@ Le jeu est terminé pour Kanto et Sinnoh, et sa fiche est dans le hub. Ses musiq
 - [ ] Sinnoh : Route 211. Elle a deux musiques : celle de la Route 205 à l'ouest, celle de la Route 210 à l'est.
 - [ ] Sinnoh : bas du Mont Couronné (même musique que l'Entrée de Charbourg). Seul le sommet est dans le jeu.
 - [ ] Sinnoh : quelques petits lieux, comme l'Île Pleine Lune (même musique que la Forêt de Vestigion).
+
+- [ ] HGSS : Parmanie, Parc Safari et Tunnel Roche, dont la musique est à vérifier.
+- [ ] HGSS : Terminal Mondial, peut-être la même musique que dans Platine.
+- [ ] HGSS : Labo du Prof. Orme, Zone de Combat et Tour de Combat (images à trouver).
+- [ ] HGSS : Route 17 (musique du vélo), Route 2 (image à découper).
 
 ## À vérifier à l'oreille
 
@@ -19,6 +26,13 @@ Ces musiques ont été associées d'après leur nom dans les données du jeu :
 - [ ] Entrée de Charbourg et Grotte Revêche (Oreburgh Gate)
 - [ ] Terminal Mondial (Global Terminal, version Platine)
 - [ ] Aire de Détente et Route 213 (Valor Lakefront)
+
+Pour HGSS :
+
+- [ ] Plateau Indigo et Route 28 (The Pokémon League)
+- [ ] Cave Taupiqueur et Caverne Azurée (Mt. Moon)
+- [ ] Parc des Amis (Safari Zone)
+- [ ] Jadielle et Safrania ont bien l'air d'Argenta, et Acajou celui de Ville Griotte.
 
 ## À régler après essai
 
