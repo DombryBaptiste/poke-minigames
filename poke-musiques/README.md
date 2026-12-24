@@ -8,11 +8,11 @@ En ligne : https://dombrybaptiste.github.io/poke-minigames/poke-musiques/
 
 Ou ouvre `index.html` dans ton navigateur (double-clic). Aucune installation n'est nécessaire.
 
-## Ajouter les musiques
+## Les musiques
 
-Les musiques ne sont pas dans le dépôt, car elles appartiennent à Nintendo : le jeu ne marche donc que sur un PC où elles ont été ajoutées. Ce qui reste à faire est noté dans [A_FAIRE.md](A_FAIRE.md).
+Les musiques sont dans le dépôt, dans `sons/`. Elles appartiennent à Nintendo. Ce qui reste à faire est noté dans [A_FAIRE.md](A_FAIRE.md).
 
-Mets un fichier MP3 par musique dans `sons/gen1/` (Kanto) ou `sons/gen4/` (Sinnoh), avec exactement ces noms.
+Il y a un fichier MP3 par musique dans `sons/gen1/` (Kanto) ou `sons/gen4/` (Sinnoh), avec exactement ces noms.
 
 ### Kanto : `sons/gen1/`
 
