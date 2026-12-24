@@ -29,7 +29,7 @@
       try { localStorage.setItem(CLE, nom); } catch { /* stockage indisponible : tant pis */ }
     },
     adresse: (id, nom = style()) => `${ICI}${STYLES[nom].dossier}/${id}.webp`,
-    // pour afficher un Pokémon en très grand (numéros 1 à 1025 seulement, sans les formes)
+    // pour afficher un Pokémon en très grand
     grande: (id, nom = style()) => `${ICI}${STYLES[nom].grand}/${id}.webp`,
   };
 

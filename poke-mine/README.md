@@ -9,6 +9,7 @@ En ligne : https://dombrybaptiste.github.io/poke-minigames/poke-mine/
 Ou télécharge tout le dépôt et ouvre `poke-mine/index.html` dans ton navigateur (double-clic). Le jeu a besoin du dossier `commun/` placé à côté.
 
 - Choisis les régions et le nombre de galeries : 3, 5 ou 10.
+- Les Méga et les formes alternatives (régionales, Motisma, Deoxys...) sont toujours dans le jeu, avec la région du Pokémon d'origine : Feunard d'Alola est avec Kanto. Il faut trouver la bonne forme.
 - Après chaque coup de pioche, tu peux proposer un seul nom, ou creuser encore.
 - Un bloc qui touche un trou, même en diagonale, ne peut pas être cassé.
 - La pioche tient 10 coups. Quand elle casse, ou quand tous les blocs sont bloqués, il reste une dernière proposition.

@@ -9,7 +9,9 @@
   const COUPS_MAX = 10;             // solidité de la pioche
   const DIAGONALES = true;          // false : les blocs en diagonale d'un trou peuvent être cassés
   const MANCHES = [3, 5, 10];       // choix possibles pour le nombre de galeries
-  const NB_SUGGESTIONS = 5;         // noms proposés pendant la saisie
+  const NB_SUGGESTIONS = 6;         // noms proposés pendant la saisie (6 : Motisma et ses 5 formes)
+  const FORMES_EN_DOUBLE = [10326]; // Méga-Mistigrix Femelle : même image que le mâle, impossible à deviner
+  const RENOMMER = { 10314: "Méga-Mistigrix" };
 
   const COMMUN = "../commun/pokemon/";
   const $ = (id) => document.getElementById(id);
@@ -21,6 +23,16 @@
 
   // points gagnés si le Pokémon est trouvé après n coups : 1000, 780, 610, 470...
   const points = (n) => Math.round(POINTS_MAX * RESTE ** (n - 1) / 10) * 10;
+
+  // Tous les Pokémon à retrouver. « de » est le Pokémon d'origine : une forme suit sa génération et,
+  // si elle n'a pas de cri à elle, prend son cri.
+  const POKEMON = Object.entries(window.POKEMON_NOMS).map(([id, nom]) => ({ id: Number(id), de: Number(id), nom, cri: Number(id) }));
+  const FORMES = { ...window.POKEMON_FORMES };
+  for (const [id, r] of Object.entries(window.POKEMON_REGIONALES)) FORMES[id] ??= { nom: r.nom, de: r.espece, cri: false };
+  for (const [cle, f] of Object.entries(FORMES)) {
+    const id = Number(cle);
+    if (!FORMES_EN_DOUBLE.includes(id)) POKEMON.push({ id, de: f.de, nom: RENOMMER[id] || f.nom, cri: f.cri ? id : f.de });
+  }
 
   // ---------- utilitaires ----------
   function melanger(liste) {
@@ -154,7 +166,7 @@
   function demarrer() {
     const liste = reglages.gens.flatMap((i) => {
       const { de, a } = window.GENERATIONS[i];
-      return Array.from({ length: a - de + 1 }, (_, k) => ({ id: de + k, nom: window.POKEMON_NOMS[de + k] }));
+      return POKEMON.filter((p) => p.de >= de && p.de <= a);
     });
     for (const p of liste) p.simple = simplifier(p.nom);
     partie = { liste, tires: melanger(liste).slice(0, reglages.manches), i: 0, score: 0, resultats: [] };
@@ -354,7 +366,7 @@
       b.tabIndex = -1;
     });
     $("mur").classList.add("ouvert");
-    crier(pokemon.id);
+    crier(pokemon.cri);
     $("forme").hidden = $("btn-abandon").hidden = true;
     $("btn-suivant").textContent = partie.i + 1 < partie.tires.length ? "Galerie suivante" : "Remonter à la surface";
     $("btn-suivant").hidden = false;
