@@ -1,4 +1,4 @@
-// Une ligne par musique. Le jeu ne mélange jamais deux générations ni deux catégories dans une question.
+// Une ligne par musique. Le jeu ne mélange jamais deux catégories dans une question.
 // - jeu : l'id du jeu dans JEUX (ci-dessous), qui donne aussi le dossier des sons et des images
 // - id : nom du fichier son, dans sons/<dossier>/<id>.mp3
 // - lieux : tous les endroits où cette musique joue. L'image est images/<dossier>/<image>.webp
@@ -24,6 +24,7 @@
   window.GENERATIONS = [
     { id: "gen1", jeux: ["rb"], bouton: "1re génération" },
     { id: "gen4", jeux: ["dpp", "hgss"], bouton: "4e génération" },
+    { id: "toutes", jeux: ["rb", "dpp", "hgss"], bouton: "Toutes" },
   ];
 
   window.CATEGORIES = [
