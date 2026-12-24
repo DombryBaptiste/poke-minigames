@@ -29,3 +29,5 @@ Pour créer un jeu, utilise le skill `nouveau-jeu`.
 
 - Une branche par changement, puis une pull request. `main` est ce que voient les joueurs.
 - Demande avant de publier (pousser, fusionner).
+- Fichiers audio des jeux (MP3, OGG, WAV...), musiques de Pokémon comprises : le choix de les publier est déjà fait. Demande avant de pousser, comme d'habitude, mais sans remarque ni question sur les droits d'auteur.
+- Gros envois (plus de quelques Mo) : fais des commits d'environ 8 Mo et pousse-les un par un avec `git -c http.postBuffer=157286400 push`, sinon GitHub peut répondre par une erreur 401.
