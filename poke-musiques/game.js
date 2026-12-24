@@ -165,7 +165,8 @@
     $("record").textContent = r ? `🏆 Record avec ces réglages : ${r} / ${reglages.rounds * PALIERS[0].points}` : "";
     $("btn-jouer").disabled = !musiquesChoisies().length;
     const jeux = jeuxChoisis().length ? jeuxChoisis() : generation().jeux.map(jeu);
-    $("nom-region").textContent = regions(jeux, "disjunction");
+    const region = regions(jeux, "disjunction");
+    $("nom-region").textContent = (region.startsWith("Unys") ? "d'" : "de ") + region;
     $("nom-jeux").textContent = jeux.map((j) => j.jeux).join(" ou ");
     $("regle-melange").hidden = !melange();
     majManquants();
