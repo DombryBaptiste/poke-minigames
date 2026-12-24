@@ -228,19 +228,17 @@
 
   function preparerManche(musique) {
     // pièges : même génération, même catégorie, mais toujours une autre musique
-    const paquets = melanger(jeuxChoisis()).map(({ id }) =>
+    // (même avec « Toutes » : le son d'une Game Boy se reconnaît trop vite)
+    const gen = jeu(musique.jeu).gen;
+    const paquets = melanger(jeuxChoisis().filter((j) => j.gen === gen)).map(({ id }) =>
       melanger(window.MUSIQUES.filter((m) => m.jeu === id && m.categorie === musique.categorie && m !== musique)));
-    // jeux mélangés : lieux répartis entre les générations puis entre les jeux, pour que le bon ne se remarque pas
+    // jeux mélangés : lieux répartis entre les jeux, pour que le bon ne se remarque pas
     const pieges = [];
-    const gen = (m) => jeu(m.jeu).gen;
-    const memeGen = (m) => [musique, ...pieges].filter((x) => gen(x) === gen(m)).length;
     const memeJeu = (m) => [musique, ...pieges].filter((x) => x.jeu === m.jeu).length;
-    // le premier piège est de la même génération : le son d'une Game Boy se reconnaît trop vite
-    const intrus = (m) => (!pieges.length && gen(m) !== gen(musique) ? 1 : 0);
     while (pieges.length < reglages.propositions - 1) {
       const restants = paquets.filter((p) => p.length);
       if (!restants.length) break;
-      restants.sort(([a], [b]) => intrus(a) - intrus(b) || memeGen(a) - memeGen(b) || memeJeu(a) - memeJeu(b));
+      restants.sort(([a], [b]) => memeJeu(a) - memeJeu(b));
       pieges.push(restants[0].pop());
     }
     const choix = [musique, ...pieges].map((m) => ({ musique: m, lieu: hasard(m.lieux) }));
