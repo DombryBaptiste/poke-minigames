@@ -10,12 +10,13 @@ Aucune installation n'est nécessaire. Pour jouer sans internet, télécharge le
 - [Qui a crié ?](https://dombrybaptiste.github.io/poke-minigames/poke-cris/) (dossier `poke-cris/`)
 - [Range ton équipe !](https://dombrybaptiste.github.io/poke-minigames/poke-classement/) (dossier `poke-classement/`)
 - [Pokémon sous roche](https://dombrybaptiste.github.io/poke-minigames/poke-mine/) (dossier `poke-mine/`)
+- [La grille](https://dombrybaptiste.github.io/poke-minigames/poke-grille/) (dossier `poke-grille/`)
 
 ## Organisation
 
 - `index.html`, `style.css`, `hub.js`, `jeux.js`, `images/` : la page d'accueil, le hub.
 - un dossier par jeu.
-- `commun/pokemon/` : les images, cris, noms et statistiques des 1025 Pokémon, partagés par tous les jeux. Le style des images (dessins, 3D ou pixels) se choisit dans le hub.
+- `commun/pokemon/` : les images, cris, noms, statistiques et infos (types, taille, évolutions...) des 1025 Pokémon, partagés par tous les jeux. Le style des images (dessins, 3D ou pixels) se choisit dans le hub.
 - `commun/son.js` : le réglage du son (volume et coupure), partagé par le hub et les jeux qui ont du son.
 
 ## Ajouter un jeu au hub

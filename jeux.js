@@ -29,4 +29,11 @@ window.JEUX = [
     image: "images/poke-mine.jpg",
     lien: "poke-mine/index.html",
   },
+  {
+    nom: "La grille",
+    texte: "Neuf cases, neuf essais : trouve un Pokémon qui va avec sa ligne et sa colonne. Une nouvelle grille chaque jour.",
+    infos: ["Grille du jour", "1 joueur"],
+    image: "images/poke-grille.jpg",
+    lien: "poke-grille/index.html",
+  },
 ];

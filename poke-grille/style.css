@@ -1,0 +1,137 @@
+/* ambiance : la page de jeux d'un journal, encre noire sur papier gris, avec la couleur des types */
+:root {
+  --papier: #e3e5e1;
+  --blanc: #fbfbf9;
+  --encre: #1b1c20;
+  --gris: #54575c;
+  --rouge: #b8202a;
+  --vert: #1d7a46;
+  --titre: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--papier);
+  color: var(--encre);
+  font: 17px/1.45 Georgia, "Times New Roman", serif;
+}
+h1, h2, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+
+/* ---------- en-tête du journal ---------- */
+.barre { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; width: min(100% - 32px, 1060px); margin: 0 auto; padding: 12px 0 8px; border-bottom: 6px double var(--encre); }
+.barre h1 { font: 900 clamp(30px, 6vw, 50px)/1 Georgia, "Times New Roman", serif; letter-spacing: -.02em; }
+.lien-hub { justify-self: start; padding: 8px 0; color: inherit; font-size: 15px; }
+.outils { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.barre .reglage-son input { accent-color: var(--encre); }
+
+main { flex: 1; width: min(100% - 32px, 1060px); margin: 0 auto; padding: 18px 0; }
+.date { font-size: 15px; font-style: italic; }
+.date::first-letter { text-transform: uppercase; }
+
+/* ---------- accueil ---------- */
+.une { display: flex; flex-direction: column; gap: 20px; max-width: 680px; margin: 0 auto; }
+.une .date { text-align: center; }
+.intro { font-size: clamp(22px, 4vw, 30px); line-height: 1.25; text-wrap: balance; }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.mode { display: grid; gap: 4px; padding: 20px; border: 2px solid var(--encre); background: var(--blanc); text-align: left; cursor: pointer; touch-action: manipulation; }
+.mode strong { font: 700 25px/1.1 var(--titre); }
+.mode.principal { background: var(--encre); color: #fff; }
+.record { font-weight: 700; }
+.record:empty { display: none; }
+summary { cursor: pointer; font-weight: 700; }
+details ul { margin: 8px 0 0; padding-left: 22px; }
+details li { margin-bottom: 6px; }
+
+.btn { min-height: 48px; padding: 8px 20px; border: 2px solid var(--encre); background: var(--blanc); font: 700 17px/1.1 var(--titre); cursor: pointer; touch-action: manipulation; }
+.btn.principal { background: var(--encre); color: #fff; }
+.btn.petit { min-height: 40px; padding: 4px 14px; font-size: 15px; }
+.lien { justify-self: start; min-height: 44px; padding: 4px 0; border: 0; background: none; font-size: 15px; text-decoration: underline; text-align: left; cursor: pointer; }
+@media (hover: hover) { .btn:hover, .mode:hover { box-shadow: 0 0 0 2px var(--encre); } }
+:focus-visible { outline: 3px solid #1769c2; outline-offset: 2px; }
+.ligne { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- la grille ---------- */
+.jeu { display: grid; grid-template-columns: auto minmax(240px, 300px); justify-content: center; align-items: start; gap: 32px; }
+.grille { display: grid; grid-template-columns: .85fr repeat(3, 1fr); grid-template-rows: .62fr repeat(3, 1fr); gap: 3px; width: min(100vw - 380px, (100vh - 150px) * 1.04, 720px); min-width: 380px; aspect-ratio: 3.85 / 3.62; border: 3px solid var(--encre); background: var(--encre); }
+.coin { background: repeating-linear-gradient(-45deg, var(--encre) 0 5px, #3a3c42 5px 7px); }
+.etiquette { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 6px; background: var(--encre); color: #fff; text-align: center; overflow-wrap: break-word; hyphens: auto; box-shadow: inset 0 0 0 1px #ffffff4d; }
+.etiquette strong { font: 700 clamp(15px, 1.7vw, 20px)/1.1 var(--titre); }
+.etiquette span { font: 13px/1.15 var(--titre); }
+.etiquette.type { background: var(--couleur); color: var(--encre); }
+
+.case { position: relative; display: grid; place-items: center; padding: 0; border: 0; background: var(--blanc); overflow: hidden; cursor: pointer; touch-action: manipulation; }
+.case:disabled { cursor: default; }
+.case.trouvee { display: flex; flex-direction: column; align-items: center; }
+.case img { flex: 1; width: 86%; min-height: 0; margin-top: 4%; object-fit: contain; }
+.case .nom { flex: none; width: 100%; padding: 3px 2px 5px; font: 700 15px/1.1 var(--titre); text-align: center; }
+.signe { color: var(--gris); font: 400 34px/1 var(--titre); }
+.manquee { background: #cfd1cd; }
+.manquee .signe { color: var(--encre); font-size: 16px; text-decoration: underline; }
+.rates { position: absolute; inset: auto 0 6px; color: var(--rouge); font: 700 14px/1 var(--titre); letter-spacing: 2px; text-align: center; }
+@media (hover: hover) { .case:not(:disabled):hover { background: #fff3b8; } }
+.case:focus-visible { z-index: 1; outline-offset: -4px; }
+.case.juste img { animation: pose .35s ease-out; }
+.case.faux { animation: non .35s; }
+@keyframes pose { from { scale: 1.5; opacity: 0; } }
+@keyframes non { 25% { translate: -6px; } 50% { translate: 6px; } 75% { translate: -3px; } }
+
+/* ---------- à côté de la grille ---------- */
+.cote { display: grid; gap: 14px; }
+.compteurs { display: grid; gap: 4px; padding: 12px 0; border-block: 2px solid var(--encre); }
+.compteurs strong { font: 700 34px/1.1 var(--titre); }
+.message { min-height: 4.4em; font-size: 18px; }
+.fin { display: grid; gap: 14px; }
+
+/* ---------- fenêtre ---------- */
+dialog { width: min(100% - 24px, 520px); max-height: min(100dvh - 24px, 640px); margin: 12vh auto auto; padding: 0; border: 3px solid var(--encre); background: var(--blanc); color: inherit; }
+dialog[open] { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+dialog::backdrop { background: #1b1c20a6; }
+.fenetre-haut { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.fenetre-haut h2 { font: 700 22px/1.15 var(--titre); }
+.fenetre-haut .btn { flex: none; }
+#fenetre-info { color: var(--gris); font-size: 15px; }
+#saisie { width: 100%; height: 50px; padding: 0 12px; border: 2px solid var(--encre); border-radius: 0; background: #fff; font-size: 18px; }
+#saisie::placeholder { color: #6a6d72; }
+.liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 6px; overflow-y: auto; }
+.choix { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 52px; padding: 2px 8px; border: 1px solid #b9bcb8; background: #fff; font: 700 16px/1.15 var(--titre); text-align: left; }
+.choix img { width: 46px; height: 46px; object-fit: contain; }
+.choix span { flex: 1; }
+.choix small { width: 100%; padding-bottom: 4px; font-weight: 400; }
+.choix:disabled { background: #e8e9e6; color: var(--gris); }
+button.choix:not(:disabled) { cursor: pointer; touch-action: manipulation; }
+@media (hover: hover) { button.choix:not(:disabled):hover { background: #fff3b8; } }
+.choix.mien { border: 3px solid var(--vert); }
+
+footer { padding: 12px 16px 18px; color: var(--gris); font-size: 13px; text-align: center; }
+
+@media (max-width: 800px) {
+  main, .barre { width: min(100% - 16px, 560px); }
+  main { padding: 10px 0; }
+  /* titre seul sur sa ligne ; en partie, le réglage du son prend sa place */
+  .barre { grid-template-columns: auto 1fr; gap: 0 12px; padding: 6px 0; }
+  .barre h1 { grid-column: 1 / -1; grid-row: 2; padding-bottom: 6px; text-align: center; }
+  .barre:has(#btn-quitter:not([hidden])) h1 { display: none; }
+  .une { padding: 6px 8px; }
+  .jeu { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .grille { width: 100%; min-width: 0; gap: 2px; border-width: 2px; aspect-ratio: 3.95 / 3.7; grid-template-columns: .95fr repeat(3, 1fr); }
+  .etiquette { padding: 2px; }
+  .etiquette strong { font-size: 13.5px; }
+  .etiquette span { font-size: 12px; }
+  .case .nom { font-size: 13px; }
+  .cote { gap: 8px; }
+  .compteurs { grid-template-columns: 1fr 1fr; padding: 6px 0; }
+  .compteurs strong { font-size: 26px; }
+  .message { min-height: 2.9em; font-size: 16px; }
+  /* en haut de l'écran : le clavier prend la moitié du bas */
+  dialog { margin-top: 12px; }
+}
+@media (max-width: 420px) { .lien-hub { font-size: 13px; } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

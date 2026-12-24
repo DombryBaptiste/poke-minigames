@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La grille</title>
+  <meta name="description" content="Neuf cases, neuf essais : trouve un Pokémon qui va à la fois avec sa ligne et sa colonne. Une nouvelle grille chaque jour.">
+  <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <a class="lien-hub" href="../index.html">← Tous les jeux</a>
+    <h1>La grille</h1>
+    <div class="outils">
+      <div data-son></div>
+      <button id="btn-quitter" class="btn petit" type="button" hidden>Accueil</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="ecran-accueil" class="ecran une">
+      <p id="date-du-jour" class="date"></p>
+      <p class="intro">Neuf cases, neuf essais. Trouve pour chaque case un Pokémon qui va avec sa ligne <em>et</em> sa colonne.</p>
+      <div class="modes">
+        <button id="btn-jour" class="mode principal" type="button"><strong>Grille du jour</strong><span id="etat-jour"></span></button>
+        <button id="btn-libre" class="mode" type="button"><strong>Entraînement</strong><span id="etat-libre"></span></button>
+      </div>
+      <p id="record" class="record"></p>
+      <details>
+        <summary>Règles</summary>
+        <ul>
+          <li>Touche une case, tape le début d'un nom et choisis ton Pokémon.</li>
+          <li>Tu as <span id="regle-essais"></span> essais en tout. Chaque réponse en utilise un, bonne ou mauvaise.</li>
+          <li>Un Pokémon ne sert qu'une fois par grille.</li>
+          <li>Les formes régionales comptent : Feunard va avec Feu, mais aussi avec Glace ou Fée grâce à sa forme d'Alola.</li>
+          <li>Une même forme doit aller avec la ligne et la colonne. Feunard ne va donc pas dans une case Feu + Glace.</li>
+          <li>Une forme régionale est de la génération où elle est apparue : la 7e pour Alola, la 8e pour Galar et Hisui, la 9e pour Paldea.</li>
+          <li>La grille du jour est la même pour tout le monde et change à minuit.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- JEU -->
+    <section id="ecran-jeu" class="ecran jeu" hidden>
+      <div id="grille" class="grille"></div>
+      <div class="cote">
+        <p id="titre-grille" class="date"></p>
+        <div class="compteurs">
+          <p><strong id="info-score"></strong> <span>trouvés</span></p>
+          <p><strong id="info-essais"></strong> <span id="mot-essais"></span></p>
+        </div>
+        <p id="message" class="message" role="status"></p>
+        <button id="btn-abandon" class="lien" type="button">Abandonner et voir les réponses</button>
+        <div id="fin" class="fin" hidden>
+          <p id="record-final" class="record"></p>
+          <div class="ligne">
+            <button id="btn-rejouer" class="btn principal" type="button"></button>
+            <button id="btn-accueil" class="btn" type="button">Accueil</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CHOIX D'UN POKÉMON, puis réponses possibles à la fin -->
+  <dialog id="fenetre" aria-labelledby="fenetre-titre">
+    <div class="fenetre-haut">
+      <h2 id="fenetre-titre"></h2>
+      <button id="btn-fermer" class="btn petit" type="button">Fermer</button>
+    </div>
+    <p id="fenetre-info"></p>
+    <form id="forme" autocomplete="off">
+      <input id="saisie" type="text" aria-label="Nom du Pokémon" placeholder="Nom du Pokémon" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+    </form>
+    <div id="liste" class="liste"></div>
+  </dialog>
+
+  <footer>Projet de fan gratuit et non officiel. Pokémon, ses images et ses sons appartiennent à Nintendo, Creatures Inc. et GAME FREAK.</footer>
+
+  <script src="../commun/pokemon/noms.js"></script>
+  <script src="../commun/pokemon/infos.js"></script>
+  <script src="../commun/pokemon/stats.js"></script>
+  <script src="../commun/pokemon/formes.js"></script>
+  <script src="../commun/pokemon/images.js"></script>
+  <script src="../commun/son.js"></script>
+  <script src="data/conditions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
