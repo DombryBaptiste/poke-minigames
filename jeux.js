@@ -36,4 +36,11 @@ window.JEUX = [
     image: "images/poke-grille.jpg",
     lien: "poke-grille/index.html",
   },
+  {
+    nom: "Où ça joue ?",
+    texte: "Écoute une musique de Kanto ou de Sinnoh et retrouve le lieu où elle joue, en l'écoutant le moins longtemps possible.",
+    infos: ["Quiz audio", "1 joueur"],
+    image: "images/poke-musiques.jpg",
+    lien: "poke-musiques/index.html",
+  },
 ];

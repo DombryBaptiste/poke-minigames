@@ -97,7 +97,7 @@ Prends les versions de jour : la nuit, les villes et les routes ont une autre ve
 Le Monde Distorsion et la musique du Terminal Mondial viennent de Platine.
 
 Le jeu joue au plus les 30 premières secondes : des extraits courts suffisent, et la page se charge plus vite.
-Quand tu ouvres le jeu sur ton PC, l'accueil affiche les fichiers qui manquent et le jeu n'utilise que ceux qui sont là. En ligne, il suppose que tout est présent.
+Quand tu ouvres le jeu sur ton PC, l'accueil affiche les fichiers qui manquent et le jeu n'utilise que ceux qui sont là. En ligne, si les musiques n'y sont pas, il affiche un message et le bouton « Jouer » est désactivé.
 
 ## Ajouter un lieu ou une génération
 

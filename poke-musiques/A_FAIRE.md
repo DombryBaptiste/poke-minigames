@@ -1,22 +1,11 @@
 # À faire : Où ça joue ?
 
-Le jeu est terminé pour Kanto et Sinnoh, mais il n'est pas encore proposé dans le hub. À revoir à la fin du développement.
+Le jeu est terminé pour Kanto et Sinnoh, et sa fiche est dans le hub. En ligne, il affiche un message à la place du jeu, car ses musiques n'y sont pas. À revoir à la fin du développement.
 
-## Avant la mise en ligne
+## Pour qu'il soit jouable en ligne
 
 - [ ] **Décider pour les musiques.** Les MP3 restent sur le PC (`.gitignore` les ignore), car l'OST appartient à Nintendo. Sans eux, le jeu ne marche pas en ligne. Pistes : garder le jeu en local, utiliser des reprises dont l'auteur autorise la réutilisation, ou composer des musiques originales.
 - [ ] **Alléger les musiques.** 255 Mo en tout (59 pour Kanto, 196 pour Sinnoh), alors que le jeu joue au plus 30 secondes : couper les fichiers.
-- [ ] **Remettre la fiche dans `jeux.js`** et le jeu dans la liste du `README.md` de la racine. L'image `images/poke-musiques.jpg` est prête :
-
-```js
-{
-  nom: "Où ça joue ?",
-  texte: "Écoute une musique de Kanto ou de Sinnoh et retrouve le lieu où elle joue, en l'écoutant le moins longtemps possible.",
-  infos: ["Quiz audio", "1 joueur"],
-  image: "images/poke-musiques.jpg",
-  lien: "poke-musiques/index.html",
-},
-```
 
 ## Lieux manquants
 
