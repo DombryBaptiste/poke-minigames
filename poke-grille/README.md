@@ -36,8 +36,8 @@ Attention : changer les conditions ou ces réglages change la grille du jour, et
 
 ## Bon à savoir
 
-- Les formes régionales (Alola, Galar, Hisui, Paldea) comptent : Feunard va avec Feu, mais aussi avec Glace ou Fée grâce à sa forme d'Alola. Le joueur choisit « Feunard », et le jeu affiche la forme qui convient.
-- Une même forme doit aller avec la ligne et la colonne : Feunard ne va pas dans une case Feu + Glace.
+- Les formes régionales (Alola, Galar, Hisui, Paldea) sont des Pokémon à part, à choisir dans la liste : Feunard va avec Feu, Feunard d'Alola avec Glace ou Fée. Les deux peuvent servir dans la même grille.
+- Pour le nombre minimum de réponses d'une case, un Pokémon et ses formes comptent pour un seul.
 - Une forme régionale est de la génération où elle est apparue : 7e pour Alola, 8e pour Galar et Hisui, 9e pour Paldea.
 - Les autres formes (Motisma, Deoxys...) ne comptent pas. Les Méga servent seulement à la condition « A une Méga-Évolution ».
 

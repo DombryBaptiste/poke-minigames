@@ -21,24 +21,25 @@
   const simplifier = (texte) => texte.replace("♀", "f").replace("♂", "m").toLowerCase()
     .replaceAll("œ", "oe").normalize("NFD").replace(/[^a-z0-9]/g, "");
 
-  const POKEMON = Object.entries(window.POKEMON_INFOS).map(([n, infos]) => {
-    const id = Number(n), nom = window.POKEMON_NOMS[id];
-    return { ...infos, id, espece: id, nom, stats: window.POKEMON_STATS[id], mega: false };
-  });
+  // Une forme régionale est un Pokémon à part : Feunard d'Alola est Glace et Fée, 7e génération.
+  // « espece » est le numéro du Pokémon normal. Les formes sont rangées juste après lui.
+  const POKEMON = [
+    ...Object.entries(window.POKEMON_INFOS).map(([n, infos]) =>
+      ({ ...infos, id: Number(n), espece: Number(n), nom: window.POKEMON_NOMS[n], stats: window.POKEMON_STATS[n] })),
+    // formes.js a des noms plus précis pour les trois Tauros de Paldea
+    ...Object.entries(window.POKEMON_REGIONALES).map(([n, infos]) =>
+      ({ ...infos, id: Number(n), nom: window.POKEMON_FORMES[n]?.nom ?? infos.nom })),
+  ].sort((a, b) => a.espece - b.espece || a.id - b.id);
+  for (const p of POKEMON) {
+    p.mega = false;
+    p.total = p.stats.reduce((a, b) => a + b, 0);
+    p.simple = simplifier(p.nom);
+  }
   const parId = new Map(POKEMON.map((p) => [p.id, p]));
   for (const f of Object.values(window.POKEMON_FORMES)) if (f.nom.startsWith("Méga-")) parId.get(f.de).mega = true;
 
-  // Une forme régionale compte comme un Pokémon à part : Feunard d'Alola est Glace et Fée, 7e génération.
-  // Le joueur, lui, choisit seulement « Feunard » : il suffit qu'une de ses formes aille avec les deux conditions.
-  const FORMES = [...POKEMON, ...Object.entries(window.POKEMON_REGIONALES).map(([n, infos]) => ({ ...infos, id: Number(n), mega: false }))];
-  for (const f of FORMES) f.total = f.stats.reduce((a, b) => a + b, 0);
-  for (const p of POKEMON) {
-    p.formes = FORMES.filter((f) => f.espece === p.id);   // la forme normale est en premier
-    p.simples = p.formes.map((f) => simplifier(f.nom));
-  }
-
-  const CONDITIONS = window.CONDITIONS.map((c) => ({ ...c, formes: new Set(FORMES.filter(c.test)) }));
-  const communs = (a, b) => [...a.formes].filter((f) => b.formes.has(f));
+  const CONDITIONS = window.CONDITIONS.map((c) => ({ ...c, pokemon: new Set(POKEMON.filter(c.test)) }));
+  const communs = (a, b) => [...a.pokemon].filter((p) => b.pokemon.has(p));
 
   // ---------- fabrication d'une grille ----------
   // hasard qui donne toujours la même suite pour le même texte : tout le monde a la même grille du jour
@@ -91,15 +92,17 @@
     for (;;) {
       const c = tirerConditions(hasard);
       const lignes = c.slice(0, COTE), colonnes = c.slice(COTE);
-      const reponses = [];
+      const reponses = [], especes = [];
       const ok = lignes.every((l) => colonnes.every((k) => {
-        const formes = communs(l, k);
-        const r = [...new Set(formes.map((f) => f.espece))];
-        reponses.push(r);
+        const r = communs(l, k);
+        // Feunard et Feunard d'Alola comptent pour un ici : il faut des réponses vraiment différentes
+        const e = [...new Set(r.map((p) => p.espece))];
+        reponses.push(r.map((p) => p.id));
+        especes.push(e);
         // si toute une condition est contenue dans l'autre, la case n'a pas d'intérêt
-        return r.length >= REPONSES_MIN && formes.length < Math.min(l.formes.size, k.formes.size);
+        return e.length >= REPONSES_MIN && r.length < Math.min(l.pokemon.size, k.pokemon.size);
       }));
-      if (ok && reponses.filter((r) => r.length >= REPONSES_FACILE).length >= CASES_FACILES && possible(reponses)) {
+      if (ok && especes.filter((e) => e.length >= REPONSES_FACILE).length >= CASES_FACILES && possible(especes)) {
         return { lignes, colonnes, reponses };
       }
     }
@@ -161,7 +164,10 @@
     const p = nouvelle(mode, s.graine);
     // les conditions du jeu ont changé depuis : les anciennes réponses n'ont plus de sens
     if (signature(p.grille) !== s.signature) return null;
-    return Object.assign(p, { finie: s.finie, cases: s.cases, rates: s.rates });
+    // avant, on enregistrait « Feunard » même quand c'est sa forme d'Alola qui allait dans la case
+    const cases = s.cases.map((id, i) => !id || p.grille.reponses[i].includes(id) ? id
+      : p.grille.reponses[i].find((r) => parId.get(r).espece === id) ?? 0);
+    return Object.assign(p, { finie: s.finie, cases, rates: s.rates });
   }
 
   function jouer(mode) {
@@ -287,36 +293,22 @@
   const conditionsDe = (i) => [partie.grille.lignes[Math.floor(i / COTE)], partie.grille.colonnes[i % COTE]];
   const titreCase = (i) => conditionsDe(i).map((c) => c.nom).join(" + ");
 
-  // la forme d'un Pokémon qui va dans la case i (rien si aucune ne va)
-  function formePour(i, p) {
-    const [l, c] = conditionsDe(i);
-    return p.formes.find((f) => l.formes.has(f) && c.formes.has(f));
-  }
-
   // Ce qui n'allait pas dans une mauvaise réponse : les vraies infos du Pokémon, en face des deux conditions de la case.
-  // Avec des formes régionales, il y a un bloc par forme, sauf si elles disent toutes la même chose.
   function correction(i, p) {
-    const blocs = new Map();
-    for (const f of p.formes) {
-      const infos = new Map();      // deux conditions sur le type donnent une seule ligne
-      for (const c of conditionsDe(i)) {
-        const texte = c.info(f);
-        infos.set(texte, c.formes.has(f) && infos.get(texte) !== false);
-      }
-      const cle = JSON.stringify([...infos]);
-      if (!blocs.has(cle)) blocs.set(cle, { nom: f.nom, infos });
+    const infos = new Map();        // deux conditions sur le type donnent une seule ligne
+    for (const c of conditionsDe(i)) {
+      const texte = c.info(p);
+      infos.set(texte, c.pokemon.has(p) && infos.get(texte) !== false);
     }
     const textes = element("div", "textes");
-    for (const { nom, infos } of blocs.values()) {
-      textes.append(element("strong", "", nom));
-      for (const [texte, ok] of infos) {
-        const ligne = element("span", ok ? "bon" : "mauvais", coller(texte));
-        const signe = element("b", "", ok ? "✓" : "✕");
-        signe.setAttribute("role", "img");
-        signe.setAttribute("aria-label", ok ? "Bon :" : "Mauvais :");
-        ligne.prepend(signe);
-        textes.append(ligne);
-      }
+    textes.append(element("strong", "", p.nom));
+    for (const [texte, ok] of infos) {
+      const ligne = element("span", ok ? "bon" : "mauvais", coller(texte));
+      const signe = element("b", "", ok ? "✓" : "✕");
+      signe.setAttribute("role", "img");
+      signe.setAttribute("aria-label", ok ? "Bon :" : "Mauvais :");
+      ligne.prepend(signe);
+      textes.append(ligne);
     }
     const carte = element("div", "correction");
     carte.append(image(p), textes);
@@ -326,7 +318,7 @@
 
   function maj() {
     casesAffichees().forEach((b, i) => {
-      const p = partie.cases[i] ? formePour(i, parId.get(partie.cases[i])) : null;
+      const p = parId.get(partie.cases[i]);
       const rates = partie.rates[i].length;
       b.classList.toggle("trouvee", Boolean(p));
       const fermee = partie.finie || perdue(partie, i);
@@ -373,8 +365,8 @@
     if (partie.finie) {
       $("liste").replaceChildren(...corrections(i), ...possibles.map((id) => {
         const d = element("div", "choix" + (id === partie.cases[i] ? " mien" : ""));
-        const f = formePour(i, parId.get(id));
-        d.append(image(f), element("span", "", f.nom));
+        const p = parId.get(id);
+        d.append(image(p), element("span", "", p.nom));
         return d;
       }));
     } else majListe();
@@ -391,9 +383,8 @@
   function chercher() {
     const t = simplifier($("saisie").value);
     if (!t) return [];
-    // on peut aussi taper « Feunard d'Alola »
-    const note = (p) => (p.simples.includes(t) ? 0 : p.simples[0].startsWith(t) ? 1 : 2);
-    return POKEMON.filter((p) => p.simples.some((s) => s.includes(t))).sort((a, b) => note(a) - note(b)).slice(0, NB_SUGGESTIONS);
+    const note = (p) => (p.simple === t ? 0 : p.simple.startsWith(t) ? 1 : 2);
+    return POKEMON.filter((p) => p.simple.includes(t)).sort((a, b) => note(a) - note(b)).slice(0, NB_SUGGESTIONS);
   }
 
   function majListe() {
@@ -420,18 +411,15 @@
   function proposer(p) {
     if (partie.finie || perdue(partie, ouverte) || refus(p)) return;
     const i = ouverte;
-    const forme = formePour(i, p);
-    const juste = Boolean(forme);
+    const juste = partie.grille.reponses[i].includes(p.id);
     if (juste) {
       partie.cases[i] = p.id;
-      crier(forme);
+      crier(p);
     } else partie.rates[i].push(p.id);
     $("fenetre").close();
-    const ratees = conditionsDe(i).filter((c) => !p.formes.some((f) => c.formes.has(f))).map((c) => `« ${c.nom} »`);
+    const ratees = conditionsDe(i).filter((c) => !c.pokemon.has(p)).map((c) => `« ${c.nom} »`);
     $("correction").replaceChildren(...(juste ? [] : [correction(i, p)]));
-    const resultat = juste ? `Oui, ${forme.nom} !`
-      : ratees.length ? `Raté : ${p.nom} ne va pas avec ${ratees.join(" ni ")}.`
-      : `Raté : aucune forme de ${p.nom} ne va avec les deux conditions à la fois.`;
+    const resultat = juste ? `Oui, ${p.nom} !` : `Raté : ${p.nom} ne va pas avec ${ratees.join(" ni ")}.`;
     if (complete(partie)) {
       finir();
       ecrireTexte("message", `${resultat} ${commentaire()}`);
@@ -465,7 +453,7 @@
     e.preventDefault();
     const trouves = chercher();
     const t = simplifier($("saisie").value);
-    const choix = trouves.length === 1 ? trouves[0] : trouves.find((p) => p.simples.includes(t));
+    const choix = trouves.length === 1 ? trouves[0] : trouves.find((p) => p.simple === t);
     if (choix) proposer(choix);
   });
 
