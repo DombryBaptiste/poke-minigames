@@ -87,7 +87,17 @@ details li { margin-bottom: 6px; }
 .compteurs { display: grid; gap: 4px; padding: 12px 0; border-block: 2px solid var(--encre); }
 .compteurs strong { font: 700 34px/1.1 var(--titre); }
 .message { min-height: 4.4em; font-size: 18px; }
+.retour { display: grid; gap: 8px; }
 .fin { display: grid; gap: 14px; }
+
+/* les vraies infos d'un Pokémon mal choisi */
+.correction { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-left: 5px solid var(--rouge); background: #f6e4e2; }
+.correction img { flex: none; width: 60px; height: 60px; object-fit: contain; }
+.correction .textes { display: grid; gap: 2px; font: 16px/1.25 var(--titre); }
+.correction strong:not(:first-child) { margin-top: 6px; }
+.correction b { display: inline-block; width: 1.3em; }
+.mauvais { color: var(--rouge); font-weight: 700; }
+.bon b { color: var(--vert); }
 
 /* ---------- fenêtre ---------- */
 dialog { width: min(100% - 24px, 520px); max-height: min(100dvh - 24px, 640px); margin: 12vh auto auto; padding: 0; border: 3px solid var(--encre); background: var(--blanc); color: inherit; }

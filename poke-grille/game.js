@@ -5,7 +5,7 @@
   // Changer COTE, les nombres de réponses ou le mélange des conditions change aussi la grille du jour.
   const CLE = "pokeGrille.";        // début des noms dans le stockage du navigateur
   const COTE = 3;                   // lignes et colonnes
-  const ESSAIS = 9;                 // réponses possibles en tout, bonnes ou mauvaises
+  const ERREURS_MAX = 2;            // à la 2e erreur dans une case, elle est perdue
   const REPONSES_MIN = 4;           // chaque case a au moins ce nombre de réponses
   const REPONSES_FACILE = 12;       // une case est « facile » à partir de ce nombre de réponses
   const CASES_FACILES = 5;          // nombre minimum de cases faciles par grille
@@ -138,20 +138,22 @@
   // ---------- partie ----------
   const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
   const score = (p) => p.cases.filter(Boolean).length;
+  const perdue = (p, i) => !p.cases[i] && p.rates[i].length >= ERREURS_MAX;
+  const complete = (p) => p.cases.every((id, i) => id || perdue(p, i));
   const signature = (g) => [...g.lignes, ...g.colonnes].map((c) => c.id).join(" ");
 
   // mode : « jour » ou « libre ». La grille n'est pas enregistrée : on la recalcule à partir de la graine.
   function nouvelle(mode, graine) {
     const grille = creerGrille(graine);
     return {
-      mode, graine, grille, finie: false, essais: ESSAIS,
+      mode, graine, grille, finie: false,
       cases: Array(NB_CASES).fill(0),                      // numéro du Pokémon trouvé, ou 0
       rates: Array.from({ length: NB_CASES }, () => []),   // mauvaises réponses de chaque case
     };
   }
   function sauver() {
-    const { mode, graine, grille, finie, essais, cases, rates } = partie;
-    ecrire(mode, { graine, signature: signature(grille), finie, essais, cases, rates });
+    const { mode, graine, grille, finie, cases, rates } = partie;
+    ecrire(mode, { graine, signature: signature(grille), finie, cases, rates });
   }
   function reprendre(mode) {
     const s = lire(mode);
@@ -159,7 +161,7 @@
     const p = nouvelle(mode, s.graine);
     // les conditions du jeu ont changé depuis : les anciennes réponses n'ont plus de sens
     if (signature(p.grille) !== s.signature) return null;
-    return Object.assign(p, { finie: s.finie, essais: s.essais, cases: s.cases, rates: s.rates });
+    return Object.assign(p, { finie: s.finie, cases: s.cases, rates: s.rates });
   }
 
   function jouer(mode) {
@@ -170,6 +172,7 @@
     installer();
     ecrireTexte("message", partie.finie ? commentaire() : "Touche une case pour proposer un Pokémon.");
     ecrireTexte("record-final", partie.finie ? texteBilan(mode) : "");
+    $("correction").replaceChildren();
     afficher("jeu");
   }
 
@@ -229,8 +232,9 @@
   }
 
   // garde les « ! », « : » et « / » collés au mot d'avant, même en fin de ligne
+  const coller = (texte) => texte.replace(/ ([!?:»/+])/g, "\u00a0$1").replace(/([«/]) /g, "$1\u00a0");
   function ecrireTexte(id, texte) {
-    $(id).textContent = texte.replace(/ ([!?:»/+])/g, "\u00a0$1").replace(/([«/]) /g, "$1\u00a0");
+    $(id).textContent = coller(texte);
   }
 
   function etat(mode) {
@@ -238,7 +242,7 @@
     if (mode === "libre") return p && !p.finie ? `À reprendre : ${score(p)} / ${NB_CASES}` : "Autant de grilles que tu veux";
     return !p ? "La même pour tout le monde"
       : p.finie ? `Terminée : ${score(p)} / ${NB_CASES}. Revoir`
-      : `En cours : ${score(p)} / ${NB_CASES}, ${pluriel(p.essais, "essai")}`;
+      : `En cours : ${score(p)} / ${NB_CASES}`;
   }
 
   function accueil() {
@@ -289,25 +293,58 @@
     return p.formes.find((f) => l.formes.has(f) && c.formes.has(f));
   }
 
+  // Ce qui n'allait pas dans une mauvaise réponse : les vraies infos du Pokémon, en face des deux conditions de la case.
+  // Avec des formes régionales, il y a un bloc par forme, sauf si elles disent toutes la même chose.
+  function correction(i, p) {
+    const blocs = new Map();
+    for (const f of p.formes) {
+      const infos = new Map();      // deux conditions sur le type donnent une seule ligne
+      for (const c of conditionsDe(i)) {
+        const texte = c.info(f);
+        infos.set(texte, c.formes.has(f) && infos.get(texte) !== false);
+      }
+      const cle = JSON.stringify([...infos]);
+      if (!blocs.has(cle)) blocs.set(cle, { nom: f.nom, infos });
+    }
+    const textes = element("div", "textes");
+    for (const { nom, infos } of blocs.values()) {
+      textes.append(element("strong", "", nom));
+      for (const [texte, ok] of infos) {
+        const ligne = element("span", ok ? "bon" : "mauvais", coller(texte));
+        const signe = element("b", "", ok ? "✓" : "✕");
+        signe.setAttribute("role", "img");
+        signe.setAttribute("aria-label", ok ? "Bon :" : "Mauvais :");
+        ligne.prepend(signe);
+        textes.append(ligne);
+      }
+    }
+    const carte = element("div", "correction");
+    carte.append(image(p), textes);
+    return carte;
+  }
+  const corrections = (i) => partie.rates[i].map((id) => correction(i, parId.get(id)));
+
   function maj() {
     casesAffichees().forEach((b, i) => {
       const p = partie.cases[i] ? formePour(i, parId.get(partie.cases[i])) : null;
       const rates = partie.rates[i].length;
       b.classList.toggle("trouvee", Boolean(p));
-      b.classList.toggle("manquee", partie.finie && !p);
+      const fermee = partie.finie || perdue(partie, i);
+      b.classList.toggle("manquee", fermee && !p);
       b.disabled = Boolean(p) && !partie.finie;
-      b.setAttribute("aria-label", `${titreCase(i)} : ${p ? p.nom : partie.finie ? "pas trouvé" : "à trouver"}`);
+      b.setAttribute("aria-label", `${titreCase(i)} : ${p ? p.nom : partie.finie ? "pas trouvé" : fermee ? "perdue, voir tes erreurs" : "à trouver"}`);
       if (p) {
         // ne pas recréer une image déjà là : elle clignoterait
         if (!b.querySelector("img")) b.replaceChildren(image(p), element("span", "nom", p.nom));
       } else {
-        b.replaceChildren(element("span", "signe", partie.finie ? "Voir" : "+"));
-        if (rates && !partie.finie) b.append(element("span", "rates", "✕".repeat(rates)));
+        b.replaceChildren(element("span", "signe", partie.finie ? "Voir" : fermee ? "Perdue" : "+"));
+        if (rates) b.append(element("span", "rates", "✕".repeat(rates)));
       }
     });
     $("info-score").textContent = `${score(partie)} / ${NB_CASES}`;
-    $("info-essais").textContent = partie.essais;
-    $("mot-essais").textContent = partie.essais > 1 ? "essais restants" : "essai restant";
+    const erreurs = partie.rates.flat().length;
+    $("info-erreurs").textContent = erreurs;
+    $("mot-erreurs").textContent = erreurs > 1 ? "erreurs" : "erreur";
     $("btn-abandon").hidden = partie.finie;
     $("fin").hidden = !partie.finie;
     $("btn-rejouer").textContent = partie.mode === "jour" ? "S'entraîner" : "Nouvelle grille";
@@ -326,11 +363,15 @@
     ouverte = i;
     const possibles = partie.grille.reponses[i];
     ecrireTexte("fenetre-titre", titreCase(i));
-    $("fenetre-info").textContent = pluriel(possibles.length, "réponse") + (possibles.length > 1 ? " possibles" : " possible");
-    $("forme").hidden = partie.finie;
+    const fermee = partie.finie || perdue(partie, i);
+    const reste = ERREURS_MAX - partie.rates[i].length;
+    ecrireTexte("fenetre-info", !partie.finie && fermee ? "Case perdue. Tu verras ses réponses à la fin de la grille."
+      : pluriel(possibles.length, "réponse") + (possibles.length > 1 ? " possibles" : " possible")
+        + (partie.finie ? "" : reste > 1 ? `. Case perdue à la ${ERREURS_MAX}e erreur.` : ". Dernière chance !"));
+    $("forme").hidden = fermee;
     $("saisie").value = "";
     if (partie.finie) {
-      $("liste").replaceChildren(...possibles.map((id) => {
+      $("liste").replaceChildren(...corrections(i), ...possibles.map((id) => {
         const d = element("div", "choix" + (id === partie.cases[i] ? " mien" : ""));
         const f = formePour(i, parId.get(id));
         d.append(image(f), element("span", "", f.nom));
@@ -339,7 +380,7 @@
     } else majListe();
     $("fenetre").showModal();
     $("liste").scrollTop = 0;
-    if (!partie.finie) $("saisie").focus();
+    if (!fermee) $("saisie").focus();
   }
 
   // pourquoi ce Pokémon ne peut pas être proposé ici (rien si tout va bien)
@@ -356,6 +397,10 @@
   }
 
   function majListe() {
+    if (!simplifier($("saisie").value)) {      // rien de tapé : on rappelle les erreurs déjà faites ici
+      $("liste").replaceChildren(...corrections(ouverte));
+      return;
+    }
     const trouves = chercher();
     $("liste").replaceChildren(...trouves.map((p) => {
       const b = element("button", "choix");
@@ -369,31 +414,31 @@
       b.addEventListener("click", () => proposer(p));
       return b;
     }));
-    if (!trouves.length && simplifier($("saisie").value)) $("liste").textContent = "Aucun Pokémon ne porte ce nom.";
+    if (!trouves.length) $("liste").textContent = "Aucun Pokémon ne porte ce nom.";
   }
 
   function proposer(p) {
-    if (partie.finie || refus(p)) return;
+    if (partie.finie || perdue(partie, ouverte) || refus(p)) return;
     const i = ouverte;
     const forme = formePour(i, p);
     const juste = Boolean(forme);
-    partie.essais--;
     if (juste) {
       partie.cases[i] = p.id;
       crier(forme);
     } else partie.rates[i].push(p.id);
     $("fenetre").close();
     const ratees = conditionsDe(i).filter((c) => !p.formes.some((f) => c.formes.has(f))).map((c) => `« ${c.nom} »`);
+    $("correction").replaceChildren(...(juste ? [] : [correction(i, p)]));
     const resultat = juste ? `Oui, ${forme.nom} !`
       : ratees.length ? `Raté : ${p.nom} ne va pas avec ${ratees.join(" ni ")}.`
       : `Raté : aucune forme de ${p.nom} ne va avec les deux conditions à la fois.`;
-    if (!partie.essais || score(partie) === NB_CASES) {
+    if (complete(partie)) {
       finir();
       ecrireTexte("message", `${resultat} ${commentaire()}`);
     } else {
       sauver();
       maj();
-      ecrireTexte("message", resultat);
+      ecrireTexte("message", resultat + (juste ? "" : perdue(partie, i) ? " Case perdue." : " Encore une chance pour cette case."));
     }
     const b = casesAffichees()[i];
     b.classList.remove("juste", "faux");
@@ -402,7 +447,7 @@
   }
 
   // ---------- branchements ----------
-  $("regle-essais").textContent = ESSAIS;
+  $("regle-erreurs").textContent = ERREURS_MAX;
   $("btn-jour").addEventListener("click", () => jouer("jour"));
   $("btn-libre").addEventListener("click", () => jouer("libre"));
   $("btn-rejouer").addEventListener("click", () => jouer("libre"));
@@ -415,7 +460,7 @@
   // un clic à côté de la fenêtre la ferme
   $("fenetre").addEventListener("click", (e) => { if (e.target === $("fenetre")) $("fenetre").close(); });
   $("saisie").addEventListener("input", majListe);
-  // Entrée ne valide que s'il n'y a pas de doute : une erreur coûte un essai
+  // Entrée ne valide que s'il n'y a pas de doute : une erreur peut faire perdre la case
   $("forme").addEventListener("submit", (e) => {
     e.preventDefault();
     const trouves = chercher();
