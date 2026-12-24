@@ -38,7 +38,7 @@ window.JEUX = [
   },
   {
     nom: "Où ça joue ?",
-    texte: "Écoute une musique de Kanto, de Johto ou de Sinnoh et retrouve le lieu où elle joue, en l'écoutant le moins longtemps possible.",
+    texte: "Écoute une musique de Kanto, de Johto, de Sinnoh ou d'Unys et retrouve le lieu où elle joue, en l'écoutant le moins longtemps possible.",
     infos: ["Quiz audio", "1 joueur"],
     image: "images/poke-musiques.jpg",
     lien: "poke-musiques/index.html",

@@ -6,7 +6,8 @@
 // Dans HGSS, un même air a souvent plusieurs arrangements : ils comptent aussi comme une seule musique.
 // Sources : https://github.com/pret/pokered (data/maps/songs.asm) pour Kanto,
 // https://github.com/pret/pokediamond et https://github.com/pret/pokeplatinum (musique de chaque carte) pour Sinnoh,
-// https://github.com/pret/pokeheartgold (src/data/map_headers.h) et https://github.com/pret/pokecrystal (data/maps/maps.asm) pour HGSS.
+// https://github.com/pret/pokeheartgold (src/data/map_headers.h) et https://github.com/pret/pokecrystal (data/maps/maps.asm) pour HGSS,
+// https://bulbapedia.bulbagarden.net/wiki/List_of_overworld_music_themes et la table des lieux du jeu pour Unys.
 (() => {
   "use strict";
   const lieu = (nom, image) => ({ nom, image });
@@ -17,6 +18,8 @@
     { id: "rb", gen: 1, dossier: "gen1", etiquette: "RB", nom: "Kanto", jeux: "Rouge et Bleu", prof: "Chen" },
     { id: "dpp", gen: 4, dossier: "gen4", etiquette: "DPP", nom: "Sinnoh", jeux: "Diamant, Perle et Platine", prof: "Sorbier" },
     { id: "hgss", gen: 4, dossier: "hgss", etiquette: "HGSS", nom: "Johto et Kanto", jeux: "HeartGold et SoulSilver", prof: "Orme" },
+    { id: "nb", gen: 5, dossier: "nb", etiquette: "NB", nom: "Unys", jeux: "Noir et Blanc", prof: "Keteleeria" },
+    { id: "n2b2", gen: 5, dossier: "n2b2", etiquette: "N2B2", nom: "Unys", jeux: "Noir 2 et Blanc 2", prof: "Keteleeria" },
   ];
 
   // Les choix de l'accueil. Les jeux d'une génération sont mélangés.
@@ -24,7 +27,8 @@
   window.GENERATIONS = [
     { id: "gen1", jeux: ["rb"], bouton: "1re génération" },
     { id: "gen4", jeux: ["dpp", "hgss"], bouton: "4e génération" },
-    { id: "toutes", jeux: ["rb", "dpp", "hgss"], bouton: "Toutes" },
+    { id: "gen5", jeux: ["nb", "n2b2"], bouton: "5e génération" },
+    { id: "toutes", jeux: ["rb", "dpp", "hgss", "nb", "n2b2"], bouton: "Toutes" },
   ];
 
   window.CATEGORIES = [
@@ -212,5 +216,126 @@
     { jeu: "hgss", categorie: "combat", id: "combat-lugia", lieux: [lieu("Lugia", "combat-lugia")] },
     { jeu: "hgss", categorie: "combat", id: "combat-peter-red", lieux: [lieu("Peter", "combat-peter"), lieu("Red", "combat-red")] },
     { jeu: "hgss", categorie: "combat", id: "combat-super-anciens", lieux: [lieu("Kyogre", "combat-kyogre"), lieu("Groudon", "combat-groudon"), lieu("Rayquaza", "combat-rayquaza")] },
+
+    // ---------- 5e génération : Unys (Noir et Blanc) ----------
+    { jeu: "nb", categorie: "route", id: "route-1", lieux: [lieu("Route 1", "route-1")] },
+    // les saisons changent un peu la musique : le jeu utilise celles du printemps
+    { jeu: "nb", categorie: "route", id: "route-2", lieux: [lieu("Route 2", "route-2"), lieu("Route 3", "route-3")] },
+    { jeu: "nb", categorie: "route", id: "route-4", lieux: [lieu("Route 4", "route-4"), lieu("Route 5", "route-5"), lieu("Route 16", "route-16")] },
+    { jeu: "nb", categorie: "route", id: "route-6", lieux: [lieu("Route 6", "route-6"), lieu("Route 7", "route-7"), lieu("Route 8", "route-8"), lieu("Route 9", "route-9"), lieu("Route 18", "route-18"), lieu("Chenal 17", "chenal-17")] },
+    { jeu: "nb", categorie: "route", id: "route-10", lieux: [lieu("Route 10", "route-10")] },
+    { jeu: "nb", categorie: "route", id: "route-12", lieux: [lieu("Route 11", "route-11"), lieu("Route 12", "route-12"), lieu("Route 13", "route-13"), lieu("Route 14", "route-14"), lieu("Route 15", "route-15"), lieu("Baie Vaguelone", "baie-vaguelone")] },
+    { jeu: "nb", categorie: "route", id: "pont-sagiciel", lieux: [lieu("Pont Sagiciel", "pont-sagiciel")] },
+    { jeu: "nb", categorie: "route", id: "pont-yoneuve", lieux: [lieu("Pont Yoneuve", "pont-yoneuve")] },
+    { jeu: "nb", categorie: "route", id: "pont-ferroviaire", lieux: [lieu("Pont Ferroviaire", "pont-ferroviaire")] },
+    { jeu: "nb", categorie: "route", id: "pont-du-hameau", lieux: [lieu("Pont du Hameau", "pont-du-hameau")] },
+    { jeu: "nb", categorie: "route", id: "pont-de-l-inconnu", lieux: [lieu("Pont de l'Inconnu", "pont-de-l-inconnu")] },
+
+    { jeu: "nb", categorie: "ville", id: "renouet", lieux: [lieu("Renouet", "renouet")] },
+    { jeu: "nb", categorie: "ville", id: "arabelle", lieux: [lieu("Arabelle", "arabelle")] },
+    { jeu: "nb", categorie: "ville", id: "ogoesse", lieux: [lieu("Ogoesse", "ogoesse")] },
+    { jeu: "nb", categorie: "ville", id: "maillard", lieux: [lieu("Maillard", "maillard")] },
+    { jeu: "nb", categorie: "ville", id: "volucite", lieux: [lieu("Volucité", "volucite")] },
+    { jeu: "nb", categorie: "ville", id: "meanville", lieux: [lieu("Méanville", "meanville")] },
+    { jeu: "nb", categorie: "ville", id: "port-yoneuve", lieux: [lieu("Port Yoneuve", "port-yoneuve")] },
+    { jeu: "nb", categorie: "ville", id: "parsemille", lieux: [lieu("Parsemille", "parsemille")] },
+    { jeu: "nb", categorie: "ville", id: "flocombe", lieux: [lieu("Flocombe", "flocombe")] },
+    // la musique de Janusia dépend de la version : le jeu utilise celle de Version Blanche
+    { jeu: "nb", categorie: "ville", id: "janusia", lieux: [lieu("Janusia", "janusia")] },
+    { jeu: "nb", categorie: "ville", id: "entrelasque", lieux: [lieu("Entrelasque", "entrelasque")] },
+    // musique calme (automne, hiver, printemps), différente en été
+    { jeu: "nb", categorie: "ville", id: "vaguelone", lieux: [lieu("Vaguelone", "vaguelone")] },
+    { jeu: "nb", categorie: "ville", id: "rotombourg", lieux: [lieu("Rotombourg", "rotombourg")] },
+    { jeu: "nb", categorie: "ville", id: "ville-noire", lieux: [lieu("Ville Noire", "ville-noire")] },
+    { jeu: "nb", categorie: "ville", id: "foret-blanche", lieux: [lieu("Forêt Blanche", "foret-blanche")] },
+    { jeu: "nb", categorie: "ville", id: "ligue-pokemon", lieux: [lieu("Ligue Pokémon", "ligue-pokemon")] },
+
+    { jeu: "nb", categorie: "donjon", id: "vestiges-du-reve", lieux: [lieu("Vestiges du Rêve", "vestiges-du-reve"), lieu("Forêt d'Empoigne", "foret-d-empoigne"), lieu("Tourbière Flocombe", "tourbiere-flocombe")] },
+    { jeu: "nb", categorie: "donjon", id: "chateau-enfoui", lieux: [lieu("Château Enfoui", "chateau-enfoui")] },
+    { jeu: "nb", categorie: "donjon", id: "grotte-electrolithe", lieux: [lieu("Grotte Électrolithe", "grotte-electrolithe"), lieu("Désert Délassant", "desert-delassant"), lieu("Veine Souterraine", "veine-souterraine"), lieu("Grotte Parsemille", "grotte-parsemille"), lieu("Antre d'Entraînement", "antre-d-entrainement")] },
+    { jeu: "nb", categorie: "donjon", id: "hangar-frigorifique", lieux: [lieu("Hangar Frigorifique", "hangar-frigorifique"), lieu("Mont Foré", "mont-fore")] },
+    { jeu: "nb", categorie: "donjon", id: "tour-dragospire", lieux: [lieu("Tour Dragospire", "tour-dragospire"), lieu("Tour des Cieux", "tour-des-cieux"), lieu("Grotte Cyclopéenne", "grotte-cyclopeenne")] },
+    { jeu: "nb", categorie: "donjon", id: "bois-des-illusions", lieux: [lieu("Bois des Illusions", "bois-des-illusions"), lieu("Autel Abondance", "autel-abondance")] },
+    { jeu: "nb", categorie: "donjon", id: "route-victoire", lieux: [lieu("Route Victoire", "route-victoire")] },
+    { jeu: "nb", categorie: "donjon", id: "palais-de-n", lieux: [lieu("Palais de N", "palais-de-n")] },
+    { jeu: "nb", categorie: "donjon", id: "chambre-de-n", lieux: [lieu("Chambre de N", "chambre-de-n")] },
+    { jeu: "nb", categorie: "donjon", id: "ruines-des-abysses", lieux: [lieu("Ruines des Abysses", "ruines-des-abysses")] },
+    { jeu: "nb", categorie: "donjon", id: "heylink", lieux: [lieu("Heylink", "heylink")] },
+
+    { jeu: "nb", categorie: "batiment", id: "centre-pokemon", lieux: [lieu("Centre Pokémon", "centre-pokemon")] },
+    { jeu: "nb", categorie: "batiment", id: "arene", lieux: [lieu("Arène", "arene")] },
+    { jeu: "nb", categorie: "batiment", id: "labo-keteleeria", lieux: [lieu("Labo du Prof. Keteleeria", "labo-keteleeria")] },
+    { jeu: "nb", categorie: "batiment", id: "centre-commercial", lieux: [lieu("Centre Commercial R9", "centre-commercial")] },
+    { jeu: "nb", categorie: "batiment", id: "music-hall", lieux: [lieu("Music-Hall", "music-hall")] },
+    { jeu: "nb", categorie: "batiment", id: "engrenage-du-metro", lieux: [lieu("Engrenage du Métro", "engrenage-du-metro")] },
+    { jeu: "nb", categorie: "batiment", id: "etoile-d-unys", lieux: [lieu("L'Étoile d'Unys", "etoile-d-unys")] },
+    { jeu: "nb", categorie: "batiment", id: "laboratoire-fret", lieux: [lieu("Laboratoire Fret", "laboratoire-fret")] },
+    { jeu: "nb", categorie: "batiment", id: "tour-union", lieux: [lieu("Tour Union", "tour-union")] },
+
+    { jeu: "nb", categorie: "combat", id: "combat-sauvage", lieux: [lieu("Pokémon sauvage", "combat-pokemon-sauvage")] },
+    { jeu: "nb", categorie: "combat", id: "combat-dresseur", lieux: [lieu("Dresseur", "combat-dresseur")] },
+    { jeu: "nb", categorie: "combat", id: "combat-tcheren-bianca", lieux: [lieu("Tcheren", "combat-tcheren"), lieu("Bianca", "combat-bianca")] },
+    { jeu: "nb", categorie: "combat", id: "combat-plasma", lieux: [lieu("Sbire Plasma", "combat-sbire-plasma")] },
+    { jeu: "nb", categorie: "combat", id: "combat-champion-arene", lieux: [lieu("Rachid", "combat-rachid"), lieu("Armando", "combat-armando"), lieu("Noa", "combat-noa"), lieu("Aloé", "combat-aloe"), lieu("Artie", "combat-artie"), lieu("Inezia", "combat-inezia"), lieu("Bardane", "combat-bardane"), lieu("Carolina", "combat-carolina"), lieu("Zhu", "combat-zhu"), lieu("Watson", "combat-watson"), lieu("Iris", "combat-iris")] },
+    { jeu: "nb", categorie: "combat", id: "combat-n", lieux: [lieu("N", "combat-n")] },
+    { jeu: "nb", categorie: "combat", id: "combat-conseil-4", lieux: [lieu("Anis", "combat-anis"), lieu("Pieris", "combat-pieris"), lieu("Percila", "combat-percila"), lieu("Kunz", "combat-kunz")] },
+    // Kyurem a une variante de la musique de Reshiram et Zekrom : même ligne
+    { jeu: "nb", categorie: "combat", id: "combat-reshiram-zekrom", lieux: [lieu("Reshiram", "combat-reshiram"), lieu("Zekrom", "combat-zekrom"), lieu("Kyurem", "combat-kyurem")] },
+    { jeu: "nb", categorie: "combat", id: "combat-n-final", lieux: [lieu("N (combat final)", "combat-n-combat-final")] },
+    { jeu: "nb", categorie: "combat", id: "combat-ghetis", lieux: [lieu("Ghetis", "combat-ghetis")] },
+    { jeu: "nb", categorie: "combat", id: "combat-legendaire", lieux: [lieu("Victini", "combat-victini"), lieu("Cobaltium", "combat-cobaltium"), lieu("Terrakium", "combat-terrakium"), lieu("Viridium", "combat-viridium"), lieu("Boréas", "combat-boreas"), lieu("Fulguris", "combat-fulguris"), lieu("Démétéros", "combat-demeteros")] },
+    { jeu: "nb", categorie: "combat", id: "combat-cynthia", lieux: [lieu("Cynthia", "combat-cynthia")] },
+    { jeu: "nb", categorie: "combat", id: "combat-sauvage-fort", lieux: [lieu("Pokémon sauvage (herbes foncées)", "combat-pokemon-sauvage-herbes-foncees")] },
+    { jeu: "nb", categorie: "combat", id: "combat-goyah", lieux: [lieu("Goyah", "combat-goyah"), lieu("Chamsin", "combat-chamsin")] },
+
+    // ---------- 5e génération : Unys (Noir 2 et Blanc 2) ----------
+    // Seulement les musiques nouvelles : celles déjà dans Noir et Blanc (même remixées) n'y sont pas une deuxième fois.
+    { jeu: "n2b2", categorie: "route", id: "route-19", lieux: [lieu("Route 19", "route-19"), lieu("Route 20", "route-20")] },
+    { jeu: "n2b2", categorie: "route", id: "route-22", lieux: [lieu("Route 22", "route-22"), lieu("Chenal 21", "chenal-21")] },
+    { jeu: "n2b2", categorie: "route", id: "route-23", lieux: [lieu("Route 23", "route-23")] },
+    { jeu: "n2b2", categorie: "route", id: "aquatube", lieux: [lieu("Aquatube", "aquatube")] },
+
+    { jeu: "n2b2", categorie: "ville", id: "pavonnay", lieux: [lieu("Pavonnay", "pavonnay")] },
+    { jeu: "n2b2", categorie: "ville", id: "amaillide", lieux: [lieu("Amaillide", "amaillide")] },
+    { jeu: "n2b2", categorie: "ville", id: "ondes-sur-mer", lieux: [lieu("Ondes-sur-Mer", "ondes-sur-mer")] },
+    { jeu: "n2b2", categorie: "ville", id: "arpentieres", lieux: [lieu("Arpentières", "arpentieres")] },
+    { jeu: "n2b2", categorie: "ville", id: "papeloa", lieux: [lieu("Papeloa", "papeloa")] },
+
+    { jeu: "n2b2", categorie: "donjon", id: "ranch-d-amaillide", lieux: [lieu("Ranch d'Amaillide", "ranch-d-amaillide")] },
+    { jeu: "n2b2", categorie: "donjon", id: "egouts-de-volucite", lieux: [lieu("Égouts de Volucité", "egouts-de-volucite")] },
+    // la musique dépend de la version : le jeu utilise celle de Version Noire 2
+    { jeu: "n2b2", categorie: "donjon", id: "mont-renenvers", lieux: [lieu("Mont Renenvers", "mont-renenvers")] },
+    { jeu: "n2b2", categorie: "donjon", id: "manoir-de-l-etrange", lieux: [lieu("Manoir de l'Étrange", "manoir-de-l-etrange")] },
+    { jeu: "n2b2", categorie: "donjon", id: "fregate-plasma", lieux: [lieu("Frégate Plasma", "fregate-plasma")] },
+    { jeu: "n2b2", categorie: "donjon", id: "ruines-enfouies", lieux: [lieu("Ruines Enfouies", "ruines-enfouies")] },
+    { jeu: "n2b2", categorie: "donjon", id: "caverne-des-esprits", lieux: [lieu("Caverne des Esprits", "caverne-des-esprits")] },
+    { jeu: "n2b2", categorie: "donjon", id: "gratte-ciel-noir", lieux: [lieu("Gratte-Ciel Noir", "gratte-ciel-noir")] },
+    { jeu: "n2b2", categorie: "donjon", id: "arbre-creux-blanc", lieux: [lieu("Arbre Creux Blanc", "arbre-creux-blanc")] },
+
+    { jeu: "n2b2", categorie: "batiment", id: "pokewood", lieux: [lieu("Pokéwood", "pokewood")] },
+    { jeu: "n2b2", categorie: "batiment", id: "galerie-concorde", lieux: [lieu("Galerie Concorde", "galerie-concorde")] },
+    { jeu: "n2b2", categorie: "batiment", id: "pwt", lieux: [lieu("Pokémon World Tournament", "pwt")] },
+    { jeu: "n2b2", categorie: "batiment", id: "arene-ondes-sur-mer", lieux: [lieu("Arène d'Ondes-sur-Mer", "arene-d-ondes-sur-mer")] },
+    { jeu: "n2b2", categorie: "batiment", id: "arene-volucite", lieux: [lieu("Arène de Volucité", "arene-de-volucite")] },
+    { jeu: "n2b2", categorie: "batiment", id: "arene-meanville", lieux: [lieu("Arène de Méanville", "arene-de-meanville")] },
+    { jeu: "n2b2", categorie: "batiment", id: "arene-port-yoneuve", lieux: [lieu("Arène de Port Yoneuve", "arene-de-port-yoneuve")] },
+    { jeu: "n2b2", categorie: "batiment", id: "arene-parsemille", lieux: [lieu("Arène de Parsemille", "arene-de-parsemille")] },
+    { jeu: "n2b2", categorie: "batiment", id: "arene-janusia", lieux: [lieu("Arène de Janusia", "arene-de-janusia")] },
+    { jeu: "n2b2", categorie: "batiment", id: "arene-papeloa", lieux: [lieu("Arène de Papeloa", "arene-de-papeloa")] },
+
+    { jeu: "n2b2", categorie: "combat", id: "combat-matis", lieux: [lieu("Matis", "combat-matis")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-nikolai", lieux: [lieu("Nikolaï", "combat-nikolai")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-kyurem-noir-blanc", lieux: [lieu("Kyurem Noir", "combat-kyurem-noir"), lieu("Kyurem Blanc", "combat-kyurem-blanc")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-iris", lieux: [lieu("Iris (Maître de la Ligue)", "combat-iris-maitre-de-la-ligue")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-regis", lieux: [lieu("Regirock", "combat-regirock"), lieu("Regice", "combat-regice"), lieu("Registeel", "combat-registeel"), lieu("Regigigas", "combat-regigigas")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-gardiens-lacs", lieux: [lieu("Créhelf", "combat-crehelf"), lieu("Créfollet", "combat-crefollet"), lieu("Créfadet", "combat-crefadet")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-heatran", lieux: [lieu("Heatran", "combat-heatran")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-champion-kanto", lieux: [lieu("Pierre", "combat-pierre"), lieu("Ondine", "combat-ondine"), lieu("Major Bob", "combat-major-bob"), lieu("Erika", "combat-erika"), lieu("Jeannine", "combat-jeannine"), lieu("Morgane", "combat-morgane"), lieu("Auguste", "combat-auguste"), lieu("Giovanni", "combat-giovanni")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-blue", lieux: [lieu("Blue", "combat-blue")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-champion-johto", lieux: [lieu("Albert", "combat-albert"), lieu("Hector", "combat-hector"), lieu("Blanche", "combat-blanche"), lieu("Mortimer", "combat-mortimer"), lieu("Chuck", "combat-chuck"), lieu("Jasmine", "combat-jasmine"), lieu("Frédo", "combat-fredo"), lieu("Sandra", "combat-sandra")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-peter-red", lieux: [lieu("Peter", "combat-peter"), lieu("Red", "combat-red")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-champion-hoenn", lieux: [lieu("Roxanne", "combat-roxanne"), lieu("Bastien", "combat-bastien"), lieu("Voltère", "combat-voltere"), lieu("Adriane", "combat-adriane"), lieu("Norman", "combat-norman"), lieu("Alizée", "combat-alizee"), lieu("Juan", "combat-juan")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-maitre-hoenn", lieux: [lieu("Pierre Rochard", "combat-pierre-rochard"), lieu("Marc", "combat-marc")] },
+    { jeu: "n2b2", categorie: "combat", id: "combat-champion-sinnoh", lieux: [lieu("Pierrick", "combat-pierrick"), lieu("Flo", "combat-flo"), lieu("Mélina", "combat-melina"), lieu("Kiméra", "combat-kimera"), lieu("Lovis", "combat-lovis"), lieu("Charles", "combat-charles"), lieu("Gladys", "combat-gladys"), lieu("Tanguy", "combat-tanguy")] },
   ];
 })();

@@ -4,6 +4,8 @@ Le jeu est terminé pour Kanto et Sinnoh, et sa fiche est dans le hub. Ses musiq
 
 HeartGold et SoulSilver (Johto et Kanto) : le code, les lieux, les images et les 48 musiques sont prêts.
 
+Unys (Noir, Blanc, Noir 2, Blanc 2) : le code, les lieux, les adversaires, les images et les 103 musiques sont prêts.
+
 ## Lieux manquants
 
 - [ ] Kanto : Routes 19, 20 et 21 (même musique que la Route 3, image à trouver).
@@ -36,6 +38,12 @@ Pour HGSS :
 - [ ] Cave Taupiqueur et Caverne Azurée (Mt. Moon)
 - [ ] Parc des Amis (Safari Zone)
 - [ ] Jadielle et Safrania ont bien l'air d'Argenta, et Acajou celui de Ville Griotte.
+
+Pour Unys :
+
+- [ ] Kyurem et Reshiram / Zekrom : même musique, ou assez différentes pour être séparées ?
+- [ ] Les Arènes de Noir 2 et Blanc 2 : ce sont des arrangements différents, assez faciles à distinguer ?
+- [ ] Tour Union (piste bonus « United Nations »)
 
 ## À régler après essai
 
