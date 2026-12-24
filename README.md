@@ -11,6 +11,7 @@ Aucune installation n'est nécessaire. Pour jouer sans internet, télécharge le
 - [Range ton équipe !](https://dombrybaptiste.github.io/poke-minigames/poke-classement/) (dossier `poke-classement/`)
 - [Pokémon sous roche](https://dombrybaptiste.github.io/poke-minigames/poke-mine/) (dossier `poke-mine/`)
 - [La grille](https://dombrybaptiste.github.io/poke-minigames/poke-grille/) (dossier `poke-grille/`)
+- [Où ça joue ?](https://dombrybaptiste.github.io/poke-minigames/poke-musiques/) (dossier `poke-musiques/`)
 
 ## Organisation
 

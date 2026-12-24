@@ -147,14 +147,16 @@
     majManquants();
   }
 
-  // les fichiers son absents pour la région choisie (toujours vide en ligne)
+  // les fichiers son absents pour la région choisie (en ligne : toutes ou aucune)
   function majManquants() {
     const sons = (liste) => [...new Set(liste.filter((m) => m.gen === reglages.gen).map(son))];
     const tous = sons(window.MUSIQUES);
     const presents = sons(disponibles);
     const manquants = tous.filter((adresse) => !presents.includes(adresse));
     $("manquants").hidden = !manquants.length;
-    $("manquants-titre").textContent = `Il manque ${manquants.length} musique${manquants.length > 1 ? "s" : ""} sur ${tous.length}`;
+    $("manquants-details").hidden = !isLocal;
+    $("manquants-titre").textContent = !isLocal ? "Ce jeu n'est pas encore jouable en ligne : ses musiques ne sont pas disponibles ici."
+      : `Il manque ${manquants.length} musique${manquants.length > 1 ? "s" : ""} sur ${tous.length}`;
     $("manquants-liste").replaceChildren(...manquants.map((adresse) => {
       const li = document.createElement("li");
       li.textContent = adresse;
@@ -162,10 +164,10 @@
     }));
   }
 
-  // En local : regarde quels fichiers son sont là.
+  // Regarde quels fichiers son sont là. En ligne, le premier suffit : ils y sont tous, ou aucun.
   function chercherSons() {
     const etats = new Map();
-    const essais = [...new Set(window.MUSIQUES.map(son))].map((adresse) => new Promise((fini) => {
+    const essais = [...new Set(window.MUSIQUES.map(son))].slice(0, isLocal ? undefined : 1).map((adresse) => new Promise((fini) => {
       const a = document.createElement("audio");   // ne sert qu'à vérifier, ne joue rien
       const note = (ok) => { etats.set(adresse, ok); fini(); };
       a.addEventListener("loadedmetadata", () => note(true));
@@ -174,7 +176,7 @@
       a.src = adresse;
     }));
     return Promise.all(essais).then(() => {
-      disponibles = window.MUSIQUES.filter((m) => etats.get(son(m)));
+      disponibles = window.MUSIQUES.filter((m) => etats.get(isLocal ? son(m) : son(window.MUSIQUES[0])));
       majAccueil();
     });
   }
@@ -341,5 +343,5 @@
   });
 
   accueil();
-  if (isLocal) chercherSons();
+  chercherSons();
 })();
