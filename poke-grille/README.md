@@ -10,7 +10,9 @@ Ou télécharge tout le dépôt et ouvre `poke-grille/index.html` dans ton navig
 
 - **Grille du jour** : la même pour tout le monde, une nouvelle à minuit. Tu peux la quitter et la reprendre.
 - **Entraînement** : des grilles au hasard, autant que tu veux.
-- 9 essais en tout : chaque réponse en utilise un, bonne ou mauvaise. Un Pokémon ne sert qu'une fois par grille.
+- 2 erreurs au plus par case : à la deuxième, la case est perdue, mais tu continues les autres (`ERREURS_MAX` dans `game.js`).
+- Quand tu te trompes, le jeu montre les vraies infos du Pokémon choisi : sa taille pour « 2 m ou plus », ses types pour « Plante »... Touche la case pour les revoir.
+- Un Pokémon ne sert qu'une fois par grille.
 - Le Pokémon crie quand ta réponse est bonne. Le volume se règle en haut de la page.
 - À la fin, touche une case pour voir toutes ses réponses.
 
@@ -23,8 +25,10 @@ Un point par case trouvée, donc 9 au maximum. Le record, les grilles parfaites 
 Elles sont dans `data/conditions.js`. Par exemple, pour ajouter les Pokémon très lourds :
 
 ```js
-{ id: "tres-lourd", nom: "300 kg ou plus", detail: "poids", groupe: "gabarit", test: (p) => p.poids >= 300 },
+{ id: "tres-lourd", nom: "300 kg ou plus", detail: "poids", groupe: "gabarit", test: (p) => p.poids >= 300, info: poids },
 ```
+
+`test` dit si un Pokémon convient, `info` donne le texte montré après une erreur.
 
 Aucune grille n'est écrite à la main : le jeu les fabrique à partir de la date. Il vérifie que chaque case a au moins 4 réponses et que la grille entière peut être remplie. Ces réglages sont en haut de `game.js`.
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La grille</title>
-  <meta name="description" content="Neuf cases, neuf essais : trouve un Pokémon qui va à la fois avec sa ligne et sa colonne. Une nouvelle grille chaque jour.">
+  <meta name="description" content="Neuf cases, deux erreurs au plus par case : trouve un Pokémon qui va à la fois avec sa ligne et sa colonne. Une nouvelle grille chaque jour.">
   <link rel="icon" href="images/icone.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,7 +22,7 @@
     <!-- ACCUEIL -->
     <section id="ecran-accueil" class="ecran une">
       <p id="date-du-jour" class="date"></p>
-      <p class="intro">Neuf cases, neuf essais. Trouve pour chaque case un Pokémon qui va avec sa ligne <em>et</em> sa colonne.</p>
+      <p class="intro">Neuf cases, deux erreurs au plus par case. Trouve pour chaque case un Pokémon qui va avec sa ligne <em>et</em> sa colonne.</p>
       <div class="modes">
         <button id="btn-jour" class="mode principal" type="button"><strong>Grille du jour</strong><span id="etat-jour"></span></button>
         <button id="btn-libre" class="mode" type="button"><strong>Entraînement</strong><span id="etat-libre"></span></button>
@@ -32,7 +32,8 @@
         <summary>Règles</summary>
         <ul>
           <li>Touche une case, tape le début d'un nom et choisis ton Pokémon.</li>
-          <li>Tu as <span id="regle-essais"></span> essais en tout. Chaque réponse en utilise un, bonne ou mauvaise.</li>
+          <li>Au bout de <span id="regle-erreurs"></span> erreurs dans une case, elle est perdue, mais tu continues les autres.</li>
+          <li>Quand tu te trompes, le jeu te montre les vraies infos de ton Pokémon : sa taille, ses types...</li>
           <li>Un Pokémon ne sert qu'une fois par grille.</li>
           <li>Les formes régionales comptent : Feunard va avec Feu, mais aussi avec Glace ou Fée grâce à sa forme d'Alola.</li>
           <li>Une même forme doit aller avec la ligne et la colonne. Feunard ne va donc pas dans une case Feu + Glace.</li>
@@ -49,9 +50,12 @@
         <p id="titre-grille" class="date"></p>
         <div class="compteurs">
           <p><strong id="info-score"></strong> <span>trouvés</span></p>
-          <p><strong id="info-essais"></strong> <span id="mot-essais"></span></p>
+          <p><strong id="info-erreurs"></strong> <span id="mot-erreurs"></span></p>
         </div>
-        <p id="message" class="message" role="status"></p>
+        <div class="retour" role="status">
+          <p id="message" class="message"></p>
+          <div id="correction"></div>
+        </div>
         <button id="btn-abandon" class="lien" type="button">Abandonner et voir les réponses</button>
         <div id="fin" class="fin" hidden>
           <p id="record-final" class="record"></p>

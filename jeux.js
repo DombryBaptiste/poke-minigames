@@ -31,7 +31,7 @@ window.JEUX = [
   },
   {
     nom: "La grille",
-    texte: "Neuf cases, neuf essais : trouve un Pokémon qui va avec sa ligne et sa colonne. Une nouvelle grille chaque jour.",
+    texte: "Neuf cases, deux erreurs au plus par case : trouve un Pokémon qui va avec sa ligne et sa colonne. Une nouvelle grille chaque jour.",
     infos: ["Grille du jour", "1 joueur"],
     image: "images/poke-grille.jpg",
     lien: "poke-grille/index.html",
