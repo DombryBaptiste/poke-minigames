@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Où ça joue ?</title>
+  <meta name="description" content="Écoute une musique de Pokémon et retrouve le lieu où elle joue.">
+  <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <a class="lien-hub" href="../index.html">← Tous les jeux</a>
+    <h1>Où ça joue ?</h1>
+    <div data-son></div>
+    <div id="infos-partie" class="infos-partie" hidden>
+      <span id="info-manche"></span>
+      <span id="info-score"></span>
+      <button id="btn-quitter" class="btn petit">Quitter</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="ecran-accueil" class="ecran carte">
+      <p class="intro">Mets ton casque et ferme les yeux : une musique de <span id="nom-region">Kanto</span> démarre. Dans quel coin de la région es-tu ?</p>
+      <div id="manquants" class="manquants" hidden>
+        <strong id="manquants-titre"></strong>
+        <details>
+          <summary>Voir les fichiers à ajouter</summary>
+          <ul id="manquants-liste"></ul>
+        </details>
+      </div>
+      <fieldset>
+        <legend>Région</legend>
+        <div id="choix-gen" class="choix"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Lieux</legend>
+        <div id="choix-categorie" class="choix large"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Nombre de rounds</legend>
+        <div id="choix-rounds" class="choix"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Nombre de propositions</legend>
+        <div id="choix-propositions" class="choix"></div>
+      </fieldset>
+      <button id="btn-jouer" class="btn principal">Jouer</button>
+      <p id="record" class="record"></p>
+      <details>
+        <summary>Règles</summary>
+        <ul>
+          <li>Écoute la musique et choisis le lieu où elle joue dans Pokémon <span id="nom-jeux">Rouge et Bleu</span>.</li>
+          <li>Une musique de route ne propose que des routes, une musique de ville que des villes, etc.</li>
+          <li>Plus tu trouves vite, mieux c'est : 3 points avant 5 secondes d'écoute, 2 avant 12 secondes, puis 1.</li>
+          <li>En pause, le temps ne compte pas : prends le temps de réfléchir.</li>
+          <li>Après ta réponse, touche les autres lieux pour entendre leur musique.</li>
+          <li>Au clavier : P pour la pause, 1 à 4 pour répondre.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- JEU -->
+    <section id="ecran-jeu" class="ecran carte" hidden>
+      <div class="lecteur">
+        <button id="btn-ecouter" class="ecouter" aria-label="Écouter la musique">
+          <svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><path class="lire" d="M20 12v40l33-20z"/><path class="pause" d="M16 13h11v38H16zM37 13h11v38H37z"/></svg>
+        </button>
+        <div class="ecoute">
+          <div id="jauge" class="jauge" aria-hidden="true"></div>
+          <p id="gain" class="gain"></p>
+        </div>
+        <div class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p id="message" class="message" role="status"></p>
+      <div id="propositions" class="propositions"></div>
+      <p id="aussi" class="aussi"></p>
+      <button id="btn-suivant" class="btn principal" hidden>Suivant</button>
+    </section>
+
+    <!-- FIN -->
+    <section id="ecran-fin" class="ecran carte" hidden>
+      <h2>Fin de la balade !</h2>
+      <p id="score-final" class="score-final"></p>
+      <p id="commentaire"></p>
+      <p id="record-final" class="record"></p>
+      <div class="ligne">
+        <button id="btn-rejouer" class="btn principal">Rejouer</button>
+        <button id="btn-accueil" class="btn">Changer les réglages</button>
+      </div>
+      <h3>Réécoute les musiques de la partie</h3>
+      <div id="bilan" class="propositions bilan"></div>
+    </section>
+  </main>
+
+  <footer>Projet de fan gratuit et non officiel. Pokémon, ses images et ses musiques appartiennent à Nintendo, Creatures Inc. et GAME FREAK. Images : <a href="https://www.pokepedia.fr/">Poképédia</a>.</footer>
+
+  <script src="../commun/son.js"></script>
+  <script src="data/musiques.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

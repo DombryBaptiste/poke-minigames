@@ -28,4 +28,4 @@ Le premier jeu de la liste est affiché en grand.
 
 ## Sources
 
-Les cartes et photos de L'épreuve du lieu perdu viennent de [Poképédia](https://www.pokepedia.fr/). Les images, cris, noms et statistiques de `commun/pokemon/` viennent de [PokéAPI](https://github.com/PokeAPI). Pokémon, ses images et ses sons appartiennent à Nintendo, Creatures Inc. et GAME FREAK. Projet de fan non officiel.
+Les cartes et photos de L'épreuve du lieu perdu et les images de lieux de Où ça joue ? viennent de [Poképédia](https://www.pokepedia.fr/). Les images, cris, noms et statistiques de `commun/pokemon/` viennent de [PokéAPI](https://github.com/PokeAPI). Pokémon, ses images, ses sons et ses musiques appartiennent à Nintendo, Creatures Inc. et GAME FREAK. Projet de fan non officiel.
