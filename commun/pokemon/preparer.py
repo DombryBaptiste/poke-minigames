@@ -224,9 +224,7 @@ if __name__ == "__main__":
         ecrire_infos(src)
         sys.exit()
     formes, avec_cri = lire_formes()
-    if quoi.endswith("-grandes"):
-        formes = []  # seulement les 1025 Pokémon normaux
-    elif quoi != "cris":
+    if quoi != "cris":
         formes = sorted({*formes, *lire_regionales()})
     numeros = [*range(1, NB + 1), *(avec_cri if quoi == "cris" else formes)]
     taches = [(n, src) for n in numeros]

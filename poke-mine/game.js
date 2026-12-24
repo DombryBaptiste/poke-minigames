@@ -34,9 +34,6 @@
     if (!FORMES_EN_DOUBLE.includes(id)) POKEMON.push({ id, de: f.de, nom: RENOMMER[id] || f.nom, cri: f.cri ? id : f.de });
   }
 
-  // les formes n'ont pas de grande image
-  const imageDuMur = (p) => p.id === p.de ? window.IMAGES_POKEMON.grande(p.id) : window.IMAGES_POKEMON.adresse(p.id);
-
   // ---------- utilitaires ----------
   function melanger(liste) {
     const l = liste.slice();
@@ -203,10 +200,10 @@
       if (img.src !== petite) img.src = petite;
       else $("message").textContent = "L'image ne charge pas. Vérifie ta connexion, puis quitte et relance.";
     };
-    img.src = imageDuMur(m.pokemon);
+    img.src = window.IMAGES_POKEMON.grande(m.pokemon.id);
     majJeu();
     const suite = partie.tires[partie.i + 1];
-    if (suite) new Image().src = imageDuMur(suite);
+    if (suite) new Image().src = window.IMAGES_POKEMON.grande(suite.id);
   }
 
   function majJeu() {
