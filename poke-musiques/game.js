@@ -142,7 +142,22 @@
     disponibles.filter((m) =>
       generation().jeux.includes(m.jeu) && (reglages.categorie === TOUT || m.categorie === reglages.categorie));
 
+  // cache les catégories sans musique dans cette génération (les combats de la 1re, par exemple)
+  function majCategories() {
+    for (const input of $("choix-categorie").querySelectorAll("input")) {
+      const vide = input.value !== TOUT
+        && !window.MUSIQUES.some((m) => generation().jeux.includes(m.jeu) && m.categorie === input.value);
+      input.parentElement.hidden = vide;
+      if (vide && input.checked) {
+        reglages.categorie = TOUT;
+        input.checked = false;
+        $("choix-categorie").querySelector("input").checked = true;
+      }
+    }
+  }
+
   function majAccueil() {
+    majCategories();
     const r = lireRecord();
     $("record").textContent = r ? `🏆 Record avec ces réglages : ${r} / ${reglages.rounds * PALIERS[0].points}` : "";
     $("btn-jouer").disabled = !musiquesChoisies().length;
@@ -258,7 +273,7 @@
     partie.manche = partie.manches[partie.i];
     partie.finie = false;
     partie.ecoute = 0;
-    $("message").textContent = "Où entend-on cette musique ?";
+    $("message").textContent = partie.manche.musique.categorie === "combat" ? "Contre qui entend-on cette musique ?" : "Où entend-on cette musique ?";
     $("aussi").textContent = "";
     $("btn-suivant").hidden = true;
     $("propositions").replaceChildren(...partie.manche.choix.map((c) => carte(c, (b) => repondre(c, b))));
@@ -293,7 +308,7 @@
     if (!juste) bouton.classList.replace("autre", "faux");
     $("message").textContent = juste ? `Bien joué ! C'est : ${nomLieu}. +${pluriel(points)}` : `Raté, c'était : ${nomLieu}.`;
     const memes = musique.lieux.filter((l) => l !== lieu).map((l) => l.nom);
-    $("aussi").textContent = (memes.length ? `Même musique : ${memes.join(", ")}. ` : "") + "Touche les autres lieux pour comparer.";
+    $("aussi").textContent = (memes.length ? `Même musique : ${memes.join(", ")}. ` : "") + `Touche les autres ${musique.categorie === "combat" ? "adversaires" : "lieux"} pour comparer.`;
     $("gain").textContent = juste ? `Trouvé en ${Math.max(1, Math.round(partie.ecoute))} s d'écoute` : "0 pt";
     $("btn-suivant").textContent = partie.i + 1 < partie.manches.length ? "Suivant" : "Voir le bilan";
     $("btn-suivant").hidden = false;
@@ -317,7 +332,7 @@
     if (nouveau) ecrire(cleRecord(), partie.score);
     const part = partie.score / max;
     $("score-final").textContent = `${partie.score} / ${max}`;
-    $("commentaire").textContent = `${trouves} lieu${trouves > 1 ? "x" : ""} trouvé${trouves > 1 ? "s" : ""} sur ${partie.manches.length}. ` + (
+    $("commentaire").textContent = `${trouves} bonne${trouves > 1 ? "s" : ""} réponse${trouves > 1 ? "s" : ""} sur ${partie.manches.length}. ` + (
       part === 1 ? "Parfait ! Tu as usé la batterie de ta console, avoue." :
       part >= 0.7 ? `Bravo, tu connais ${jeuxChoisis().map((j) => j.nom).join(" et ")} les yeux fermés !` :
       part >= 0.4 ? "Pas mal ! Encore une balade dans les hautes herbes ?" :
