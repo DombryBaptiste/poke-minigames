@@ -4,7 +4,7 @@
   // ---------- réglages ----------
   const CLE = "pokeMusiques.";              // début des noms dans le stockage du navigateur
   const ROUNDS = [5, 10, 20];               // choix possibles pour le nombre de rounds
-  const PROPOSITIONS = [2, 3, 4];           // choix possibles pour le nombre de propositions
+  const PROPOSITIONS = [2, 3, 4, 5];          // choix possibles pour le nombre de propositions
   const DUREE = 30;                         // secondes de musique jouées au plus à chaque écoute
   // points selon le temps d'écoute : avant 5 s, avant 12 s, puis après
   const PALIERS = [{ avant: 5, points: 3 }, { avant: 12, points: 2 }, { avant: Infinity, points: 1 }];
@@ -29,6 +29,9 @@
   const jeu = (id) => window.JEUX.find((j) => j.id === id);
   // les jeux de la génération choisie dont on a des musiques
   const jeuxChoisis = () => generation().jeux.filter((id) => disponibles.some((m) => m.jeu === id)).map(jeu);
+  // "Sinnoh, Johto ou Kanto", sans répéter une région
+  const regions = (jeux, type) => new Intl.ListFormat("fr", { type })
+    .format(new Set(jeux.flatMap((j) => j.nom.split(" et "))));
   const melange = () => jeuxChoisis().length > 1;
   const hasard = (liste) => liste[Math.floor(Math.random() * liste.length)];
   const son = (m) => `sons/${jeu(m.jeu).dossier}/${m.id}.mp3`;
@@ -162,7 +165,7 @@
     $("record").textContent = r ? `🏆 Record avec ces réglages : ${r} / ${reglages.rounds * PALIERS[0].points}` : "";
     $("btn-jouer").disabled = !musiquesChoisies().length;
     const jeux = jeuxChoisis().length ? jeuxChoisis() : generation().jeux.map(jeu);
-    $("nom-region").textContent = jeux.map((j) => j.nom).join(" ou de ");
+    $("nom-region").textContent = regions(jeux, "disjunction");
     $("nom-jeux").textContent = jeux.map((j) => j.jeux).join(" ou ");
     $("regle-melange").hidden = !melange();
     majManquants();
@@ -227,13 +230,17 @@
     // pièges : même génération, même catégorie, mais toujours une autre musique
     const paquets = melanger(jeuxChoisis()).map(({ id }) =>
       melanger(window.MUSIQUES.filter((m) => m.jeu === id && m.categorie === musique.categorie && m !== musique)));
-    // jeux mélangés : autant de lieux de chaque jeu, pour que le bon ne se remarque pas
+    // jeux mélangés : lieux répartis entre les générations puis entre les jeux, pour que le bon ne se remarque pas
     const pieges = [];
-    const nombre = (id) => [musique, ...pieges].filter((m) => m.jeu === id).length;
+    const gen = (m) => jeu(m.jeu).gen;
+    const memeGen = (m) => [musique, ...pieges].filter((x) => gen(x) === gen(m)).length;
+    const memeJeu = (m) => [musique, ...pieges].filter((x) => x.jeu === m.jeu).length;
+    // le premier piège est de la même génération : le son d'une Game Boy se reconnaît trop vite
+    const intrus = (m) => (!pieges.length && gen(m) !== gen(musique) ? 1 : 0);
     while (pieges.length < reglages.propositions - 1) {
       const restants = paquets.filter((p) => p.length);
       if (!restants.length) break;
-      restants.sort((a, b) => nombre(a[0].jeu) - nombre(b[0].jeu));
+      restants.sort(([a], [b]) => intrus(a) - intrus(b) || memeGen(a) - memeGen(b) || memeJeu(a) - memeJeu(b));
       pieges.push(restants[0].pop());
     }
     const choix = [musique, ...pieges].map((m) => ({ musique: m, lieu: hasard(m.lieux) }));
@@ -334,7 +341,7 @@
     $("score-final").textContent = `${partie.score} / ${max}`;
     $("commentaire").textContent = `${trouves} bonne${trouves > 1 ? "s" : ""} réponse${trouves > 1 ? "s" : ""} sur ${partie.manches.length}. ` + (
       part === 1 ? "Parfait ! Tu as usé la batterie de ta console, avoue." :
-      part >= 0.7 ? `Bravo, tu connais ${jeuxChoisis().map((j) => j.nom).join(" et ")} les yeux fermés !` :
+      part >= 0.7 ? `Bravo, tu connais ${regions(jeuxChoisis(), "conjunction")} les yeux fermés !` :
       part >= 0.4 ? "Pas mal ! Encore une balade dans les hautes herbes ?" :
       `Tu t'es perdu... Prof. ${jeuxChoisis()[0].prof} te prête une carte ?`);
     $("record-final").textContent = nouveau ? "🏆 Nouveau record !" : ancien ? `Record : ${ancien} / ${max}` : "";
@@ -374,7 +381,7 @@
     if ($("ecran-jeu").hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key.toLowerCase() === "p") basculer();
     // e.code : les chiffres marchent aussi sans Maj sur un clavier français
-    const chiffre = /^(?:Digit|Numpad)([1-4])$/.exec(e.code);
+    const chiffre = /^(?:Digit|Numpad)([1-5])$/.exec(e.code);
     if (chiffre) $("propositions").children[chiffre[1] - 1]?.click();
   });
 

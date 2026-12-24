@@ -1,6 +1,6 @@
 # Où ça joue ?
 
-Une musique de Pokémon démarre : il faut retrouver le lieu où elle joue, ou l'adversaire si c'est un combat. Tu choisis une génération : la 1re (Kanto dans Rouge et Bleu) ou la 4e, qui mélange Diamant, Perle et Platine (Sinnoh) avec HeartGold et SoulSilver (Johto et Kanto). Quand deux jeux sont mélangés, chaque lieu porte l'étiquette de son jeu.
+Une musique de Pokémon démarre : il faut retrouver le lieu où elle joue, ou l'adversaire si c'est un combat. Tu choisis une génération : la 1re (Kanto dans Rouge et Bleu) ou la 4e, qui mélange Diamant, Perle et Platine (Sinnoh) avec HeartGold et SoulSilver (Johto et Kanto). Le choix « Toutes » mélange les deux générations. Quand plusieurs jeux sont mélangés, chaque lieu porte l'étiquette de son jeu.
 
 ## Jouer
 
@@ -208,7 +208,8 @@ Tout est dans `data/musiques.js` : la liste `JEUX`, les choix de l'accueil (`GEN
 - Le son est `sons/gen1/azuria.mp3`, les images sont `images/gen1/azuria.webp` et `images/gen1/parmanie.webp` (format 4:3). Le dossier est celui du jeu dans `JEUX`.
 - Une génération avec plusieurs jeux les mélange : les propositions sont réparties entre eux. Un jeu sans aucune musique est laissé de côté.
 - Les lieux qui partagent une musique vont sur la même ligne : ils ne sont jamais proposés ensemble.
-- Les propositions viennent toujours de la même génération et de la même catégorie. Il faut donc au moins 4 musiques par catégorie.
+- Les propositions viennent toujours de la même catégorie. Il faut donc au moins 5 musiques par catégorie dans chaque génération.
+- Avec « Toutes », il y a toujours au moins un piège de la même génération que la réponse, car le son de la Game Boy se reconnaît tout de suite.
 
 ## Points
 
