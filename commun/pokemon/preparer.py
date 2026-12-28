@@ -1,6 +1,6 @@
-"""Prépare les images, les cris, noms.js, stats.js, infos.js et poke-cris/data/. formes.js est écrit à la main. Inutile pour jouer : sert seulement à refaire les données.
+"""Prépare les images, les cris, noms.js, stats.js, infos.js, descriptions.js et poke-cris/data/. formes.js est écrit à la main. Inutile pour jouer : sert seulement à refaire les données.
 
-Usage : python preparer.py images|dessins|images-grandes|dessins-grandes|pixels|cris|stats|infos <dossier-telecharge>
+Usage : python preparer.py images|dessins|images-grandes|dessins-grandes|pixels|cris|stats|infos|descriptions <dossier-telecharge>
 Besoin de : pip install numpy pillow soundfile
 Le dossier téléchargé contient (N = numéro du Pokémon) :
   cris/N.ogg    github.com/PokeAPI/cries          cries/pokemon/latest/
@@ -11,9 +11,12 @@ Le dossier téléchargé contient (N = numéro du Pokémon) :
   pokemon_stats.csv  (même endroit que noms.csv, seulement pour stats)
   pokemon.csv, pokemon_types.csv, pokemon_species.csv, pokemon_evolution.csv,
   pokemon_forms.csv, pokemon_stats.csv  (même endroit, seulement pour infos)
+  pokemon_species_flavor_text.csv  (même endroit, seulement pour descriptions ; infos.js doit être à jour)
 """
-import csv, json, re, sys
+import csv, json, re, sys, unicodedata
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from difflib import SequenceMatcher
 from functools import partial
 from pathlib import Path
 
@@ -22,6 +25,8 @@ PROCHES = ICI.parent.parent / "poke-cris/data"
 NB = 1025
 VOISINS = 24          # nombre de cris ressemblants gardés par Pokémon
 QUASI_PAREIL = 0.35   # en dessous de cette part de la distance médiane : trop pareil, donc injuste
+PARADOXES = range(984, 1024)  # Koraidon, Miraidon et les Pokémon Paradoxe (et quelques autres, sans effet pour eux)
+TROP_PAREIL = 0.65    # deux descriptions qui se ressemblent plus que ça : on garde la plus récente
 
 TYPES = ["Normal", "Combat", "Vol", "Poison", "Sol", "Roche", "Insecte", "Spectre", "Acier", "Feu", "Eau", "Plante",
          "Électrik", "Psy", "Glace", "Dragon", "Ténèbres", "Fée"]  # dans l'ordre des numéros de PokéAPI
@@ -215,6 +220,67 @@ def ecrire_infos(src):
         encoding="utf-8", newline="\n")
 
 
+def ecrire_descriptions(src):
+    """Textes du Pokédex en français, sans les doublons, avec les noms de la famille remplacés par {numéro}."""
+    noms = {int(n): nom for n, nom in re.findall(r'^  (\d+): "(.*)",$', (ICI / "noms.js").read_text(encoding="utf-8"), re.M)}
+    infos = (ICI / "infos.js").read_text(encoding="utf-8")
+    parent = {int(n): int(de) for n, de in re.findall(r"^  (\d+): { types.*?, de: (\d+)", infos, re.M)}
+    de_hisui = {int(n) for n in re.findall(r"espece: (\d+), nom: \"[^\"]* de Hisui", infos)}
+
+    def origine(n):
+        while n in parent:
+            n = parent[n]
+        return n
+
+    # certains jeux écrivent les noms en majuscules et sans accent : DRACAUFEU, MELO
+    sans_accent = lambda t: "".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c))
+    majuscules = {sans_accent(nom).upper().replace("Œ", "OE"): nom for nom in noms.values()}
+
+    def pareil(a, b):
+        """Vrai si deux textes se ressemblent trop. Les deux premiers calculs, rapides, évitent souvent le troisième."""
+        s = SequenceMatcher(None, a, b, autojunk=False)
+        return a == b or all(f() >= TROP_PAREIL for f in (s.real_quick_ratio, s.quick_ratio, s.ratio))
+
+    familles = {}
+    for n in noms:
+        familles.setdefault(origine(n), []).append(n)
+
+    def nettoyer(texte, n):
+        texte = re.sub(r"[ \t\r\n\f]+", " ", texte.replace("\u00ad", "")).strip().replace("'", "’")
+        texte = re.sub(r"(\w)- (?=\w)", r"\1-", texte)   # mot composé coupé en fin de ligne
+        texte = re.sub(r"[A-Z]{3,}", lambda m: majuscules.get(m[0], m[0]), texte)
+        for m in sorted(familles[origine(n)], key=lambda m: -len(noms[m])):
+            nom = re.escape(noms[m].replace("'", "’"))
+            texte = re.sub(rf"(?<!\w){nom}(?!\w)", f"{{{m}}}", texte)
+        return texte
+
+    textes = {n: [] for n in noms}
+    with open(src / "pokemon_species_flavor_text.csv", encoding="utf-8") as f:
+        lignes = [l for l in csv.DictReader(f) if l["language_id"] == "5"]
+    for l in sorted(lignes, key=lambda l: -int(l["version_id"])):   # les textes récents d'abord
+        n, version = int(l["species_id"]), int(l["version_id"])
+        # avant HeartGold (15) : textes abîmés, repris proprement par les jeux suivants
+        # Légendes Arceus (39) : décrit la forme de Hisui, qui n'a pas les mêmes types
+        if n not in noms or version < 15 or (version == 39 and n in de_hisui):
+            continue
+        texte = nettoyer(l["flavor_text"], n)
+        # « évoqué dans un livre ancien » : presque la même phrase pour tous, elle ne dit rien du Pokémon
+        if n in PARADOXES and re.search("livre|récit d’exploration", texte):
+            continue
+        if texte not in textes[n] and not any(pareil(texte, t) for t in textes[n]):
+            textes[n].append(texte)
+    # un texte commun à plusieurs Pokémon ne permet pas de savoir duquel il parle
+    vus = Counter(t for liste in textes.values() for t in liste)
+    textes = {n: [t for t in liste if vus[t] == 1] for n, liste in textes.items()}
+    assert all(textes.values()), "il manque des descriptions"
+    (ICI / "descriptions.js").write_text(
+        "// Fichier créé par preparer.py. Textes du Pokédex en français, tirés de plusieurs jeux : POKEMON_DESCRIPTIONS[25] donne ceux de Pikachu.\n"
+        "// {25} remplace le nom du Pokémon 25 : c'est fait pour le Pokémon décrit et pour ceux de sa famille d'évolution.\n"
+        "window.POKEMON_DESCRIPTIONS = {\n"
+        + "\n".join(f"  {n}: {json.dumps(t, ensure_ascii=False)}," for n, t in textes.items()) + "\n};\n",
+        encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
     quoi, src = sys.argv[1], Path(sys.argv[2])
     if quoi == "stats":
@@ -222,6 +288,9 @@ if __name__ == "__main__":
         sys.exit()
     if quoi == "infos":
         ecrire_infos(src)
+        sys.exit()
+    if quoi == "descriptions":
+        ecrire_descriptions(src)
         sys.exit()
     formes, avec_cri = lire_formes()
     if quoi != "cris":

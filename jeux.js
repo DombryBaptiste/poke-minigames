@@ -43,4 +43,11 @@ window.JEUX = [
     image: "images/poke-musiques.jpg",
     lien: "poke-musiques/index.html",
   },
+  {
+    nom: "Pokédex mystère",
+    texte: "Lis une description du Pokédex et retrouve de quel Pokémon elle parle. Chaque erreur dévoile un indice, mais te coûte des points.",
+    infos: ["Devinette", "1 joueur"],
+    image: "images/poke-pokedex.jpg",
+    lien: "poke-pokedex/index.html",
+  },
 ];

@@ -1,0 +1,160 @@
+/* ambiance : un vieux Pokédex rouge, avec ses voyants et son écran verdâtre */
+:root {
+  --rouge: #d5282f;
+  --rouge-sombre: #6e0f15;
+  --ecran: #eaf3d8;
+  --ligne: #d5e3bd;
+  --texte: #1f2b1b;
+  --page: #fffaf3;
+  --principal: #14598c;
+  --jaune: #ffd84d;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(#ffffff2e 2px, #0000 2px) 0 0 / 32px 32px, linear-gradient(90deg, #ffffff2e 2px, #0000 2px) 0 0 / 32px 32px, #a9d3dc;
+  color: var(--texte);
+  font: 17px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, p { margin: 0; }
+h1, h2, .score-final, .intro { font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+
+/* ---------- barre du haut ---------- */
+.barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 20px; background: var(--rouge-sombre); color: #fff; }
+.barre h1 { font-size: 24px; }
+.lien-hub { padding: 6px 14px; border-radius: 99px; background: var(--jaune); color: #222; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.barre .reglage-son input { accent-color: var(--jaune); }
+.infos-partie { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.infos-partie span { padding: 4px 12px; border-radius: 99px; background: #fff; color: #222; font-weight: 700; white-space: nowrap; }
+
+/* ---------- l'appareil ---------- */
+main { flex: 1; padding: 16px; }
+.pokedex {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 780px;
+  margin: 1vh auto;
+  padding: 18px 20px 22px;
+  border: 4px solid var(--rouge-sombre);
+  border-radius: 26px;
+  background: linear-gradient(100deg, #e2383f, var(--rouge) 60%, #bd1f27);
+  box-shadow: 0 8px 0 var(--rouge-sombre), 0 20px 30px #0004;
+}
+.voyants { display: flex; align-items: flex-start; gap: 9px; height: 44px; }
+.voyants i { width: 14px; height: 14px; border: 2px solid var(--rouge-sombre); border-radius: 50%; background: #ff7b72; }
+.voyants i:nth-child(1) { width: 44px; height: 44px; margin-right: 6px; border: 4px solid #fff; background: radial-gradient(circle at 35% 30%, #d8f4ff 0 12%, #5cc8f5 30%, #1b7fb8); box-shadow: 0 0 0 2px var(--rouge-sombre); }
+.voyants i:nth-child(3) { background: var(--jaune); }
+.voyants i:nth-child(4) { background: #63d471; }
+.page { display: flex; flex-direction: column; gap: 16px; padding: clamp(14px, 3vw, 24px); border: 3px solid var(--rouge-sombre); border-radius: 14px; background: var(--page); }
+.intro { font-size: 20px; line-height: 1.4; }
+
+/* ---------- points en jeu ---------- */
+.paliers { position: absolute; top: 24px; right: 20px; display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; font-weight: 700; font-size: 15px; }
+.paliers li { padding: 4px 10px; border-radius: 8px; background: var(--rouge-sombre); color: #fff; white-space: nowrap; }
+.paliers .actuel { background: var(--jaune); color: #222; }
+.paliers .perdu { color: #e3b3b5; text-decoration: line-through; }
+
+/* ---------- la fiche ---------- */
+.fiche { display: grid; grid-template-columns: 190px 1fr; border: 3px solid var(--rouge-sombre); border-radius: 14px; background: var(--ecran); overflow: hidden; }
+.photo { display: grid; place-items: center; height: 190px; border-right: 3px dashed #a9bf87; background: radial-gradient(circle, #fff, #d2e4b2); }
+.photo img { width: 170px; height: 170px; object-fit: contain; animation: arrive .4s ease-out; }
+.photo .ombre { filter: brightness(0); }
+.photo span { font: 800 110px/1 "Trebuchet MS", system-ui, sans-serif; color: #8ea56c; }
+.texte { padding: 14px 20px; background: repeating-linear-gradient(#0000 0 30px, var(--ligne) 30px 32px) 0 12px; }
+.texte h2 { font-size: 22px; line-height: 32px; }
+#description { font-size: 19px; line-height: 32px; }
+.masque { padding: 1px 8px; border-radius: 5px; background: var(--texte); color: var(--ecran); font-weight: 700; letter-spacing: 2px; }
+
+/* ---------- les indices ---------- */
+.indices { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 10px; margin: 0; }
+.indices div { padding: 6px 12px; border: 3px solid var(--rouge-sombre); border-radius: 12px; background: #8d1820; color: #fff; text-align: center; }
+.indices div.ouvert { background: var(--page); color: var(--texte); animation: arrive .4s ease-out; }
+.indices dt { font-size: 14px; }
+.indices dd { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.25; }
+@keyframes arrive { from { opacity: 0; transform: scale(.8); } }
+
+/* ---------- la réponse ---------- */
+.commandes { gap: 10px; padding: 14px 18px; }
+.message { min-height: 1.5em; font-weight: 700; }
+#forme { scroll-margin-top: 12px; }
+#forme label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#saisie { width: 100%; height: 48px; padding: 0 14px; border: 2px solid var(--texte); border-radius: 10px; background: #fff; color: var(--texte); font: inherit; }
+#saisie::placeholder { color: #66705f; }
+.suggestions { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; min-height: 44px; margin-top: 8px; font-size: 15px; }
+.suggestions button { height: 44px; padding: 0 12px; border: 2px solid var(--principal); border-radius: 10px; background: #fff; color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+/* le premier est celui que propose la touche Entrée */
+.suggestions button:first-child, .suggestions button:hover { background: var(--principal); color: #fff; }
+.essais { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 15px; }
+.essais:empty { display: none; }
+
+/* ---------- boutons et choix ---------- */
+.btn { min-height: 46px; padding: 8px 20px; border: 2px solid var(--texte); border-radius: 10px; background: #fff; color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.btn.principal { border-color: transparent; background: var(--principal); color: #fff; font-size: 19px; }
+.btn.petit { min-height: 38px; padding: 2px 14px; border-color: #fff; background: transparent; color: #fff; }
+.btn:hover { filter: brightness(.93); }
+.btn.principal:hover { filter: brightness(1.15); }
+.ligne { display: flex; flex-wrap: wrap; gap: 12px; }
+:focus-visible, .choix input:focus-visible + span { outline: 3px solid #e08600; outline-offset: 2px; }
+
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { padding: 0 0 8px; font-weight: 700; }
+.choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.choix label { position: relative; }
+.choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choix span { display: grid; place-items: center; min-height: 46px; border: 2px solid var(--texte); border-radius: 10px; background: #fff; font-weight: 700; }
+.choix input:checked + span { background: var(--texte); color: var(--jaune); }
+
+.choix span { height: 100%; padding: 2px 6px; line-height: 1.15; text-align: center; }
+.lien { min-height: 40px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
+.btn:disabled { opacity: .5; cursor: default; }
+
+.record { font-weight: 700; }
+.record:empty { display: none; }
+.score-final { font-size: 46px; font-weight: 800; line-height: 1.1; color: #b41d25; }
+summary { cursor: pointer; font-weight: 700; }
+details ul { margin: 8px 0 0; padding-left: 22px; }
+
+/* ---------- bilan ---------- */
+.bilan { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bilan li { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 0 12px; padding: 6px 14px 6px 8px; border-radius: 10px; background: var(--ecran); }
+.bilan img { grid-row: span 2; width: 56px; height: 56px; object-fit: contain; }
+.bilan strong { align-self: end; line-height: 1.2; }
+.bilan span { grid-column: 2; grid-row: 2; align-self: start; font-size: 14px; }
+.bilan b { grid-column: 3; grid-row: 1 / 3; white-space: nowrap; }
+
+footer { padding: 10px 20px 16px; color: #1c3a42; font-size: 13px; text-align: center; }
+
+@media (max-width: 600px) {
+  main { padding: 8px; }
+  .barre { padding: 6px 12px; }
+  /* en partie, le réglage du son prend la place du titre */
+  .barre:has(.infos-partie:not([hidden])) h1 { display: none; }
+  .infos-partie { width: 100%; margin: 0; }
+  .infos-partie .btn { margin-left: auto; }
+  .pokedex { gap: 10px; padding: 12px 10px 14px; border-radius: 20px; }
+  #ecran-jeu .voyants { display: none; }
+  .paliers { position: static; justify-content: space-between; gap: 4px; font-size: 13px; }
+  .paliers li { flex: auto; padding: 3px 2px; text-align: center; }
+  .fiche { grid-template-columns: 1fr; }
+  .photo:has(#inconnu:not([hidden])) { display: none; }  /* laisse la place au texte et aux noms proposés */
+  .photo { height: 104px; border-right: 0; border-bottom: 3px dashed #a9bf87; }
+  .photo img { width: 100px; height: 100px; }
+  .texte { padding: 8px 12px 10px; background: none; }
+  .texte h2 { font-size: 19px; line-height: 26px; }
+  #description { font-size: 17px; line-height: 26px; }
+  .indices { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .indices div { padding: 4px; }
+  .indices dt { font-size: 13px; }
+  .indices dd { font-size: 15px; }
+  .commandes { padding: 10px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex mystère</title>
+  <meta name="description" content="Lis une description du Pokédex et retrouve de quel Pokémon elle parle, avec le moins d'indices possible.">
+  <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <a class="lien-hub" href="../index.html">← Tous les jeux</a>
+    <h1>Pokédex mystère</h1>
+    <div data-son></div>
+    <div id="infos-partie" class="infos-partie" hidden>
+      <span id="info-manche"></span>
+      <span id="info-score"></span>
+      <button id="btn-quitter" class="btn petit">Quitter</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="ecran-accueil" class="ecran pokedex">
+      <div class="voyants" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="page">
+        <p class="intro">Ton Pokédex a pris l'eau : les noms et les photos ont disparu ! Lis chaque description et retrouve de quel Pokémon elle parle.</p>
+        <fieldset>
+          <legend>Générations</legend>
+          <div id="choix-gens" class="choix"></div>
+          <button id="btn-toutes" class="lien" type="button"></button>
+        </fieldset>
+        <fieldset>
+          <legend>Nombre de fiches à compléter</legend>
+          <div id="choix-manches" class="choix"></div>
+        </fieldset>
+        <button id="btn-jouer" class="btn principal">Ouvrir le Pokédex</button>
+        <p id="record" class="record"></p>
+        <details>
+          <summary>Règles</summary>
+          <ul>
+            <li>Les Pokémon des générations choisies peuvent tomber, dans leur forme normale.</li>
+            <li>Tu as 5 essais par fiche. Chaque erreur dévoile un indice : la génération, le premier type, le second, puis la silhouette.</li>
+            <li>Si tu joues avec une seule génération, le premier indice est la taille et le poids.</li>
+            <li>Pas d'idée ? Tu peux demander l'indice sans rien proposer. Cela compte comme un essai.</li>
+            <li>Plus tu trouves tôt, plus tu gagnes : <span id="regle-points"></span> points.</li>
+            <li>Dans le texte, <span class="masque">?????</span> cache le nom du Pokémon ou d'un membre de sa famille d'évolution.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- JEU -->
+    <section id="ecran-jeu" class="ecran pokedex" hidden>
+      <div class="voyants" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <ol id="paliers" class="paliers" aria-label="Points selon l'essai"></ol>
+      <div class="fiche">
+        <div class="photo">
+          <span id="inconnu" aria-hidden="true">?</span>
+          <img id="image" alt="" hidden>
+        </div>
+        <div class="texte">
+          <h2 id="nom"></h2>
+          <p id="description"></p>
+        </div>
+      </div>
+      <dl id="indices" class="indices"></dl>
+      <div class="page commandes">
+        <p id="message" class="message" role="status"></p>
+        <form id="forme" autocomplete="off">
+          <label for="saisie">Quel est ce Pokémon ?</label>
+          <input id="saisie" type="text" placeholder="Nom du Pokémon" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+          <div id="suggestions" class="suggestions"></div>
+        </form>
+        <p id="essais" class="essais"></p>
+        <button id="btn-passer" class="btn" type="button"></button>
+        <button id="btn-suivant" class="btn principal" hidden></button>
+      </div>
+    </section>
+
+    <!-- FIN -->
+    <section id="ecran-fin" class="ecran pokedex" hidden>
+      <div class="voyants" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="page">
+        <h2>Pokédex refermé !</h2>
+        <p id="score-final" class="score-final"></p>
+        <p id="commentaire"></p>
+        <p id="record-final" class="record"></p>
+        <div class="ligne">
+          <button id="btn-rejouer" class="btn principal">Rejouer</button>
+          <button id="btn-accueil" class="btn">Accueil</button>
+        </div>
+        <ul id="bilan" class="bilan"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>Projet de fan gratuit et non officiel. Pokémon, ses textes, ses images et ses sons appartiennent à Nintendo, Creatures Inc. et GAME FREAK.</footer>
+
+  <script src="../commun/pokemon/noms.js"></script>
+  <script src="../commun/pokemon/infos.js"></script>
+  <script src="../commun/pokemon/descriptions.js"></script>
+  <script src="../commun/pokemon/images.js"></script>
+  <script src="../commun/son.js"></script>
+  <script src="data/pokedex.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
